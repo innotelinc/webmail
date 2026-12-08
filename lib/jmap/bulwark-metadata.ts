@@ -94,7 +94,7 @@ export function advertisesPrivateMailboxMetadata(accountCapabilities: Record<str
 }
 
 /** One change of a metadata update: a whole entry, or one member of an entry that exists. */
-export interface LoomixMetadataChange {
+export interface BulwarkMetadataChange {
   key: string;
   /** A member of the entry's object; the server refuses it when the entry doesn't exist. */
   member?: string;
