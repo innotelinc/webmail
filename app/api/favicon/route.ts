@@ -46,6 +46,7 @@ const MISSING_FAVICON_HEADERS = {
   'Content-Type': 'image/png',
   'Cache-Control': 'private, max-age=86400', // 1 day
   'X-Loomix-Favicon': 'missing',
+  'X-Bulwark-Favicon': 'missing',
 };
 // Nothing was fetched yet (busy, or this caller's budget or running fetches
 // are used up): the next request asks again.
