@@ -4,7 +4,14 @@ import { cookies } from 'next/headers';
 import { requireAdminAuth, getClientIP, verifyCurrentAdminSession } from '@/lib/admin/session';
 import { auditLog } from '@/lib/admin/audit';
 import { logger } from '@/lib/logger';
-import { ADMIN_SESSION_COOKIE, POLICY_DOMAINS_HEADER, POLICY_SCOPE_HEADER, type SettingsPolicy } from '@/lib/admin/types';
+import {
+  ADMIN_SESSION_COOKIE,
+  POLICY_DOMAINS_HEADER,
+  POLICY_DOMAINS_HEADER_ALIAS,
+  POLICY_SCOPE_HEADER,
+  POLICY_SCOPE_HEADER_ALIAS,
+  type SettingsPolicy,
+} from '@/lib/admin/types';
 import { canSeeInstanceDetails, signedInIdentity } from '@/lib/auth/instance-details';
 import { bearerIdentity } from '@/lib/auth/bearer-identity';
 import { isStoreUnavailable, storeUnavailableResponse } from '@/lib/auth/store-unavailable';
@@ -100,7 +107,13 @@ export async function GET(request: NextRequest) {
           directorySameDomainOnly: false,
           directoryHiddenLocalparts: [],
         },
-        { headers: { 'Cache-Control': 'no-store', [POLICY_SCOPE_HEADER]: 'public' } },
+        {
+          headers: {
+            'Cache-Control': 'no-store',
+            [POLICY_SCOPE_HEADER]: 'public',
+            [POLICY_SCOPE_HEADER_ALIAS]: 'public',
+          },
+        },
       );
     }
     // Users get only the scopes for their own domains, so on an instance
@@ -151,7 +164,11 @@ function userPolicyResponse(raw: SettingsPolicy, addresses: string[]): NextRespo
   // to an account of another domain knows to fetch again.
   const domains = [...new Set(addresses.filter((a) => a.includes('@')).map((a) => a.slice(a.lastIndexOf('@') + 1)).filter(Boolean))].join(',');
   return NextResponse.json({ ...policy, scopes }, {
-    headers: { 'Cache-Control': 'no-store', [POLICY_DOMAINS_HEADER]: domains },
+    headers: {
+      'Cache-Control': 'no-store',
+      [POLICY_DOMAINS_HEADER]: domains,
+      [POLICY_DOMAINS_HEADER_ALIAS]: domains,
+    },
   });
 }
 

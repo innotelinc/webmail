@@ -27,6 +27,18 @@ let stored: Record<string, unknown> | null;
 let keywords: Record<string, number>;
 let advertised: boolean;
 let principalType: string;
+const advertisesMetadata = () => advertised;
+const readMetadata = vi.fn(async () => (stored ? { tags: stored } : null));
+const patchMetadata = vi.fn(async (_id: string | undefined, _key: string, patches: Array<{ path: string[]; value: unknown }>) => {
+  const tags = { ...((stored?.tags ?? {}) as Record<string, unknown>) };
+  for (const { path, value } of patches) {
+    if (value === null) delete tags[path[1]];
+    else tags[path[1]] = value;
+  }
+  stored = { tags };
+  return { newState: 'sX' };
+});
+
 const client = {
   getAccountId: () => 'me',
   getAccountInfo: (id: string) => ({ isPersonal: id === 'me' }),
@@ -35,18 +47,16 @@ const client = {
     { id: 'team', name: 'org-team@example.org', isPrimary: false, capabilities: { mail: true } },
   ],
   getPrincipalTypes: async () => ({ team: principalType }),
-  advertisesLoomixMetadata: () => advertised,
-  supportsLoomixMetadata: () => advertised,
-  getLoomixMetadata: vi.fn(async () => (stored ? { tags: stored } : null)),
-  patchLoomixMetadata: vi.fn(async (_id: string | undefined, _key: string, patches: Array<{ path: string[]; value: unknown }>) => {
-    const tags = { ...((stored?.tags ?? {}) as Record<string, unknown>) };
-    for (const { path, value } of patches) {
-      if (value === null) delete tags[path[1]];
-      else tags[path[1]] = value;
-    }
-    stored = { tags };
-    return { newState: 'sX' };
-  }),
+  // Both spellings point at the same mocks: the client answers to Loomix's names
+  // and upstream's, and the tests were written against either.
+  advertisesLoomixMetadata: advertisesMetadata,
+  advertisesBulwarkMetadata: advertisesMetadata,
+  supportsLoomixMetadata: advertisesMetadata,
+  supportsBulwarkMetadata: advertisesMetadata,
+  getLoomixMetadata: readMetadata,
+  getBulwarkMetadata: readMetadata,
+  patchLoomixMetadata: patchMetadata,
+  patchBulwarkMetadata: patchMetadata,
   discoverKeywords: async () => ({ keywords, scanned: 0, total: 0, complete: true }),
   getMailboxes: vi.fn(async () => []),
 };

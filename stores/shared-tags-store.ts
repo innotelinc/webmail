@@ -60,7 +60,12 @@ export interface SharedTagsEntry {
 }
 
 export type SharedTagsClient = Pick<IJMAPClient, 'discoverKeywords'>
-  & Partial<Pick<IJMAPClient, 'getPrincipalTypes' | 'supportsLoomixMetadata' | 'advertisesLoomixMetadata' | 'getLoomixMetadata' | 'patchLoomixMetadata'>>;
+  & Partial<Pick<IJMAPClient,
+    | 'getPrincipalTypes'
+    | 'supportsLoomixMetadata' | 'supportsBulwarkMetadata'
+    | 'advertisesLoomixMetadata' | 'advertisesBulwarkMetadata'
+    | 'getLoomixMetadata' | 'getBulwarkMetadata'
+    | 'patchLoomixMetadata' | 'patchBulwarkMetadata'>>;
 
 /** Messages scanned for tags nobody named: one request's worth. */
 export const DISCOVERY_SCAN_LIMIT = 500;
@@ -117,8 +122,12 @@ function setEntry(key: string, patch: Partial<SharedTagsEntry>): void {
 }
 
 /** Whether the client's metadata pause is over for the account. */
-const mayAskMetadata = (client: SharedTagsClient, accountId: string) =>
-  typeof client.supportsLoomixMetadata === 'function' && client.supportsLoomixMetadata(accountId);
+// The client answers to both spellings: Loomix's, and the upstream Bulwark one
+// an integration or a test double may still carry. Prefer ours, accept theirs.
+const mayAskMetadata = (client: SharedTagsClient, accountId: string) => {
+  const supports = client.supportsLoomixMetadata ?? client.supportsBulwarkMetadata;
+  return typeof supports === 'function' && supports.call(client, accountId);
+};
 
 function scheduleGroupRetry(key: string): void {
   const previous = retryTimers.get(key);
@@ -171,10 +180,12 @@ async function read(key: string, client: SharedTagsClient, accountId: string): P
     groupConfirmed.add(key);
   }
 
-  const advertised = typeof client.advertisesLoomixMetadata === 'function'
-    ? client.advertisesLoomixMetadata(accountId)
+  const advertises = client.advertisesLoomixMetadata ?? client.advertisesBulwarkMetadata;
+  const readMetadata = client.getLoomixMetadata ?? client.getBulwarkMetadata;
+  const advertised = typeof advertises === 'function'
+    ? advertises.call(client, accountId)
     : mayAskMetadata(client, accountId);
-  if (!advertised || typeof client.getLoomixMetadata !== 'function') {
+  if (!advertised || typeof readMetadata !== 'function') {
     // 0.16: no request at all.
     setEntry(key, { status: 'unsupported', loadedAt: Date.now() });
     return;
@@ -182,7 +193,7 @@ async function read(key: string, client: SharedTagsClient, accountId: string): P
 
   // getLoomixMetadata sends its request on its own and answers null on any
   // failure, a dropped connection included; it then pauses the account.
-  const metadata = mayAskMetadata(client, accountId) ? await client.getLoomixMetadata(accountId) : null;
+  const metadata = mayAskMetadata(client, accountId) ? await readMetadata.call(client, accountId) : null;
   if (clients.get(key) !== client) return;
   if (!metadata) {
     // A failed read keeps the last good tags.
@@ -291,7 +302,9 @@ async function writeChanges(
   // Throws MetadataTooLargeError before anything is sent; nothing is kept then.
   planSharedTagsSave(stored, all);
   try {
-    if (typeof client.patchLoomixMetadata !== 'function' || typeof client.getLoomixMetadata !== 'function') {
+    const patchMetadata = client.patchLoomixMetadata ?? client.patchBulwarkMetadata;
+    const readMetadata = client.getLoomixMetadata ?? client.getBulwarkMetadata;
+    if (typeof patchMetadata !== 'function' || typeof readMetadata !== 'function') {
       throw new MetadataUnsupportedError();
     }
     // With nothing stored, patch first anyway: another member may have just
@@ -301,7 +314,7 @@ async function writeChanges(
     for (let attempt = 0; ; attempt++) {
       const plan = planSharedTagsSave(stored, all);
       try {
-        const { newState } = await client.patchLoomixMetadata(accountId, SHARED_TAGS_KEY, plan.patches);
+        const { newState } = await patchMetadata.call(client, accountId, SHARED_TAGS_KEY, plan.patches);
         if (newState) {
           const own = ownStates.get(key) ?? new Set<string>();
           own.add(newState);
@@ -312,7 +325,7 @@ async function writeChanges(
       } catch (error) {
         if (!(error instanceof MetadataPatchError) || attempt > 0) throw error;
         // Not (or no longer) the map shape: read it, convert it, write it whole.
-        const metadata = await client.getLoomixMetadata(accountId);
+        const metadata = await readMetadata.call(client, accountId);
         if (!metadata) throw new MetadataUnsupportedError();
         stored = readSharedTags(metadata[SHARED_TAGS_KEY]);
       }

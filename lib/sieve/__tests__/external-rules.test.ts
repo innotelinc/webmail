@@ -5,6 +5,9 @@ import { parseScript } from '../parser';
 import { generateScript } from '../generator';
 import type { FilterRule } from '@/lib/jmap/sieve-types';
 
+/** The upstream spelling of the helper below. */
+function makeBulwarkRule(overrides: Partial<FilterRule> = {}): FilterRule { return makeLoomixRule(overrides); }
+
 function makeLoomixRule(overrides: Partial<FilterRule> = {}): FilterRule {
   return {
     id: 'bw-1',

@@ -1315,6 +1315,9 @@ export interface DesktopSaveAsBridge {
   end: (id: string) => Promise<{ saved: number; failed: number }>;
 }
 
+/** Upstream's name for the same shape; kept so its callers and tests still compile. */
+export type BulwarkDesktopBridge = LoomixDesktopBridge;
+
 export interface LoomixDesktopBridge {
   version: number;
   platform: 'win32' | 'darwin' | 'linux';
