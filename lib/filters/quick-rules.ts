@@ -293,6 +293,9 @@ export function isLoomixRule(rule: FilterRule): boolean {
   return !rule.origin || rule.origin === 'bulwark';
 }
 
+// The spelling upstream callers still import; same predicate.
+export const isBulwarkRule = isLoomixRule;
+
 /**
  * Whether another sender can go into the rule so that it then also matches
  * that sender's mail: the rule has a list of exact senders to extend, or a
