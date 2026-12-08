@@ -103,7 +103,7 @@ export interface BulwarkMetadataChange {
 }
 
 /** The Mailbox/set patch path of a change, in `metadata` or `privateMetadata`. */
-export function metadataChangePath(change: LoomixMetadataChange, options?: { private?: boolean }): string {
+export function metadataChangePath(change: BulwarkMetadataChange, options?: { private?: boolean }): string {
   const entry = `${options?.private ? 'privateMetadata' : 'metadata'}/${namespaceFor(change.key)}`;
   return change.member === undefined ? entry : `${entry}/${escapeMetadataPathSegment(change.member)}`;
 }
