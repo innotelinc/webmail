@@ -1,0 +1,4 @@
+1187f1d1514924cc3f1819e80fad17363643e756
+# Inherited history: this fork imported bulwarkmail/webmail commits that credit
+# another author/AI tool. Per .github/workflows/attribution-guard.yml, the whole-
+# history scan starts after this commit; everything this repository authors is checked.
