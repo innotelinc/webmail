@@ -3,8 +3,9 @@ name: "Branding: Live smoke"
 # Outside-in check of what production actually serves. The unit tests and the
 # image build cannot see this: branding URLs are read from disk at request time,
 # so a release can be green everywhere and still 500 its favicon, login logo and
-# PWA icon. This runs on a schedule from outside the estate; the mail host also
-# gates each deploy with the same script (bulwark-update.py rolls back on failure).
+# PWA icon. A red run here is the alert (GitHub emails failed workflow runs; this
+# repo has issues disabled, so there is no issue to open). The mail host also
+# gates each deploy with the same script and rolls back on failure.
 
 on:
   schedule:
@@ -18,7 +19,6 @@ on:
 
 permissions:
   contents: read
-  issues: write
 
 concurrency:
   group: branding-smoke
@@ -53,35 +53,6 @@ jobs:
             cat /tmp/branding-smoke.log 2>/dev/null || echo 'script produced no output'
             echo '```'
           } >> "$GITHUB_STEP_SUMMARY"
-
-      # A failed scheduled run only notifies people who watch this repo's
-      # Actions. The issue is the alert that survives someone muting the
-      # workflow, and it is commented on rather than duplicated by the next run.
-      - name: Open or refresh the alert issue
-        if: steps.check.outcome == 'failure'
-        env:
-          GH_TOKEN: ${{ github.token }}
-        run: |
-          title="Live branding smoke is failing"
-          body=$(printf 'The branding smoke check failed at %s.\n\n```\n%s\n```\n\nRun: %s/%s/actions/runs/%s\n' \
-            "$(date -u +%Y-%m-%dT%H:%M:%SZ)" "$(cat /tmp/branding-smoke.log)" \
-            "$GITHUB_SERVER_URL" "$GITHUB_REPOSITORY" "$GITHUB_RUN_ID")
-          existing=$(gh issue list --state open --search "in:title \"$title\"" --json number --jq '.[0].number // empty')
-          if [ -n "$existing" ]; then
-            gh issue comment "$existing" --body "$body"
-          else
-            gh issue create --title "$title" --body "$body"
-          fi
-
-      - name: Close the alert issue once it passes
-        if: steps.check.outcome == 'success'
-        env:
-          GH_TOKEN: ${{ github.token }}
-        run: |
-          title="Live branding smoke is failing"
-          for n in $(gh issue list --state open --search "in:title \"$title\"" --json number --jq '.[].number'); do
-            gh issue close "$n" --comment "Passing again as of $(date -u +%Y-%m-%dT%H:%M:%SZ)."
-          done
 
       - name: Fail the run
         if: steps.check.outcome == 'failure'
