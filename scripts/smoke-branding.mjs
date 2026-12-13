@@ -12,6 +12,10 @@
  *
  * Exits 0 when every check passes, 1 when a check fails, 2 on bad usage.
  * Plain fetch and node: built-ins only, so it runs anywhere node does.
+ *
+ * The mail host also runs a copy at /opt/oasis/scripts/smoke-branding.mjs as a
+ * deploy gate: bulwark-update.py runs it after every update and rolls back a
+ * release whose branding fails. Copy this file there when the checks change.
  */
 
 const ICON_SIZES = [192, 512];
