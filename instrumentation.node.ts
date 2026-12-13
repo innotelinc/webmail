@@ -21,8 +21,17 @@ logger.info(`Loomix Mail v${current}`, { version: current });
 
 // Branding defaults (and env overrides) name files in public/, read from disk
 // per request. A missing one 500s the favicon, the login logo and the PWA icon
-// long after the image was published, so refuse to boot instead.
-assertBrandingAssets();
+// long after the image was published, so refuse to boot instead. Next catches
+// what register() throws and keeps serving, so exit explicitly: a deployment
+// that cannot show its own branding has to fail, not run degraded.
+try {
+  assertBrandingAssets();
+} catch (error) {
+  logger.error("Refusing to start: branding assets missing from this image", {
+    error: error instanceof Error ? error.message : String(error),
+  });
+  process.exit(1);
+}
 
 // Prometheus metrics, only with METRICS_TOKEN(_FILE): count every request
 // from the first one on. https://bulwarkmail.org/docs/deployment/monitoring#metrics
