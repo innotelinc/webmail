@@ -11,12 +11,18 @@ import { importLocalData } from "./lib/shared-store/import";
 import { exportSharedData } from "./lib/shared-store/export";
 import { logger, isJsonLogFormat } from "./lib/logger";
 import { installBodyBudget } from "./lib/security/request-body-budget";
+import { assertBrandingAssets } from "./lib/admin/branding-defaults-check";
 
 const pkg = JSON.parse(
   readFileSync(`${process.cwd()}/package.json`, "utf-8")
 );
 const current: string = pkg.version ?? "0.0.0";
 logger.info(`Loomix Mail v${current}`, { version: current });
+
+// Branding defaults (and env overrides) name files in public/, read from disk
+// per request. A missing one 500s the favicon, the login logo and the PWA icon
+// long after the image was published, so refuse to boot instead.
+assertBrandingAssets();
 
 // Prometheus metrics, only with METRICS_TOKEN(_FILE): count every request
 // from the first one on. https://bulwarkmail.org/docs/deployment/monitoring#metrics
