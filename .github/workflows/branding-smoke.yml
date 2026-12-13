@@ -10,6 +10,11 @@ on:
   schedule:
     - cron: "17 */6 * * *"
   workflow_dispatch:
+    inputs:
+      hosts:
+        description: "Space-separated hosts to check (empty: the three production hosts)"
+        required: false
+        default: ""
 
 permissions:
   contents: read
@@ -30,9 +35,12 @@ jobs:
       - name: Check the live hosts
         id: check
         continue-on-error: true
+        env:
+          SMOKE_HOSTS: ${{ inputs.hosts }}
         run: |
+          # shellcheck disable=SC2086 # the host list is split on purpose
           node scripts/smoke-branding.mjs \
-            https://mail.innotel.us https://loomix.art https://loomix.lol \
+            ${SMOKE_HOSTS:-https://mail.innotel.us https://loomix.art https://loomix.lol} \
             | tee /tmp/branding-smoke.log
           exit "${PIPESTATUS[0]}"
 
