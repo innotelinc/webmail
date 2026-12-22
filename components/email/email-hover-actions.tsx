@@ -3,10 +3,11 @@
 import { useMemo } from "react";
 import { Email } from "@/lib/jmap/types";
 import { useSettingsStore } from "@/stores/settings-store";
-import type { HoverAction } from "@/stores/settings-store";
-import { cn } from "@/lib/utils";
+import type { HoverAction } from "@/stores/settings-state";
+import { cn } from "@/lib/cn";
 import { Trash2, Star, Mail, MailOpen, Archive, Inbox, Tag, ShieldAlert, ShieldCheck } from "@/components/icons";
-import { mailboxesInView, useEmailStore } from "@/stores/email-store";
+import { useEmailStore } from "@/stores/email-store";
+import { mailboxesInView } from "@/stores/email/routing";
 import { archiveInboxTarget } from "@/lib/archive-inbox";
 import { useArchiveActionEnabled, withoutArchiveIfOff } from "@/lib/archive-gate";
 import { useTranslations } from "next-intl";
@@ -18,7 +19,7 @@ import { useEmailTagScope } from "@/hooks/use-account-tags";
 import { getEmailTagIds } from "@/lib/thread-utils";
 import { PluginActions, useMessageActionTarget, usePluginActions, useRowActionTarget } from "@/components/plugins/plugin-actions";
 import { usePluginRowBadges } from "@/components/email/plugin-row-badges";
-import { useTeamActions } from "@/components/team-mailboxes/team-actions";
+import { TEAM_ACTION_KEYS, useTeamActions, useTeamAssignPopover } from "@/components/team-mailboxes/team-actions";
 
 interface EmailHoverActionsProps {
   email: Email;
@@ -27,6 +28,11 @@ interface EmailHoverActionsProps {
    * a conversation row is unread while any of its messages is.
    */
   unread?: boolean;
+  /**
+   * Whether the row counts as starred, when that isn't the message's own state:
+   * a conversation row is starred while any of its messages is.
+   */
+  starred?: boolean;
   /** A conversation row's tags: every tag any of its messages has. */
   tagIds?: string[];
   backgroundClassName?: string;
@@ -45,8 +51,9 @@ interface EmailHoverActionsProps {
   /** Role of the folder the row is listed in; plugin buttons can be limited to some. */
   mailboxRole?: string | null;
   /**
-   * Keep the actions on the row's first 40px line rather than centred on the
-   * whole row, as Gmail does when attachment chips make the row taller.
+   * Keep the actions on the row's first line (--list-item-height) rather than
+   * centred on the whole row, as Gmail does when attachment chips make the
+   * row taller.
    */
   pinToFirstLine?: boolean;
 }
@@ -117,6 +124,12 @@ const CORNER_CLASSES = {
 const STRIP_INSET = "var(--focus-ring-width, 2px)";
 
 /**
+ * How many plugin buttons a row's hover shows: more would cover the row's
+ * sender and subject. The row's menu lists them all.
+ */
+export const ROW_HOVER_PLUGIN_MAX = 2;
+
+/**
  * Tells the row how wide the shown strip is: `--row-actions-w` and
  * `data-hover-actions-shown` on the row (the `[data-menu-row]` around it),
  * while the strip is on screen. In a right-to-left list the row's text keeps
@@ -130,7 +143,11 @@ const STRIP_INSET = "var(--focus-ring-width, 2px)";
 function reserveRowRoom(actions: HTMLDivElement | null): (() => void) | void {
   const row = actions?.closest<HTMLElement>("[data-menu-row]");
   if (!actions || !row) return;
+  // The date, tags and thread count can wrap onto a second line. Measure
+  // only armed rows, and keep the strip below the whole header as it resizes.
+  const header = row.querySelector<HTMLElement>("[data-row-header]");
   const apply = () => {
+    if (header) actions.style.top = `${header.offsetTop + header.offsetHeight}px`;
     const width = actions.offsetWidth;
     if (width > 0) {
       row.style.setProperty("--row-actions-w", `${width}px`);
@@ -144,6 +161,7 @@ function reserveRowRoom(actions: HTMLDivElement | null): (() => void) | void {
   // Shown and hidden by CSS (hover, keyboard focus): its size says which.
   const observer = new ResizeObserver(apply);
   observer.observe(actions);
+  if (header) observer.observe(header);
   return () => {
     observer.disconnect();
     row.removeAttribute("data-hover-actions-shown");
@@ -153,6 +171,7 @@ function reserveRowRoom(actions: HTMLDivElement | null): (() => void) | void {
 export function EmailHoverActions({
   email,
   unread,
+  starred,
   tagIds,
   backgroundClassName = "bg-muted",
   onToggleStar,
@@ -195,6 +214,7 @@ export function EmailHoverActions({
   // Team mailboxes: Assign to me, Assign to…, Unassign, Mark done / Reopen, always
   // there in a team mailbox's rows (no setting), after the configured buttons.
   const teamEntries = useTeamActions(email);
+  const assignPopover = useTeamAssignPopover(email);
 
   // The tag quick-action opens the same picker the context menu and the reading
   // pane use. It is portalled to the body because every row sits inside a
@@ -205,7 +225,7 @@ export function EmailHoverActions({
   const tagPickerOpen = tagMenu.contextMenu.isOpen;
 
   const isUnread = unread ?? !email.keywords?.$seen;
-  const isStarred = email.keywords?.$flagged;
+  const isStarred = starred ?? email.keywords?.$flagged;
   const currentTagIds = tagIds ?? getEmailTagIds(email.keywords);
   const hoverBackgroundClassName = backgroundClassName;
 
@@ -232,6 +252,7 @@ export function EmailHoverActions({
         // Previously this cleared every tag on the message, which is a no-op on
         // an untagged one - hence "clicking it does nothing". Open the picker.
         if (!onSetTag) break;
+        if (assignPopover.isOpen) assignPopover.close();
         if (tagPickerOpen) tagMenu.closeContextMenu();
         else tagMenu.openContextMenuFrom(e.currentTarget as HTMLElement, null, "start");
         break;
@@ -284,7 +305,11 @@ export function EmailHoverActions({
         className={cn(
           "transition-colors duration-100 text-muted-foreground hover:bg-black/5 dark:hover:bg-white/10",
           // Gmail's are round 40px targets that darken rather than change hue.
-          mountainView ? "p-2 rounded-full hover:text-foreground" : cn("p-1.5 rounded-md", className),
+          // On a row's first line they fill its height, so a compact row
+          // (28 or 32px) holds them whole and centred (#2018).
+          mountainView
+            ? cn("rounded-full hover:text-foreground", pinToFirstLine && hoverActionsMode !== 'floating' ? "grid place-items-center h-full max-h-10 aspect-square" : "p-2")
+            : cn("p-1.5 rounded-md", className),
         )}
       >
         <DisplayIcon
@@ -300,30 +325,48 @@ export function EmailHoverActions({
     actionButtons.push(
       // Like the plugin buttons: in a narrow row the row's menu has them.
       <div key="team-actions" className="hidden @[20rem]/mail-row:flex flex-nowrap gap-0.5" data-team-hover-actions="">
-        {teamEntries.map((entry) => entry.kind === "item" && (
-          <button
-            key={entry.key}
-            type="button"
-            data-testid={`hover-${entry.testId}`}
-            onClick={(e) => { e.stopPropagation(); e.preventDefault(); entry.run(); }}
-            onDoubleClick={(e) => { e.stopPropagation(); e.preventDefault(); }}
-            title={entry.label}
-            aria-label={entry.label}
-            className={cn(
-              "transition-colors duration-100 text-muted-foreground hover:bg-black/5 dark:hover:bg-white/10",
-              mountainView ? "p-2 rounded-full hover:text-foreground" : "p-1.5 rounded-md hover:text-foreground",
-            )}
-          >
-            <entry.icon className={mountainView ? "w-5 h-5" : "w-4 h-4"} />
-          </button>
-        ))}
+        {teamEntries.map((entry) => {
+          if (entry.kind !== "item") return null;
+          const isAssignTo = entry.key === TEAM_ACTION_KEYS.assignTo;
+          return (
+            <button
+              key={entry.key}
+              ref={isAssignTo ? assignPopover.triggerRef : undefined}
+              type="button"
+              data-testid={`hover-${entry.testId}`}
+              aria-haspopup={isAssignTo ? "dialog" : undefined}
+              aria-expanded={isAssignTo ? assignPopover.isOpen : undefined}
+              onClick={(e) => {
+                e.stopPropagation();
+                e.preventDefault();
+                if (isAssignTo) {
+                  if (tagPickerOpen) tagMenu.closeContextMenu();
+                  assignPopover.toggleFrom(e.currentTarget);
+                } else {
+                  entry.run();
+                }
+              }}
+              onDoubleClick={(e) => { e.stopPropagation(); e.preventDefault(); }}
+              title={entry.label}
+              aria-label={entry.label}
+              className={cn(
+                "transition-colors duration-100 text-muted-foreground hover:bg-black/5 dark:hover:bg-white/10",
+                mountainView ? "p-2 rounded-full hover:text-foreground" : "p-1.5 rounded-md hover:text-foreground",
+                isAssignTo && assignPopover.isOpen && "bg-black/10 dark:bg-white/15 text-foreground",
+              )}
+            >
+              <entry.icon className={mountainView ? "w-5 h-5" : "w-4 h-4"} />
+            </button>
+          );
+        })}
       </div>,
     );
   }
   if (pluginActionCount > 0) {
     actionButtons.push(
       // In a narrow list the row's menu has these: all of them in a row would
-      // lie over the avatar, where a click meant to select hits Delete.
+      // lie over the avatar, where a click meant to select hits Delete. In a
+      // wide one the first few, and the row's menu has them all.
       <div key="plugin-actions" className="hidden @[20rem]/mail-row:flex">
         <PluginActions
           surface="message-row-actions"
@@ -331,7 +374,10 @@ export function EmailHoverActions({
           target={pluginTarget}
           mailboxRole={mailboxRole}
           compact
-          className="flex-nowrap gap-0.5"
+          max={ROW_HOVER_PLUGIN_MAX}
+          className="gap-0.5"
+          buttonClassName={mountainView ? "h-auto p-2 rounded-full hover:bg-black/5 dark:hover:bg-white/10" : "h-auto p-1.5 rounded-md hover:bg-black/5 dark:hover:bg-white/10"}
+          iconClassName={mountainView ? "w-5 h-5" : undefined}
         />
       </div>,
     );
@@ -362,7 +408,7 @@ export function EmailHoverActions({
   // Shown on keyboard focus too (R7), not only on hover. Only a control inside
   // the row counts, and only from the keyboard: a click focuses the row itself
   // (or the button clicked), and focus-within kept the toolbar on the open row.
-  const visibilityClass = tagPickerOpen ? "flex" : "hidden group-hover:flex group-has-[:focus-visible]:flex";
+  const visibilityClass = tagPickerOpen || assignPopover.isOpen ? "flex" : "hidden group-hover:flex group-has-[:focus-visible]:flex";
 
   if (hoverActionsMode === 'floating') {
     return (
@@ -371,7 +417,10 @@ export function EmailHoverActions({
           "absolute z-10 items-center",
           visibilityClass,
           CORNER_CLASSES[hoverActionsCorner],
+          !mountainView && hoverActionsCorner.startsWith('bottom') && "items-end",
         )}
+        ref={mountainView ? undefined : reserveRowRoom}
+        data-floating-side={hoverActionsCorner.endsWith('left') ? 'left' : 'right'}
       >
         <div className="relative flex items-center rounded-lg shadow-md border border-border overflow-hidden bg-background">
           <div className={cn("absolute inset-0", hoverBackgroundClassName)} />
@@ -380,6 +429,7 @@ export function EmailHoverActions({
           </div>
         </div>
         {tagPicker}
+        {assignPopover.popover}
       </div>
     );
   }
@@ -389,8 +439,16 @@ export function EmailHoverActions({
     // menu open) stays drawn around the strip instead of fading out under its
     // edge, which in dark mode read as a lighter strip on the blue (mail-p3-14).
     <div
-      className={cn("absolute z-10 items-center", pinToFirstLine && "h-10", visibilityClass)}
-      style={{ insetInlineEnd: STRIP_INSET, top: STRIP_INSET, bottom: pinToFirstLine ? undefined : STRIP_INSET }}
+      className={cn("absolute z-10 items-center", visibilityClass)}
+      style={{
+        insetInlineEnd: STRIP_INSET,
+        top: STRIP_INSET,
+        // On the first line: the row's line height (--list-item-height,
+        // 28 to 48px in Mountain View), so the buttons sit centred on it
+        // and the chips below stay clear (#2018).
+        bottom: pinToFirstLine ? undefined : STRIP_INSET,
+        height: pinToFirstLine ? `calc(var(--list-item-height, 40px) - 2 * ${STRIP_INSET})` : undefined,
+      }}
       data-hover-strip=""
       ref={reserveRowRoom}
     >
@@ -410,6 +468,7 @@ export function EmailHoverActions({
         </div>
       </div>
       {tagPicker}
+      {assignPopover.popover}
     </div>
   );
 }

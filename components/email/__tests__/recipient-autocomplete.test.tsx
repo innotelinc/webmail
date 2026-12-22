@@ -1,6 +1,6 @@
 import { render, screen, act } from '@testing-library/react';
 import { fireEvent } from '@testing-library/dom';
-import { describe, it, expect, vi, beforeEach } from 'vitest';
+import { describe, it, expect, vi, beforeEach, afterEach } from 'vitest';
 import React from 'react';
 import { EmailComposer } from '../email-composer';
 
@@ -164,19 +164,16 @@ vi.mock('@/lib/plugin-hooks', () => ({
 vi.mock('@/lib/email-sanitization', () => ({
   sanitizeSignatureHtml: (v: string) => v,
   sanitizeEmailHtml: (v: string) => v,
-  parseHtmlSafely: (html: string) => new DOMParser().parseFromString(html, 'text/html'),
 }));
 
 vi.mock('@/lib/reply-identity', () => ({
-  resolveReplyFrom: () => null,
-  findComposeIdentityId: () => null,
-  findReplyIdentityId: () => null,
-  findDraftIdentityId: () => null,
+  pickAutoFrom: () => ({ kind: 'default' }),
 }));
 vi.mock('@/lib/email-threading', () => ({
   computeReplyThreadingHeaders: () => ({ inReplyTo: [], references: [] }),
 }));
-vi.mock('@/lib/signature-utils', () => ({
+vi.mock('@/lib/signature-utils', async (importOriginal) => ({
+  ...(await importOriginal<typeof import('@/lib/signature-utils')>()),
   appendPlainTextSignature: (body: string) => body,
   getPlainTextSignature: () => '',
 }));
@@ -211,12 +208,13 @@ const type = (input: HTMLInputElement, text: string) =>
   fireEvent.change(input, { target: { value: text } });
 
 /** Lets the 200 ms autocomplete debounce and its async merge run. */
-const settle = () => act(() => new Promise((r) => setTimeout(r, 300)));
+const settle = () => act(() => vi.advanceTimersByTimeAsync(300));
 
 // ─── Tests ────────────────────────────────────────────────────────────────────
 
 describe('recipient autocomplete', () => {
-  beforeEach(() => { vi.clearAllMocks(); });
+  beforeEach(() => { vi.clearAllMocks(); vi.useFakeTimers(); });
+  afterEach(() => { vi.useRealTimers(); });
 
   it('is a search field, which Bitwarden never offers to fill', () => {
     // data-bwignore only works when the user opted in to it in Bitwarden.

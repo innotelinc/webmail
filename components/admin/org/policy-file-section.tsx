@@ -2,11 +2,13 @@
 
 import { useRef, useState } from 'react';
 import { Download, Loader2, Upload } from '@/components/icons';
+import { downloadBlob } from '@/lib/download-blob';
 import { SettingsSection } from '@/components/settings/settings-section';
 import { Button } from '@/components/ui/button';
 import { apiFetch } from '@/lib/browser-navigation';
 import type { KeyChanges, PolicyChangeSummary } from '@/lib/admin/policy-diff';
 import type { OrgPolicyDraft } from './use-org-policy-draft';
+import { useAdminNavText } from '@/components/admin/admin-nav-text';
 
 /** "contrast, fontSize and 3 more": which keys, so an admin can tell what the file does. */
 function names(keys: string[]): string {
@@ -40,6 +42,7 @@ function summaryLines(summary: PolicyChangeSummary): string[] {
  * An import shows what it changes before it replaces anything.
  */
 export function PolicyFileSection({ draft }: { draft: OrgPolicyDraft }) {
+  const nav = useAdminNavText();
   const input = useRef<HTMLInputElement>(null);
   const [pending, setPending] = useState<{ name: string; text: string; summary: PolicyChangeSummary } | null>(null);
   const [busy, setBusy] = useState(false);
@@ -52,12 +55,7 @@ export function PolicyFileSection({ draft }: { draft: OrgPolicyDraft }) {
     }
     const blob = await res.blob();
     const name = /filename="([^"]+)"/.exec(res.headers.get('Content-Disposition') ?? '')?.[1] ?? 'bulwark-policy.json';
-    const url = URL.createObjectURL(blob);
-    const link = document.createElement('a');
-    link.href = url;
-    link.download = name;
-    link.click();
-    URL.revokeObjectURL(url);
+    downloadBlob(blob, name);
   }
 
   async function pick(file: File) {
@@ -98,7 +96,7 @@ export function PolicyFileSection({ draft }: { draft: OrgPolicyDraft }) {
   return (
     <SettingsSection
       id="policy-file"
-      title="Policy file"
+      title={nav.section('organisation', 'policy-file')}
       description="Everything on the pages under Users is one file, policy.json. Export it to keep it in git or copy it to another Loomix or a Lite build; importing replaces the current policy."
     >
       <div className="flex flex-wrap gap-2">

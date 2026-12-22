@@ -10,10 +10,13 @@ import { AdminBodySkeleton } from '@/components/boot-skeleton/admin-skeleton';
 import { AdminSaveBar } from '@/components/admin/save-bar';
 import { useAdminFeedback } from '@/components/admin/feedback';
 import { ConfigNote, inputClass } from '@/components/admin/config-items';
-import { adminPageDef } from '@/lib/admin/admin-nav';
+
 import { apiFetch } from '@/lib/browser-navigation';
 import { useAdminUnsavedChanges } from '@/stores/admin-unsaved-store';
-import { cn } from '@/lib/utils';
+import { cn } from '@/lib/cn';
+import { useAdminNavText } from '@/components/admin/admin-nav-text';
+import { docsLinkClass } from '@/components/admin/docs-link';
+import { nextRun, timeAgo } from './time-text';
 
 interface TelemetryStatus {
   consent: 'pending' | 'on' | 'off';
@@ -34,29 +37,8 @@ interface TelemetryStatus {
 
 type ErrorsMode = 'on' | 'off' | 'instant';
 
-const PAGE = adminPageDef('telemetry');
-
-function timeAgo(iso: string | null): string {
-  if (!iso) return 'never';
-  const d = Date.now() - new Date(iso).getTime();
-  if (d < 0) return new Date(iso).toLocaleString();
-  const m = Math.floor(d / 60000);
-  if (m < 1) return 'just now';
-  if (m < 60) return `${m} min ago`;
-  const h = Math.floor(m / 60);
-  if (h < 48) return `${h} hours ago`;
-  const days = Math.floor(h / 24);
-  return `${days} days ago`;
-}
-
-/** When the next heartbeat goes out; a time already past means it is due. */
-function nextRun(iso: string | null): string {
-  if (!iso) return '-';
-  const at = new Date(iso);
-  return at.getTime() <= Date.now() ? 'Due now' : at.toLocaleString();
-}
-
 export function TelemetryPage() {
+  const nav = useAdminNavText();
   const [status, setStatus] = useState<TelemetryStatus | null>(null);
   const [loading, setLoading] = useState(true);
   const [busy, setBusy] = useState<string | null>(null);
@@ -145,7 +127,7 @@ export function TelemetryPage() {
     } finally { setBusy(null); }
   }
 
-  const header = <AdminPageHeader title={PAGE.label} description={PAGE.description} />;
+  const header = <AdminPageHeader title={nav.page('telemetry')} description={nav.description('telemetry')} />;
 
   if (!loading && !status) {
     return (
@@ -217,13 +199,13 @@ export function TelemetryPage() {
             href="https://bulwarkmail.org/docs/legal/privacy/telemetry"
             target="_blank"
             rel="noreferrer"
-            className="underline inline-flex items-center gap-1"
+            className={`inline-flex items-center gap-1 ${docsLinkClass}`}
           >
             Full schema and policy <ExternalLink className="h-3 w-3" />
           </a>
         </ConfigNote>
 
-        <SettingsSection id="status" title="Status">
+        <SettingsSection id="status" title={nav.section('telemetry', 'status')}>
           <SettingItem label="Send anonymous heartbeats" description={consentDescription}>
             <ToggleSwitch
               checked={shownOn}
@@ -250,7 +232,20 @@ export function TelemetryPage() {
             />
           </SettingItem>
           <SettingItem label="Last sent">
-            <span className="text-sm text-foreground">{timeAgo(status.lastSentAt)}</span>
+            <div className="flex items-center gap-3">
+              <span className="text-sm text-foreground">{timeAgo(status.lastSentAt)}</span>
+              <Button
+                type="button"
+                variant="outline"
+                size="sm"
+                className="gap-2"
+                disabled={busy === 'send' || !isOn}
+                onClick={() => void sendNow()}
+              >
+                {busy === 'send' ? <Loader2 className="h-4 w-4 animate-spin" /> : <Send className="h-4 w-4" />}
+                Send now
+              </Button>
+            </div>
           </SettingItem>
           {/* Only a running schedule has a next send and a consent date; with
               heartbeats off they were stale ("Next scheduled: 7 hours ago"). */}
@@ -268,7 +263,7 @@ export function TelemetryPage() {
 
         <SettingsSection
           id="accounts"
-          title="Account activity"
+          title={nav.section('telemetry', 'accounts')}
           description="Unique accounts that have logged in over the last 90 days. Identities are stored as a per-instance HMAC, never as plaintext usernames. These are the numbers reported in the heartbeat as bucketed ranges."
         >
           <SettingItem label="Total (90 days)">
@@ -281,7 +276,7 @@ export function TelemetryPage() {
 
         <SettingsSection
           id="endpoint"
-          title="Endpoint"
+          title={nav.section('telemetry', 'endpoint')}
           description={`Where heartbeats are sent. The project's collector is ${status.defaultEndpoint}. Point at your own collector (open source at bulwarkmail/dashboard), or clear this field to stop sending.`}
         >
           <SettingItem label="Collector URL">
@@ -300,25 +295,20 @@ export function TelemetryPage() {
 
         <SettingsSection
           id="payload"
-          title="Payload preview"
+          title={nav.section('telemetry', 'payload')}
           description="Exactly what the next heartbeat would send from this install, right now."
         >
-          <div className="flex justify-end">
-            <Button
-              type="button"
-              variant="outline"
-              size="sm"
-              className="gap-2"
-              disabled={busy === 'send' || !isOn}
-              onClick={() => void sendNow()}
-            >
-              {busy === 'send' ? <Loader2 className="h-4 w-4 animate-spin" /> : <Send className="h-4 w-4" />}
-              Send now
-            </Button>
-          </div>
-          <pre className="text-xs bg-muted/50 rounded-md p-3 overflow-x-auto max-h-96">
-            {JSON.stringify(previewPayload, null, 2)}
-          </pre>
+          {/* One click away instead of a page-long block of JSON. Send now
+              sits with Last sent above. */}
+          <details className="group">
+            <summary className="cursor-pointer text-sm font-medium text-primary hover:underline">
+              <span className="group-open:hidden">Show the heartbeat</span>
+              <span className="hidden group-open:inline">Hide the heartbeat</span>
+            </summary>
+            <pre data-testid="telemetry-payload-preview" className="mt-2 text-xs bg-muted/50 rounded-md p-3 overflow-x-auto max-h-96">
+              {JSON.stringify(previewPayload, null, 2)}
+            </pre>
+          </details>
           {errorsMode === 'instant' && (
             <>
               <p className="text-sm text-muted-foreground">

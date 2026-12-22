@@ -168,7 +168,7 @@ vi.mock('@/lib/plugin-hooks', () => ({
       get size() { return draftHook.enabled ? 1 : 0; },
       interceptWithValue: async (draft: AlmostSavedDraft) => ({ allowed: true, value: draftHook.transform(draft) }),
     },
-    onBeforeEmailSend: { intercept: async () => true, interceptOutcome: async () => 'allowed' },
+    onBeforeEmailSend: { intercept: async () => true, interceptOutcome: async () => 'allowed', interceptOutcomeTogether: async () => 'allowed' },
     onComposeSend: { takeOver: async () => 'default' },
     onTransformOutgoingEmail: { transform: async (email: unknown) => email },
   },
@@ -181,13 +181,13 @@ vi.mock('@/lib/plugin-hooks', () => ({
 vi.mock('@/lib/email-sanitization', () => ({
   sanitizeSignatureHtml: (v: string) => v,
   sanitizeEmailHtml: (v: string) => v,
-  parseHtmlSafely: (html: string) => new DOMParser().parseFromString(html, 'text/html'),
 }));
 
 vi.mock('@/lib/email-threading', () => ({
   computeReplyThreadingHeaders: () => ({ inReplyTo: [], references: [] }),
 }));
-vi.mock('@/lib/signature-utils', () => ({
+vi.mock('@/lib/signature-utils', async (importOriginal) => ({
+  ...(await importOriginal<typeof import('@/lib/signature-utils')>()),
   appendPlainTextSignature: (body: string) => body,
   getPlainTextSignature: () => '',
   plainTextBodyHasSignature: () => false,
@@ -555,6 +555,20 @@ describe('forwarding a message held by another account', () => {
     expect(activeClient.createDraft.mock.calls[0][8]).toEqual([
       local, { ...foreign, blobId: 'blob-copied' },
     ]);
+  });
+
+  it('tells onBeforeDraftAutoSave which composer the draft comes from', async () => {
+    draftHook.enabled = true;
+    const seen: Array<{ composerId?: string }> = [];
+    draftHook.transform = draft => { seen.push(draft as { composerId?: string }); return draft; };
+    multi.allIdentities = [ACTIVE_IDENTITY];
+    const { activeClient } = mockClients();
+    render(<EmailComposer mode="forward" replyTo={{ subject: 'Files', attachments: [SCAN] }} onClose={vi.fn()} />);
+    fireEvent.change(screen.getByDisplayValue(/Files/), { target: { value: 'Forwarded files' } });
+    await act(async () => { await vi.advanceTimersByTimeAsync(2500); });
+
+    expect(seen[0]?.composerId).toEqual(expect.any(String));
+    expect(activeClient.createDraft).toHaveBeenCalled();
   });
 
   it('preserves the source of identical-looking attachments cloned and reordered by a draft hook', async () => {

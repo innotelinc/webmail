@@ -4,13 +4,12 @@ import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { useTranslations } from 'next-intl';
 import { useSettingsStore } from '@/stores/settings-store';
 import { useEmailStore } from '@/stores/email-store';
-import { useIdentityStore } from '@/stores/identity-store';
 import { SettingsSection, SettingItem, ToggleSwitch, Select } from './settings-section';
 import { DesktopOsSettings } from './desktop-os-settings';
 import { playNotificationSound, NOTIFICATION_SOUNDS } from '@/lib/notification-sound';
 import type { NotificationSoundChoice } from '@/lib/notification-sound';
 import { Button } from '@/components/ui/button';
-import { Loader2, RefreshCw, Volume2, XCircle } from '@/components/icons';
+import { Loader2, RefreshCw, Volume2, AlertCircle } from '@/components/icons';
 import { usePolicyStore } from '@/stores/policy-store';
 import { useAuthStore } from '@/stores/auth-store';
 import { useAccountStore } from '@/stores/account-store';
@@ -36,6 +35,7 @@ import { webPushErrorKey } from '@/lib/web-push-errors';
 import type { PushDevice } from '@/lib/web-push';
 import { IS_LITE } from '@/lib/lite';
 import { useNoThirdPartyTraffic } from '@/hooks/use-third-party-mode';
+import { useLatestRequest } from '@/hooks/use-latest-request';
 import {
   resolveActiveRelayUrl,
   resolvePushRelayOptions,
@@ -89,10 +89,12 @@ export function NotificationSettings() {
     pushRelayUrl,
     updateSetting,
   } = useSettingsStore();
-  const { isSettingLocked, isSettingHidden } = usePolicyStore();
+  const { isSettingLocked, isSettingHidden, isFeatureEnabled } = usePolicyStore();
   const policy = usePolicyStore((s) => s.policy);
   const pushRelayLocked = policy.pushRelayUrlLocked === true;
   const client = useAuthStore((s) => s.client);
+  // No calendar on the server or turned off by the admin: nothing to notify about.
+  const calendarShown = (client?.supportsCalendars?.() ?? false) && isFeatureEnabled('calendarEnabled');
   const username = useAuthStore((s) => s.username);
   const { dialogProps: confirmDialogProps, confirm: confirmDialog } = useConfirmDialog();
 
@@ -101,7 +103,7 @@ export function NotificationSettings() {
   const isDemoMode = useAuthStore((s) => s.isDemoMode);
   const supported = typeof window !== 'undefined' && isWebPushSupported() && !isDemoMode;
   // "Inbox only" is enforced by the server's emailPush filter; without that
-  // capability (Stalwart < 0.16.16) the toggle would do nothing.
+  // capability the toggle would do nothing.
   const inboxOnlyAvailable = supported && !inApp && !!client && serverSupportsEmailPush(client);
   const [pushStatus, setPushStatus] = useState<PushStatus>(
     supported ? { kind: 'idle' } : { kind: 'unsupported' },
@@ -158,15 +160,23 @@ export function NotificationSettings() {
   // The device list is worth loading even when push is off on this browser -
   // revoking a stale registration left on another device is exactly what you
   // come here for.
+  // Only the list of the account on screen is shown: after a switch, the
+  // old account's list, or an action's refresh started on the old account,
+  // is dropped when it arrives.
+  const beginDevices = useLatestRequest<unknown[]>([client, activeRelayUrl]);
   const refreshDevices = useCallback(async () => {
     if (!client) return;
+    const current = beginDevices([client, activeRelayUrl]);
+    // Asked from a screen that is gone (an action's follow-up): nothing to show.
+    if (!current()) return;
     setDevices({ kind: 'loading' });
     try {
-      setDevices({ kind: 'loaded', devices: await listPushDevices({ client, relayBaseUrl: activeRelayUrl }) });
+      const list = await listPushDevices({ client, relayBaseUrl: activeRelayUrl });
+      if (current()) setDevices({ kind: 'loaded', devices: list });
     } catch {
-      setDevices({ kind: 'error' });
+      if (current()) setDevices({ kind: 'error' });
     }
-  }, [client, activeRelayUrl]);
+  }, [client, activeRelayUrl, beginDevices]);
 
   useEffect(() => {
     void refreshDevices();
@@ -190,15 +200,11 @@ export function NotificationSettings() {
   // mailboxes shared by other users stay silent in the background (they still
   // update while the app is open). Say so instead of leaving users to wonder.
   const mailboxes = useEmailStore((s) => s.mailboxes);
-  // On 0.16 the user's identities tell their groups from mailboxes shared by
-  // ACL (see mailAccountsWithoutPush).
-  const identities = useIdentityStore((s) => s.identities);
   const sharedMailboxesWithoutPush = useMemo(() => {
-    // Re-read after each enable run too: it may have added refused accounts.
     if (!client || pushStatus.kind === 'unsupported') return false;
     const accountIds = mailboxes.flatMap((m) => (m.isShared && m.accountId ? [m.accountId] : []));
-    return mailAccountsWithoutPush(client, accountIds, identities.map((identity) => identity.email)).length > 0;
-  }, [client, mailboxes, identities, pushStatus.kind]);
+    return mailAccountsWithoutPush(client, accountIds).length > 0;
+  }, [client, mailboxes, pushStatus.kind]);
 
   // The refusals a user can do something about get readable text; anything
   // else keeps the error's own message.
@@ -412,6 +418,7 @@ export function NotificationSettings() {
         )}
       </SettingsSection>
 
+      {calendarShown && (
       <SettingsSection id="calendar" title={t('calendar.title')} description={t('calendar.description')}>
         {!isSettingHidden('calendarNotificationsEnabled') && (
         <SettingItem
@@ -437,6 +444,7 @@ export function NotificationSettings() {
           />
         </SettingItem>
       </SettingsSection>
+      )}
 
       <SettingsSection id="sound" title={t('sound_selection.title')} description={t('sound_selection.description')}>
         <SettingItem
@@ -521,7 +529,7 @@ export function NotificationSettings() {
 
         {pushStatus.kind === 'error' && (
           <p role="alert" className="flex items-start gap-1.5 text-xs text-destructive">
-            <XCircle className="w-3.5 h-3.5 mt-px shrink-0" />
+            <AlertCircle className="w-3.5 h-3.5 mt-px shrink-0" />
             {pushStatus.message}
           </p>
         )}

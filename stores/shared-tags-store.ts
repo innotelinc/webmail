@@ -18,9 +18,9 @@
  *   account is a group (asked again later; never guessed, since members
  *   write here). The user's own tags show meanwhile.
  * - `personal`: not a group principal (a mailbox a person shared).
- * - `unsupported`: a group, but the server advertises no metadata (0.16).
- * - `unavailable`: a group whose metadata couldn't be read yet (the 1.0
- *   test build drops the request). Read again after the client's pause.
+ * - `unsupported`: a group, but the server advertises no metadata.
+ * - `unavailable`: a group whose metadata couldn't be read yet. Read again
+ *   after the client's pause.
  * - `ready`: the shared definitions. A later failed read keeps them.
  */
 
@@ -39,7 +39,7 @@ import {
   type StoredSharedTags,
 } from '@/lib/shared-tags';
 import { subscribePushStateChanges } from '@/lib/push-events';
-import type { KeywordDefinition } from '@/stores/settings-store';
+import type { KeywordDefinition } from '@/stores/settings-keywords';
 
 export type SharedTagsStatus = 'loading' | 'personal' | 'unsupported' | 'unavailable' | 'ready';
 
@@ -186,7 +186,7 @@ async function read(key: string, client: SharedTagsClient, accountId: string): P
     ? advertises.call(client, accountId)
     : mayAskMetadata(client, accountId);
   if (!advertised || typeof readMetadata !== 'function') {
-    // 0.16: no request at all.
+    // No metadata on the server: no request at all.
     setEntry(key, { status: 'unsupported', loadedAt: Date.now() });
     return;
   }

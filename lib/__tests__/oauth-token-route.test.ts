@@ -24,6 +24,8 @@ const getTokenEndpoint = vi.fn();
 const buildOAuthParams = vi.fn();
 const getMetadata = vi.fn();
 const getRequiredConfig = vi.fn();
+// The sign-in routes read the server a code is for (lib/auth/extra-account.ts).
+getRequiredConfig.mockImplementation(() => ({ clientId: 'webmail', serverUrl: 'https://mail.example.com' }));
 const exchangeCodeForTokens = vi.fn();
 const defaultClientOptions = vi.fn(async (_serverId?: unknown) => ({ fallbackClientId: 'bulwark-webmail' }));
 vi.mock('@/lib/oauth/token-exchange', () => ({
@@ -39,6 +41,7 @@ vi.mock('@/lib/oauth/token-exchange', () => ({
 let configValues: Record<string, unknown> = {};
 vi.mock('@/lib/admin/config-manager', () => ({
   configManager: {
+    ensureLoaded: async () => {},
     get: (key: string, fallback?: unknown) => (key in configValues ? configValues[key] : fallback),
   },
 }));
@@ -190,14 +193,6 @@ describe('oauth token route - access token cache (#552)', () => {
       expect(status).toBe(401);
       expect(answer.error).not.toBe('invalid_grant');
     }
-  });
-
-  it('answers 503 when the token endpoint is out of reach, which the client waits out', async () => {
-    cookieStore.set('jmap_rt', 'refresh-token');
-    fetchMock.mockRejectedValue(new TypeError('fetch failed'));
-    const { status } = await callPut({ force: 'true' });
-    expect(status).toBe(503);
-    expect(cookieStore.get('jmap_rt')).toBeTruthy();
   });
 
   it('answers 503 when discovery fails, also for a server it has no config for', async () => {

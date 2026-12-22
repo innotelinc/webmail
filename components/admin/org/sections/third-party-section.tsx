@@ -9,6 +9,7 @@ import { apiFetch } from '@/lib/browser-navigation';
 import type { OutgoingHost } from '@/lib/admin/outgoing-hosts-registry';
 import type { ReachableHost } from '@/lib/admin/reachable-hosts';
 import type { OrgPolicyDraft } from '../use-org-policy-draft';
+import { useAdminNavText } from '@/components/admin/admin-nav-text';
 
 interface OutgoingHostsState {
   noThirdPartyTraffic: boolean;
@@ -35,6 +36,7 @@ const SIDE_LABEL: Record<ReachableHost['side'], string> = {
  * is read-only when the environment or a read-only config sets it.
  */
 export function ThirdPartySection({ draft }: { draft: OrgPolicyDraft }) {
+  const nav = useAdminNavText();
   const [state, setState] = useState<OutgoingHostsState | null>(null);
   const [failed, setFailed] = useState(false);
   const [saving, setSaving] = useState(false);
@@ -105,7 +107,7 @@ export function ThirdPartySection({ draft }: { draft: OrgPolicyDraft }) {
   const relays = state?.reachable.filter((h) => h.kind === 'Push relay') ?? [];
 
   return (
-    <SettingsSection id="third-party" title="Third-party traffic" description="Whether Loomix connects to anything outside your own servers.">
+    <SettingsSection id="third-party" title={nav.section('org-security', 'third-party')} description="Whether Loomix connects to anything outside your own servers.">
       <p className="text-sm text-muted-foreground" data-testid="third-party-scope-note">
         This switch is for the whole server, not per domain or group: most of what it stops, such as telemetry and the version check, runs for no particular user.
       </p>
@@ -121,7 +123,7 @@ export function ThirdPartySection({ draft }: { draft: OrgPolicyDraft }) {
         <>
           <SettingItem
             label="No third-party traffic"
-            description="Loomix and your users' browsers stop contacting services outside your own servers: telemetry, the version check, the built-in push relay, the official extension directory, the connector, sender icons, MyMemory translation, map links and OpenPGP key lookups at other domains. Plugins that declare network access don't run; the others do. The page's security policy then allows only the hosts listed below."
+            description="Loomix and your users' browsers stop contacting services outside your own servers: telemetry, the version check, the built-in push relay, the official extension directory, the connector, sender icons, map links and OpenPGP key lookups at other domains. Plugins that declare network access don't run; the others do. The page's security policy then allows only the hosts listed below."
           >
             <div className="flex items-center gap-1.5" data-testid="third-party-switch">
               <SourceBadge source={state.source} label={state.source === 'env' ? 'NO_THIRD_PARTY_TRAFFIC' : 'config.json'} />

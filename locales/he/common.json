@@ -1,4 +1,141 @@
 {
+  "policy_impact": {
+    "title": "הערכת מספר החשבונות שיושפעו",
+    "description": "יש להזין חשבון אחד בכל שורה ואחריו את כתובות הקבוצות שהוא שייך אליהן. יש להפריד בין הכתובות ברווחים או בפסיקים. אפשר להזין עד 5,000 שורות ועד 512 KiB של טקסט. הבדיקה של Loomix מתבצעת בדפדפן שלך ורק על המדגם הזה. סגירת המקטע תמחק את המדגם.",
+    "sample": "כתובות של חשבונות וקבוצות",
+    "estimate": "הערכת ההשפעה",
+    "clear": "ניקוי המדגם",
+    "cancel": "ביטול",
+    "failed": "לא ניתן לחשב את ההשפעה. יש לבדוק את המדגם ולנסות שוב.",
+    "limit": "אפשר להזין עד 5,000 שורות ועד 512 KiB של טקסט.",
+    "duplicate": "החשבון בשורה {line} מופיע יותר מפעם אחת. יש לרכז את כל הקבוצות שלו בשורה אחת.",
+    "invalid": "יש לבדוק את הכתובות בשורה {line}. כל שורה חייבת לכלול כתובת חשבון ויכולה להכיל עד 4,096 תווים.",
+    "empty": "יש להזין חשבון אחד לפחות.",
+    "result": "ההגדרות שחלות בפועל ישתנו ב־{affected} מתוך {total} החשבונות במדגם הזה."
+  },
+  "guest_schedule": {
+    "loading": "בטעינה…",
+    "duration": "משך הפגישה בדקות: {minutes}. השעות מוצגות לפי אזור הזמן {zone}.",
+    "poll": "סקר לתיאום פגישה",
+    "closed": "ההצבעה הסתיימה.",
+    "unavailable": "הסקר לא זמין. יש לבדוק את ההזמנה או לנסות שוב מאוחר יותר.",
+    "deadline": "מועד סיום ההצבעה: {date}",
+    "saved": "ההצבעה נשמרה. אפשר לשנות אותה עד לסיום ההצבעה.",
+    "failed": "לא ניתן לשמור את ההצבעה. יש לבדוק אם הסקר עדיין פתוח.",
+    "yes": "מתאים לי",
+    "prefer": "מועד מועדף",
+    "no": "לא מתאים לי",
+    "save": "שמירת ההצבעה",
+    "booking": "בקשה לפגישה",
+    "inactive": "הבקשה הזו כבר לא פעילה. יש להשתמש בקישור המקורי או לפנות למארגן.",
+    "limit": "הגעת למכסת הבקשות. אפשר לנסות שוב מאוחר יותר.",
+    "conflict": "המועד או הבקשה השתנו. יש לרענן את הדף כדי לראות את האפשרויות העדכניות.",
+    "invalid": "יש לבדוק את כתובת הדוא״ל ואת השעה.",
+    "paused": "הדף או הבקשה אינם זמינים. יש לשמור את הקישור ולבקש מהמארגן לרענן את דפי הזמנת הפגישות שלו.",
+    "withdrawn": "הבקשה נמשכה בחזרה.",
+    "offline": "לא ניתן לטעון את הבקשה. יש לבדוק את הקישור ולנסות שוב.",
+    "approved": "המארגן אישר את הבקשה",
+    "pending": "ממתינה לאישור",
+    "receipt": "כדי לעקוב אחר הבקשה, יש לשמור את כתובת הדף הפרטי הזה. כל מי שיש לו גישה לקישור יכול לנהל בקשה שממתינה לאישור.",
+    "wait": "יש להמתין להזמנה ביומן. כדי לשנות את הפגישה או לבטל אותה, יש להשיב להזמנה.",
+    "another": "בחירת מועד אחר",
+    "choose": "יש לבחור את המועד המבוקש",
+    "email": "כתובת דוא״ל לקבלת ההזמנה",
+    "approval": "המארגן צריך לאשר את הבקשה לפני שליחת ההזמנה.",
+    "change": "שינוי הבקשה",
+    "request": "שליחת בקשה לפגישה",
+    "empty": "אין מועדים נוספים זמינים.",
+    "confirm": "אישור משיכת הבקשה",
+    "withdraw": "משיכת הבקשה",
+    "refresh": "רענון"
+  },
+  "booking_pages": {
+    "title": "דפי הזמנה",
+    "turn_on": "הפעלת דפי הזמנה",
+    "error_times": "בדקו את הזמנים. כל זמן חייב להיות ייחודי, אחרי זמן ההתראה המינימלי ובתוך שנה.",
+    "error_changed": "הבקשה או הדף השתנו. רעננו לפני שתמשיכו.",
+    "error_unavailable": "דפי ההזמנה אינם זמינים. בדקו את החשבון והחיבור.",
+    "error_failed": "לא ניתן היה לשמור או לטעון את דפי ההזמנה. נסו שוב.",
+    "busy": "היומן שלכם תפוס בזמן הזה. פתרו את ההתנגשות לפני האישור.",
+    "no_conflict": "לא דווחה התנגשות. האישור מעדכן את דף האורח. צרו את ההזמנה בנפרד.",
+    "availability_unknown": "לא ניתן לקבל זמינות. בדקו את היומן ידנית לפני אישור סופי.",
+    "appointment_type": "סוג הפגישה",
+    "location": "מיקום ציבורי",
+    "time_zone": "אזור זמן",
+    "duration": "משך בדקות",
+    "buffer": "מרווח בדקות מכל צד (שתי הפגישות מוסיפות את המרווח שלהן)",
+    "notice": "זמן התראה מינימלי בדקות",
+    "advance": "כמה ימים מראש להציע",
+    "start": "התחלה {number}",
+    "add_time": "הוספת זמן",
+    "remove_time": "הסרת הזמן האחרון",
+    "publish_note": "כל מי שיש לו את הקישור רואה את סוג הפגישה, המיקום והזמנים המוצעים ויכול לשלוח כתובת דוא״ל לא מאומתת. בקשות דורשות את אישורכם. הפרסום לא בודק ולא שומר דבר ביומן.",
+    "back": "חזרה",
+    "publish": "פרסום הדף",
+    "new": "דף הזמנה חדש",
+    "refresh": "רענון",
+    "refresh_note": "רעננו את הדפים לפחות פעם ב־30 יום כדי שימשיכו לקבל בקשות. שינויים בכללי הגישה ליומן עלולים גם להשהות קישורי אורחים עד הרענון.",
+    "empty": "אין עדיין דפים. פרסמו זמנים מוגדרים שאורחים יוכלו לבקש.",
+    "limit": "מחקו דף מושהה כדי ליצור דף נוסף. המגבלה שלכם היא עשרה דפים.",
+    "page_paused": "{title} (מושהה)",
+    "page_published": "{title} (פורסם)",
+    "page_details": "{minutes} דק׳, {zone}. בקשות: {count}",
+    "public_link": "קישור ציבורי",
+    "resume": "המשך",
+    "pause": "השהיית בקשות",
+    "confirm_delete": "אישור מחיקה",
+    "delete": "מחיקת הדף",
+    "request_pending": "{email} (ממתין לאישור)",
+    "request_approved": "{email} (אושר)",
+    "past": "פגישה שעברה",
+    "confirm_approval": "אישור סופי",
+    "approve": "בדיקה ואישור",
+    "create_invitation": "יצירת הזמנה",
+    "confirm_removal": "אישור הסרה",
+    "remove": "הסרת הבקשה",
+    "remove_note": "הזמן עשוי להתפנות שוב. הודיעו לאורח ובטלו בנפרד כל הזמנת יומן.",
+    "loading": "טוען…"
+  },
+  "meeting_polls": {
+    "title": "סקרי פגישות",
+    "turn_on": "הפעלת סקרי פגישות",
+    "error_search": "הזינו אורחים, משך ומועד אחרון עתידי להצבעה לפני החיפוש.",
+    "rate_limited": "הגעתם למגבלת בדיקות הזמינות. נסו שוב מאוחר יותר.",
+    "availability_unavailable": "לא ניתן לקבל זמינות.",
+    "no_times": "לא נמצאו זמנים בעשרת ימי העבודה הקרובים.",
+    "not_checked": "זמינות לא ידועה עבור {emails}",
+    "check_again": "בדקו שוב את הזמינות לפני שליחת הזמנות.",
+    "check_failed": "לא ניתן היה לבדוק זמינות. הזינו זמנים ידנית.",
+    "error_invalid": "בחרו זמנים עתידיים שונים בתוך שנה, מועד אחרון לפני האפשרות הראשונה ועד 50 כתובות שונות.",
+    "error_conflict": "בדקו את מצב הסקר ואת המגבלה של 25 סקרים. רעננו כדי לראות שינויים.",
+    "error_unavailable": "הסקרים אינם זמינים. בדקו את החשבון והחיבור.",
+    "error_failed": "הסקרים אינם זמינים. נסו שוב.",
+    "meeting_title": "כותרת הפגישה",
+    "guests": "כתובות הדוא״ל של האורחים, מופרדות בפסיקים",
+    "deadline": "מועד אחרון להצבעה",
+    "suggest": "הצעת זמנים אחרי המועד האחרון",
+    "option": "אפשרות {number}",
+    "create_note": "אחרי היצירה, שתפו עם כל אורח את קישור ההצבעה שלו באופן פרטי. כל מי שיש לו את הקישור יכול לשנות את ההצבעה. לא נשמר זמן ביומן.",
+    "create": "יצירת סקר",
+    "new": "סקר חדש",
+    "limit": "מחקו סקר סגור או מבוטל כדי ליצור סקר נוסף. המגבלה שלכם היא 25 סקרים.",
+    "refresh_note": "רעננו את הסקרים לפחות פעם ב־30 יום כדי שההצבעה תישאר פתוחה. שינויים בכללי הגישה ליומן עלולים גם להשהות קישורי אורחים עד הרענון.",
+    "empty": "אין עדיין סקרים. שאלו את האורחים אילו זמנים מתאימים להם.",
+    "poll_open": "{title} (פתוח)",
+    "poll_expired": "{title} (פג תוקף)",
+    "poll_closed": "{title} (סגור)",
+    "poll_cancelled": "{title} (בוטל)",
+    "details": "{minutes} דק׳, {zone}. מועד אחרון {deadline}. הצביעו: {voted} מתוך {total}",
+    "option_counts": "פנויים: {available}, מועדף: {preferred}",
+    "create_event_for": "יצירת אירוע ב־{time}",
+    "create_event": "יצירת אירוע",
+    "link_note": "שלחו כל קישור רק לאורח שלו. כל מי שיש לו אותו יכול להצביע בשמו.",
+    "close": "סגירת ההצבעה",
+    "cancel": "ביטול הסקר",
+    "delete": "מחיקת הסקר",
+    "confirm_close": "אישור סגירה",
+    "confirm_cancel": "אישור ביטול"
+  },
   "login": {
     "title": "Webmail",
     "username_label": "דוא״ל",
@@ -23,7 +160,8 @@
       "oauth_issuer_mismatch": "ההתחברות דרך ספק זה אינה מוגדרת כראוי. מנהל המערכת צריך להגדיר את כתובת המנפיק (issuer) שלו.",
       "token_exchange_failed": "הסיסמה והקוד התקבלו, אך שרת הדואר סירב לפתוח הפעלה עבור האפליקציה הזו. בקשו ממנהל המערכת לבדוק את הגדרות לקוח ה-OAuth.",
       "login_refused": "שרת הדואר דחה את הכניסה הזו לפני שבדק את הקוד שלך. בקש ממנהל המערכת לבדוק את הגדרות לקוח ה-OAuth.",
-      "primary_sign_in_required": "קודם צריך להתחבר לחשבון הראשי שלך. אפשר להוסיף את השרת הזה רק כחשבון נוסף."
+      "primary_sign_in_required": "קודם צריך להתחבר לחשבון הראשי שלך. אפשר להוסיף את השרת הזה רק כחשבון נוסף.",
+      "server_too_old": "Loomix דורש Stalwart 1.0.3 ומעלה. עדכנו את Stalwart, או השתמשו ב-Loomix 1.22 עד אז."
     },
     "show_password": "הצג סיסמה",
     "hide_password": "הסתר את הסיסמה",
@@ -47,19 +185,7 @@
     "or": "אוֹ",
     "sign_in_sso": "היכנס באמצעות SSO",
     "add_account_title": "הוסף חשבון",
-    "add_account_subtitle": "היכנס עם חשבון אחר",
     "subtitle": "התחברו לחשבון שלכם",
-    "version": {
-      "details": "פרטי הגרסה",
-      "version_line": "גרסה: {value}",
-      "build_line": "בנייה: {value}",
-      "latest_line": "העדכנית ביותר: {value}",
-      "copy": "העתקת פרטי הגרסה",
-      "security_update": "יש עדכון אבטחה",
-      "unsupported": "הגרסה הזו כבר לא נתמכת",
-      "new_version": "יש גרסה חדשה",
-      "release_notes": "הערות שחרור"
-    },
     "cancel": "ביטול",
     "website": "אתר",
     "imprint": "פרטי מוציא לאור",
@@ -117,13 +243,6 @@
     "reason_max": "נותקת כי ההפעלה הגיעה לאורך המרבי של {hours, plural, one {שעה אחת} two {שעתיים} other {# שעות}}.",
     "drafts_not_saved": "לא ניתן היה לשמור הודעה פתוחה אחת או יותר כטיוטה.",
     "seconds_left": "{seconds, plural, one {נותרה שנייה אחת} two {נותרו שתי שניות} other {נותרו # שניות}}"
-  },
-  "totp_reauth": {
-    "title": "פג תוקף ההפעלה",
-    "description": "קוד האימות הדו-שלבי השתנה. כדי להמשיך, הזינו קוד חדש מאפליקציית האימות.",
-    "oauth_hint": "כדי שהבקשה הזו לא תחזור, בקשו מהמנהל להפעיל כניסה עם OAuth (ה-OAuth המובנה של Stalwart או ספק זהויות חיצוני).",
-    "code_label": "קוד אימות",
-    "verify": "אימות"
   },
   "ux_p3_words": {
     "appearance_description": "שינוי המראה של {appName}.",
@@ -227,6 +346,8 @@
     "mail": "דוֹאַר",
     "nav_label": "ניווט",
     "add_app": "אפליקציות",
+    "more_apps": "עוד",
+    "more_apps_marked": "עוד, עם פריטים חדשים",
     "unified_inbox": "תיבת דואר מאוחדת",
     "unified_sent": "הכל נשלח",
     "unified_drafts": "הכל טיוטות",
@@ -299,8 +420,6 @@
     "show_popular": "פּוֹפּוּלָרִי",
     "show_all": "כֹּל",
     "no_icons_found": "לא נמצאו אייקונים",
-    "inline_badge": "מוטבע",
-    "tab_badge": "כרטיסייה",
     "show_on_mobile": "הצג בנייד"
   },
   "email_list": {
@@ -353,7 +472,6 @@
     "conversations_count_simple": "שיחות{count}",
     "no_conversations": "אין שיחות",
     "loading_more": "טוען אימיילים נוספים...",
-    "no_more_emails": "אין יותר מיילים לטעינה",
     "batch_actions": {
       "select": "בחר אימיילים",
       "select_row": "בחירת {sender}: {subject}",
@@ -361,8 +479,6 @@
       "mark_read": "סמן כנקרא",
       "mark_unread": "סמן כלא נקרא",
       "delete": "לִמְחוֹק",
-      "delete_confirm_title": "למחוק את ההודעות האלה?",
-      "delete_confirm_message": "האם למחוק {count, plural, one {הודעת דוא״ל אחת} other {# הודעות דוא״ל}}?",
       "clear_selection": "נקה בחירה",
       "more": "פעולות נוספות לבחירה",
       "selected_messages": "{count, plural, one {דוא״ל 1} other {# דוא״ל}} שנבחרו"
@@ -402,14 +518,6 @@
     "reschedule_send": "תזמן מחדש",
     "cancel_and_edit": "בטל וערוך",
     "cancel_and_compose_again": "בטל והרכיב שוב",
-    "confirm_remove": {
-      "delete_title": "{count, plural, one {למחוק את ההודעה הזו?} other {למחוק # הודעות?}}",
-      "delete_message": "{count, plural, one {היא תועבר לאשפה.} other {הן יועברו לאשפה.}}",
-      "archive_title": "{count, plural, one {להעביר את ההודעה הזו לארכיון?} other {להעביר # הודעות לארכיון?}}",
-      "archive_message": "{count, plural, one {היא תועבר לארכיון שלך.} other {הן יועברו לארכיון שלך.}}",
-      "delete": "מחק",
-      "archive": "העבר לארכיון"
-    },
     "status": {
       "folder_loaded": "{folder}: {count, plural, =0 {אין הודעות} one {הודעה אחת} other {# הודעות}}",
       "search_results": "{count, plural, =0 {אין תוצאות} one {תוצאה אחת} other {# תוצאות}}"
@@ -423,6 +531,10 @@
       "next": "העמוד הבא",
       "position": "{more, select, yes {עמוד {page} מתוך {pages} או יותר} other {עמוד {page} מתוך {pages}}}"
     }
+  },
+  "category_tab_strip": {
+    "earlier": "קטגוריות קודמות",
+    "later": "קטגוריות נוספות"
   },
   "mail_list_extra": {
     "selected_conversations": "{count, plural, one {נבחרה שיחה אחת} two {נבחרו שתי שיחות} other {נבחרו # שיחות}}",
@@ -476,6 +588,7 @@
     "save_pending": "עדיין לא נשמר. Loomix ינסה שוב כשהשרת יענה."
   },
   "email_viewer": {
+    "copy_link_address": "העתק את כתובת הקישור",
     "no_email_selected": "לא נבחר אימייל",
     "no_email_description": "בחר אימייל מהרשימה כדי להציג אותו כאן",
     "no_conversation_selected": "לא נבחרה שיחה",
@@ -496,6 +609,7 @@
     "mark_unread": "סמן כלא נקרא",
     "mark_read": "סמן כנקרא",
     "print": "הדפס",
+    "print_all": "הדפסת הכול",
     "view_source": "צפה במקור",
     "fullscreen": "מסך מלא",
     "exit_fullscreen": "יציאה ממסך מלא",
@@ -506,6 +620,28 @@
     "keyboard_shortcuts": "קיצורי מקשים",
     "email_source": "מקור דוא\"ל",
     "draft_banner": "הודעה זו היא טיוטה",
+    "own_response": {
+      "replied_on": "השבת להודעה זו ב-{date}.",
+      "replied": "השבת להודעה זו.",
+      "forwarded_on": "העברת הודעה זו ב-{date}.",
+      "forwarded": "העברת הודעה זו."
+    },
+    "license_activation": {
+      "label": "רישיון Loomix",
+      "prompt": "קובץ רישיון Loomix מצורף.",
+      "details": "{customer} · {plan}",
+      "replaces_current": "מחליף את הרישיון המותקן כעת בשרת זה.",
+      "activate": "הפעלת רישיון",
+      "replace": "החלפת רישיון",
+      "activated": "רישיון Loomix הופעל בשרת זה.",
+      "already_active": "רישיון Loomix זה פעיל בשרת זה.",
+      "newer_active": "גרסה חדשה יותר של רישיון Loomix זה כבר פעילה בשרת זה.",
+      "sign_in_prompt": "קובץ רישיון Loomix מצורף. היכנסו ללוח הניהול כדי להפעיל אותו בשרת זה.",
+      "open_admin": "פתיחת הגדרות הרישיון",
+      "sign_in_admin": "כניסה לניהול",
+      "read_failed": "לא ניתן לקרוא את קובץ הרישיון.",
+      "activate_failed": "לא ניתן להפעיל את הרישיון."
+    },
     "edit_draft": "ערוך",
     "copy_source": "העתק ללוח",
     "source_loading": "טוען את המקור",
@@ -521,6 +657,7 @@
     "download": "הורד",
     "download_all": "הורד הכל",
     "download_all_partial": "{count, plural, one {# קובץ מצורף הושמט מקובץ ה-ZIP.} two {# קבצים מצורפים הושמטו מקובץ ה-ZIP.} other {# קבצים מצורפים הושמטו מקובץ ה-ZIP.}}",
+    "downloading": "מוריד...",
     "from": "מאת",
     "to": "אל",
     "cc": "עותק",
@@ -530,6 +667,7 @@
     "show_details": "הצג פרטים",
     "hide_details": "הסתר פרטים",
     "external_content_warning": "תמונות ותוכן חיצוני נחסמו",
+    "external_content_label": "תוכן חיצוני",
     "load_external_content": "טען תמונות",
     "trust_sender": "בטח תמיד בשולח הזה",
     "sender_check": {
@@ -749,8 +887,10 @@
     "more": "יותר",
     "read_receipt": {
       "prompt": "השולח ביקש קבלת דואר:",
+      "label": "אישור קריאה",
       "send": "שלח קבלה",
       "ignore": "התעלם",
+      "requested_by": "התבקש על ידי {address}",
       "sent": "קבלת דואר נשלחה.",
       "send_failed": "לא היה ניתן לשלוח קבלת דואר",
       "mdn_subject": "קרא: {subject}",
@@ -904,6 +1044,8 @@
     "plugin_panel_hide": "הסתרת חלונית התוסף",
     "plugin_panel": "חלונית התוסף",
     "copy": "העתק",
+    "quick_reply_saved_to_drafts": "לא נשלח. נשמר בטיוטות.",
+    "quick_reply_copy_in_drafts": "עותק נמצא בטיוטות.",
     "contact_added": "איש הקשר נוסף",
     "save_to_files": {
       "title": "שמירה בקבצים",
@@ -980,11 +1122,39 @@
     "show": "הצגה"
   },
   "mail_p3_actions": {
-    "move_to_inbox": "העברה לדואר הנכנס",
+    "move_to_inbox": "העברה לדואר הנכנס"
+  },
+  "remove_questions": {
+    "delete_title": "{count, plural, one {למחוק את ההודעה הזו?} other {למחוק # הודעות?}}",
+    "delete_message": "{count, plural, one {היא תועבר לאשפה.} other {הן יועברו לאשפה.}}",
+    "delete_conversation_title": "למחוק את השיחה הזו?",
+    "delete_conversation_message": "ההודעות שלה יועברו לאשפה.",
+    "includes_sent": "{count, plural, one {זה כולל הודעה ששלחת.} other {זה כולל # הודעות ששלחת.}}",
+    "archive_title": "{count, plural, one {להעביר את ההודעה הזו לארכיון?} other {להעביר # הודעות לארכיון?}}",
+    "archive_message": "{count, plural, one {היא תועבר לארכיון שלך.} other {הן יועברו לארכיון שלך.}}",
+    "archive_conversation_title": "להעביר את השיחה הזו לארכיון?",
+    "archive_conversation_message": "ההודעות שלה יועברו לארכיון שלך.",
+    "delete": "מחק",
+    "archive": "העבר לארכיון",
+    "delete_confirm_title": "למחוק את ההודעות האלה?",
+    "delete_confirm_message": "האם למחוק {count, plural, one {הודעת דוא״ל אחת} other {# הודעות דוא״ל}}?",
     "delete_forever_title": "למחוק את ההודעה הזו לצמיתות?",
     "delete_forever_batch_title": "{count, plural, one {למחוק את ההודעה הזו לצמיתות?} other {למחוק את # ההודעות האלה לצמיתות?}}",
     "delete_forever_message": "לא תהיה דרך לשחזר אותה.",
-    "delete_forever_batch_message": "{count, plural, one {לא תהיה דרך לשחזר אותה.} other {לא תהיה דרך לשחזר אותן.}}"
+    "delete_forever_batch_message": "{count, plural, one {לא תהיה דרך לשחזר אותה.} other {לא תהיה דרך לשחזר אותן.}}",
+    "delete_conversation_forever_title": "למחוק את השיחה הזו לצמיתות?",
+    "delete_conversation_forever_message": "{count, plural, one {לא תהיה דרך לשחזר את ההודעה שלה.} other {לא תהיה דרך לשחזר את # ההודעות שלה.}}",
+    "delete_mixed_message": "{forever, plural, one {הודעה אחת תימחק לצמיתות} other {# הודעות יימחקו לצמיתות}}, {trash, plural, one {ואחת תועבר לאשפה} other {ו־# יועברו לאשפה}}.",
+    "leave_line": "{count, plural, one {היא יוצאת מ{folder} ונשארת בתיקייה האחרת שלה.} other {# הודעות יוצאות מ{folder} ונשארות בתיקיות האחרות שלהן.}}",
+    "leave_title": "להסיר מ-{folder}?",
+    "remove": "הסרה",
+    "delete_conversations_title": "{count, plural, one {למחוק את השיחה הזו?} other {למחוק # שיחות?}}",
+    "delete_conversations_message": "{count, plural, one {ההודעות שלה יועברו לאשפה.} other {ההודעות שלהן יועברו לאשפה.}}",
+    "delete_conversations_confirm_message": "האם למחוק {count, plural, one {שיחה אחת} other {# שיחות}}?",
+    "delete_conversations_forever_title": "{count, plural, one {למחוק את השיחה הזו לצמיתות?} other {למחוק # שיחות לצמיתות?}}",
+    "delete_mixed_forever_leave": "{forever, plural, one {הודעה אחת תימחק לצמיתות} other {# הודעות יימחקו לצמיתות}}, {leave, plural, one {אחת תוסר מ-{folder} ותישאר בתיקייה האחרת} other {# יוסרו מ-{folder} ויישארו בתיקיות האחרות}}.",
+    "delete_mixed_trash_leave": "{trash, plural, one {הודעה אחת תועבר לאשפה} other {# הודעות יועברו לאשפה}}, {leave, plural, one {אחת תוסר מ-{folder} ותישאר בתיקייה האחרת} other {# יוסרו מ-{folder} ויישארו בתיקיות האחרות}}.",
+    "delete_mixed_all": "{forever, plural, one {הודעה אחת תימחק לצמיתות} other {# הודעות יימחקו לצמיתות}}, {trash, plural, other {# לאשפה}}, {leave, plural, one {אחת תוסר מ-{folder} ותישאר בתיקייה האחרת} other {# יוסרו מ-{folder} ויישארו בתיקיות האחרות}}."
   },
   "external_mail": {
     "sender_label": "חיצוני",
@@ -1023,6 +1193,7 @@
     "pick_required": "בחירת סיווג",
     "required_hint": "הארגון שלך מחייב סיווג.",
     "required_toast": "יש לבחור סיווג לפני השליחה.",
+    "encryption_required": "תווית זו מחייבת הצפנה. יש להפעיל הצפנת S/MIME או OpenPGP בעת כתיבת ההודעה.",
     "quick_reply_needs_label": "התשובה הזו צריכה סיווג. יש לבחור סיווג כאן ואז לשלוח.",
     "forward_needs_label": "נדרש סיווג. יש להעביר את ההודעה מהעורך.",
     "received_hint": "נקבע על ידי תוכנת הדואר של השולח. כל אחד יכול לקבוע סיווג, ולכן הוא לא מוכיח דבר."
@@ -1061,6 +1232,7 @@
     "to_placeholder": "כתובות אימייל של נמענים",
     "cc_placeholder": "נמענים עותק",
     "bcc_placeholder": "נמעני עותק מוסתר",
+    "domain_typo_hint": "האם התכוונת ל-{address}?",
     "subject_placeholder": "נושא",
     "cc_label": "עותק:",
     "bcc_label": "עותק מוסתר:",
@@ -1086,6 +1258,8 @@
     "attach_from_device": "העלאה מהמכשיר הזה",
     "templates_menu": "תבניות",
     "insert_template": "הוספת תבנית…",
+    "signature": "חתימה",
+    "insert_signature": "הוספת חתימה",
     "options": "אפשרויות",
     "tags": "תגים",
     "option_plain_text": "טקסט פשוט",
@@ -1121,6 +1295,7 @@
     "drop_files": "שחרר קבצים לצירוף",
     "show_less": "הצג פחות",
     "send_failed": "שליחת האימייל נכשלה",
+    "send_changed_while_sending": "ההודעה השתנתה בזמן השליחה. בדקו אותה ושלחו שוב.",
     "send_timeout": "השרת הפסיק להגיב. בדקו את תיקיית הנשלחים לפני שליחה חוזרת — ייתכן שההודעה כבר נשלחה.",
     "submission_quota": "בשרת יש יותר מדי רשומות של הודעות שנשלחו עבור החשבון הזה. Loomix הסיר את אלה שיכול היה; אם זה ממשיך לקרות, בקשו ממנהל המערכת להגדיל את מגבלת שליחת הדואר.",
     "submission_limit": "השרת סירב לשלוח את ההודעה כי הושגה מגבלה: {reason}",
@@ -1188,8 +1363,16 @@
       "back": "חזור לעריכה"
     },
     "placeholder_words": {
-      "before": ["הכנס", "הכניסו", "הזן", "הוסף"],
-      "after": ["שלך", "שלכם"],
+      "before": [
+        "הכנס",
+        "הכניסו",
+        "הזן",
+        "הוסף"
+      ],
+      "after": [
+        "שלך",
+        "שלכם"
+      ],
       "unfinished": []
     },
     "schedule_send": "תזמן שליחה",
@@ -1246,6 +1429,7 @@
       "link_address": "כתובת הקישור",
       "link_text": "טקסט",
       "link_invalid": "הכתובת לא יכולה להכיל רווחים",
+      "link_unsupported": "הכתובת הזו לא יכולה להיות קישור. לקובץ או לתיקיית רשת, כתבו את הנתיב כטקסט.",
       "table": "טבלה",
       "format_painter": "העתק עיצוב",
       "clear_formatting": "ניקוי עיצוב",
@@ -1348,7 +1532,6 @@
   "compose_dock": {
     "open_draft": "פתיחה",
     "reply_type": "סוג התשובה: {kind}",
-    "resize_reply": "שינוי גודל התשובה",
     "fields_menu": "שדות נוספים"
   },
   "confirm_dialog": {
@@ -1402,6 +1585,16 @@
     "source_copied": "המקור הועתק ללוח",
     "error_sending": "שליחת האימייל נכשלה",
     "error_deleting": "מחיקת האימייל נכשלה",
+    "some_not_deleted": "{count, plural, one {לא ניתן היה למחוק הודעה אחת} other {לא ניתן היה למחוק # הודעות}}",
+    "deleted_mixed": "{forever, plural, one {הודעה אחת נמחקה לצמיתות} other {# הודעות נמחקו לצמיתות}}, {trash, plural, one {ואחת הועברה לאשפה} other {ו־# הועברו לאשפה}}",
+    "server_said": "השרת השיב: {reason}",
+    "delete_refused": "השרת סירב למחוק אותן בלי לציין סיבה.",
+    "delete_trash_missing": "באחד החשבונות אין תיקיית אשפה.",
+    "spam_own_copies": "{count, plural, one {לא דווח כספאם: את ההודעה הזו שלחת בעצמך.} other {לא דווחו כספאם: את ההודעות האלה שלחת בעצמך.}}",
+    "row_only_drafts": "{count, plural, one {לא שונה: זו טיוטה. פתח את הטיוטות כדי לשנות אותה.} other {לא שונו: אלה טיוטות. פתח את הטיוטות כדי לשנות אותן.}}",
+    "archive_own_copies": "{count, plural, one {לא הועברה לארכיון: את ההודעה הזו שלחת בעצמך, היא נשארת בפריטים שנשלחו.} other {לא הועברו לארכיון: את ההודעות האלה שלחת בעצמך, הן נשארות בפריטים שנשלחו.}}",
+    "left_folder": "{count, plural, one {הוסרה מ{folder}. היא נשארת בתיקייה האחרת שלה.} other {# הוסרו מ{folder}. הן נשארות בתיקיות האחרות שלהן.}}",
+    "plugin_stopped_action": "תוסף עצר פעולה זו.",
     "error_loading": "טעינת האימייל נכשלה",
     "new_email": "מייל חדש",
     "new_email_from": "מ-{sender}",
@@ -1423,15 +1616,6 @@
     "email_tagged": "אימייל מתויג",
     "emails_tagged": "דוא\"ל{count}מתויג",
     "tag_failed": "התיוג נכשל",
-    "identity_created": "הזהות נוצרה",
-    "identity_updated": "הזהות עודכנה",
-    "identity_deleted": "הזהות נמחקה",
-    "identity_set_primary": "הזהות הראשית עודכנה",
-    "identity_create_failed": "יצירת זהות נכשלה:{error}",
-    "identity_update_failed": "עדכון הזהות נכשל:{error}",
-    "identity_delete_failed": "מחיקת הזהות נכשלה:{error}",
-    "identity_unauthorized": "אינך מורשה לשלוח מכתובת דוא\"ל זו",
-    "identity_not_found": "זהות לא נמצאה",
     "vacation_saved": "הגדרות ההיעדרות נשמרו",
     "vacation_save_failed": "שמירת הגדרות ההיעדרות נכשלה",
     "filters_saved": "המסננים נשמרו",
@@ -1462,7 +1646,10 @@
     "emails_marked_unread": "{count, plural, one {הודעה אחת סומנה כלא נקראה} other {# הודעות סומנו כלא נקראו}}",
     "tag_removed": "התגית הוסרה",
     "tag_removed_count": "{count, plural, one {התגית הוסרה מהודעה אחת} other {התגית הוסרה מ-# הודעות}}",
-    "new_mail_count": "{count, plural, one {הודעה חדשה אחת} other {# הודעות חדשות}}"
+    "new_mail_count": "{count, plural, one {הודעה חדשה אחת} other {# הודעות חדשות}}",
+    "deleted_mixed_forever_leave": "{forever, plural, one {הודעה אחת נמחקה לצמיתות} other {# הודעות נמחקו לצמיתות}}, {leave, plural, other {# הוסרו מ-{folder}}}",
+    "deleted_mixed_trash_leave": "{trash, plural, one {הודעה אחת הועברה לאשפה} other {# הודעות הועברו לאשפה}}, {leave, plural, other {# הוסרו מ-{folder}}}",
+    "deleted_mixed_all": "{forever, plural, one {הודעה אחת נמחקה לצמיתות} other {# הודעות נמחקו לצמיתות}}, {trash, plural, other {# לאשפה}}, {leave, plural, other {# הוסרו מ-{folder}}}"
   },
   "org_notice": {
     "label": "הודעה",
@@ -1508,8 +1695,7 @@
     "edit_as_html": "עריכה כ־HTML",
     "edit_formatted": "חזרה לעורך העיצוב",
     "html_source_label": "חתימה כ־HTML",
-    "signature_size": "בשימוש {bytes} מתוך {max} בתים",
-    "signature_too_long": "ארוכה מדי עבור השרת ({bytes} מתוך {max} בתים). קצרו אותה."
+    "signature_refused": "השרת לא קיבל חתימה ארוכה כל כך ({bytes} בתים). קצרו אותה."
   },
   "retention_notice": {
     "line": "ההודעות כאן נמחקות {count, plural, one {יום אחד} two {יומיים} other {# ימים}} אחרי שהועברו לכאן."
@@ -1754,15 +1940,7 @@
         "description": "הסתר את בורר החשבונות בחלק העליון של סרגל הצד של התיקיות. אתה עדיין יכול להחליף חשבונות ממסילת הניווט התחתונה."
       },
       "sidebar_account_switcher": {
-        "label": "מחליף החשבונות בראש סרגל הצד",
-        "description": "מציג את מחליף החשבונות מעל התיקיות ואת כפתור הכתיבה העגול מעל רשימת ההודעות. כבו את האפשרות כדי להציב את כפתור הכתיבה מעל התיקיות במקום זאת."
-      },
-      "compose_placement": {
-        "label": "כפתור כתיבה",
-        "description": "איפה כפתור הכתיבה נמצא במחשב. בטלפון הוא תמיד מעל רשימת ההודעות.",
-        "floating": "מעל רשימת ההודעות",
-        "sidebar": "בראש סרגל התיקיות",
-        "rail": "בראש סרגל הניווט"
+        "label": "מחליף החשבונות בראש סרגל הצד"
       },
       "show_rail_account_list": {
         "label": "הצג אווטרים של חשבון על רכבת ניווט",
@@ -1917,17 +2095,17 @@
         "relax": "תירגע"
       },
       "push_all": {
-          "title": "All accounts",
-          "description": "Turn push on or off for several accounts at once. One browser subscription serves them all.",
-          "select_all": "Select every connected account",
-          "state_on": "notifications on",
-          "state_off": "notifications off",
-          "enable_selected": "Enable for selected",
-          "disable_selected": "Disable for selected",
-          "result_enabled": "Notifications enabled for {count} accounts.",
-          "result_partial": "Enabled for {enabled} accounts; {failed} could not be enabled.",
-          "result_disabled": "Notifications disabled for {count} accounts."
-        },
+        "title": "All accounts",
+        "description": "Turn push on or off for several accounts at once. One browser subscription serves them all.",
+        "select_all": "Select every connected account",
+        "state_on": "notifications on",
+        "state_off": "notifications off",
+        "enable_selected": "Enable for selected",
+        "disable_selected": "Disable for selected",
+        "result_enabled": "Notifications enabled for {count} accounts.",
+        "result_partial": "Enabled for {enabled} accounts; {failed} could not be enabled.",
+        "result_disabled": "Notifications disabled for {count} accounts."
+      },
       "sound_selection": {
         "title": "צליל",
         "description": "בחר איזה צליל להפעיל עבור התראות",
@@ -1995,6 +2173,7 @@
         "error_not_granted": "ההתראות לא אושרו, ולכן התראות הפוש נשארות כבויות.",
         "error_verification_timeout": "שרת הדואר לא אישר את המכשיר הזה בזמן, ולכן התראות הפוש נשארות כבויות. נסה שוב בעוד דקה.",
         "error_relay": "אי אפשר להגיע כרגע לממסר ההתראות, ולכן התראות הפוש נשארות כבויות. נסה שוב מאוחר יותר.",
+        "error_push_service": "הדפדפן הזה לא הצליח להתחבר לשירות ההתראות שלו, ולכן התראות הפוש נשארות כבויות. ב-Brave, הפעילו את \"Use Google services for push messaging\" תחת פרטיות ואבטחה והפעילו מחדש את הדפדפן. אחרת, ודאו ש-VPN, חומת אש או חוסם תוכן אינם חוסמים אותו, או השתמשו בדפדפן אחר.",
         "error_teardown": "התראות הפוש כבויות בדפדפן הזה, אבל לא ניתן היה להגיע לשרת הדואר או לממסר. ייתכן שהתראות ימשיכו להגיע עוד כמה ימים. כדי להפסיק אותן מוקדם יותר, כשתחזור להיות מחובר הפעל את ההגדרות המתקדמות ובטל את המכשיר הזה תחת מכשירים רשומים."
       }
     },
@@ -2052,14 +2231,14 @@
         "unread_first": "לא נקראו תחילה"
       },
       "unread_section_size": {
-        "label": "הודעות שלא נקראו שמוצגות",
-        "description": "כמה מההודעות החדשות ביותר שלא נקראו מוצגות במקטע \"לא נקראו תחילה\"",
         "5": "5 הודעות",
         "10": "10 הודעות",
         "15": "15 הודעות",
         "20": "20 הודעות",
         "25": "25 הודעות",
-        "50": "50 הודעות"
+        "50": "50 הודעות",
+        "label": "הודעות שלא נקראו שמוצגות",
+        "description": "כמה מההודעות החדשות ביותר שלא נקראו מוצגות במקטע \"לא נקראו תחילה\""
       },
       "clear_search_on_folder_change": {
         "label": "נקה את החיפוש בעת מעבר בין תיקיות",
@@ -2157,7 +2336,7 @@
       },
       "reply_under_message": {
         "label": "תשובות מתחת להודעה",
-        "description": "תשובה או העברה נפתחות מתחת להודעה שלהן, שנשארת קריאה מעליהן. כשהאפשרות כבויה, הן תופסות את כל חלונית הקריאה, כמו הודעה חדשה."
+        "description": "תשובה או העברה נפתחות מתחת להודעה שלהן, שמתקפלת לשורה אחת מעליהן. כשהאפשרות כבויה, הן תופסות את כל חלונית הקריאה, כמו הודעה חדשה."
       },
       "quick_reply": {
         "label": "תשובה מהירה",
@@ -2196,6 +2375,14 @@
       "always_light_mode": {
         "label": "הצג תמיד הודעות דוא\"ל במצב קל",
         "description": "הצגת הודעות, והטקסט שאתה כותב, על רקע בהיר גם כשהאפליקציה במצב כהה"
+      },
+      "always_collapse_quotes": {
+        "label": "כווץ תמיד טקסט מצוטט",
+        "description": "מסתיר טקסט מצוטט מאחורי ••• גם כשמופיעות אחריו תשובה או חתימה. כשההגדרה כבויה, מכווץ רק ציטוט שבסוף ההודעה."
+      },
+      "show_conversation": {
+        "label": "הצגת השיחה כולה",
+        "description": "פותח הודעה יחד עם שאר ההודעות בשיחה שלה. כשהאפשרות כבויה, מוצגת רק ההודעה שפתחת."
       },
       "external_content": {
         "label": "תוכן חיצוני",
@@ -2288,6 +2475,7 @@
         "label": "מפריד חתימה",
         "description": "הוסף קידומת לחתימה בעדכון סטנדרטי ״-- ״ (RFC 3676). כבה אם אתה מעדיף לזרום ישירות מההודעה שלך לחתימה."
       },
+      "allow_sub_addressing": "מתן אפשרות להוסיף תג כמו ‎+tag לכתובת השולח בעת כתיבת הודעה.",
       "sub_address_delimiter": {
         "label": "מפריד כתובת משנה",
         "description": "תו המפריד בין שם המשתמש שלך לתג כתובת משנה. תאם את המפריד שדואר השרת שלך משתמש בו (למשל user{delimiter}tag@domain.com).",
@@ -2331,9 +2519,21 @@
         "label": "הצעת נמענים מתיבות דואר משותפות",
         "description": "בשליחה מהכתובת של תיבת דואר משותפת, מוצעים גם האנשים שהתיבה הזו כתבה אליהם. בכניסה נקראות ההודעות האחרונות בתיקיית נשלח של כל תיבת דואר משותפת."
       },
+      "collect_recipient_addresses": {
+        "label": "איסוף כתובות שאתם כותבים אליהן",
+        "description": "אנשים שאתם שולחים אליהם דואר ושאינם באף אחד מספרי הכתובות שלכם נשמרים בספר הכתובות \"Collected Addresses\" בשרת ומוצעים בעת כתיבה. כשהאפשרות כבויה לא נאסף דבר חדש; את מה שכבר נמצא שם אפשר למחוק באנשי קשר."
+      },
       "hide_inline_image_attachments": {
         "label": "הסתר תמונות מוטבעות מקבצים מצורפים",
         "description": "תמונות מוטבעות בגוף ההודעה אינן מופיעות כקבצים מצורפים נפרדים"
+      },
+      "attachment_actions": {
+        "label": "לחצני קבצים מצורפים",
+        "description": "בחרו אילו לחצנים יוצגו בקובץ מצורף מעל ההודעה. לחיצה על הקובץ המצורף עדיין פותחת אותו",
+        "download": "הורדה",
+        "save_to_files": "שמירה בקבצים",
+        "rename": "שינוי שם",
+        "copy_as_file": "העתקה כקובץ"
       },
       "attachment_image_previews": {
         "label": "הצג תצוגות מקדימות בתמונות בקבצים מצורפים",
@@ -2478,9 +2678,6 @@
         "title": "משותף איתי",
         "description": "חשבונות קבוצתיים ומשותפים שאתה יכול לנהל. בחר אחד כדי לערוך את המסננים, המגיב לחופשה, לוחות השנה והאנשים שלו.",
         "shared_label": "חשבון משותף"
-      },
-      "sections": {
-        "addresses": "כתובות אימייל"
       }
     },
     "security": {
@@ -2616,7 +2813,6 @@
         "enabled": "הצפנה במנוחה מופעלת",
         "disabled_success": "ההצפנה במנוחה מושבתת",
         "error": "עדכון הגדרות ההצפנה נכשל",
-        "algorithm_label": "אלגוריתם הצפנה",
         "encrypt_on_append": "הצפן הודעות חדשות בעת ההעלאה",
         "allow_spam_training": "אפשר אימון זיהוי דואר זבל לפני הצפנת ההודעות",
         "enable_encryption": "הפעל הצפנה",
@@ -2709,19 +2905,9 @@
       }
     },
     "identities": {
-      "description": "נהל כתובות דוא\"ל שמהן תוכל לשלוח",
-      "identities_count": {
-        "label": "הזהויות שלך",
-        "description": "כתובות דוא\"ל מוגדרות לשליחה",
-        "count_zero": "אין זהויות",
-        "count_one": "1 זהות",
-        "count_other": "זהויות{count}"
-      },
-      "manage": "ניהול זהויות",
       "sub_addressing": {
         "label": "כתובת משנה",
-        "description": "השתמש בתגים כמוuser+tag@domain.comכדי לארגן דואר נכנס",
-        "learn_more": "למידע נוסף"
+        "description": "השתמש בתגים כמוuser+tag@domain.comכדי לארגן דואר נכנס"
       }
     },
     "vacation": {
@@ -2734,6 +2920,8 @@
         "label": "שליחת מענה אוטומטי",
         "description": "שלח תשובה אוטומטית לאנשים ששלחו לך דוא\"ל",
         "active": "פעיל",
+        "scheduled": "מתוזמן",
+        "expired": "פג תוקף",
         "inactive": "לא פעיל"
       },
       "date_range": {
@@ -3082,7 +3270,6 @@
         "stop": "לא להחיל כללים מאוחרים יותר"
       },
       "move_to_folder": "בחר תיקייה",
-      "copy_to_folder": "בחר תיקייה",
       "forward_to": "העבר לכתובת המייל",
       "forward_placeholder": "email@example.com",
       "forward_keep_copy": "שמור עותק",
@@ -3090,23 +3277,15 @@
       "forward_unavailable": "שרת זה אינו מאפשר העברה. פעולות העברה בכללי סינון לא ישפיעו.",
       "reject_message": "הודעת דחייה",
       "reject_placeholder": "האימייל שלך נדחה",
-      "label_name": "שם התווית",
       "label_placeholder": "למשל, חשוב",
       "header_name": "שם הכותרת",
       "condition_value": "ערך התנאי",
       "header_placeholder": "למשל, X-Mailing-list",
       "size_bytes": "גודל בבתים",
-      "system_managed": "כלל מנוהל מערכת",
       "opaque_warning": "סקריפט זה נערך מחוץ לבונה החזותי. רק עריכת Sieve גולמית זמינה.",
       "open_sieve_editor": "פתח את עורך Sieve הגולמי",
       "fetch_error": "טעינת המסננים נכשלה",
-      "expanded_view": "תצוגה מורחבת",
-      "show_rule_details": "הצגת התנאים והפעולות של כל כלל",
-      "expanded_view_description": "הצג כללי סינון עם תנאים מפורטים ואבני פעולה",
-      "if": "אם",
       "then": "ואז",
-      "match_all_conditions": "כולם תואמים",
-      "match_any_condition": "כל התאמות",
       "and": "ו",
       "or": "אוֹ",
       "cancel": "לְבַטֵל",
@@ -3126,11 +3305,6 @@
       "validation_action_reject": "הזן את הודעת הדחייה",
       "validation_header_name": "שמות כותרות יכולים להכיל רק את האותיות A-Z, ספרות, מקפים וקווים תחתונים",
       "validation_regex": "הביטוי הרגולרי אינו תקין",
-      "templates_section": "התחל מהתבנית",
-      "template_newsletters": "העבר ניוזלטרים לתיקיה",
-      "template_receipts": "העבר קבלות לארכיון אוטומטי",
-      "template_important": "סמן אימיילים חשובים",
-      "template_notifications": "סינון הודעות",
       "sieve_editor": {
         "title": "עורך תסריט מסננת",
         "warning": "עריכת הסקריפט הגולמי של Sieve עלולה לשבור את עריכת הכללים החזותיים. שינויים שבוצעו כאן עוקפים את הבונה החזותי.",
@@ -3145,14 +3319,14 @@
         "overwrite_message": "הסקריפט הזה כבר לא מכיל את הכללים שיצרת בעורך החזותי. שמירה תחליף אותם, ואי אפשר לבטל זאת.",
         "validation_failed": "בקשת האימות נכשלה"
       },
-      "rule_summary": {
-        "conditions_count": "{count, plural, one {תנאי אחד} other {# תנאים}}",
-        "actions_count": "{count, plural, one {פעולה אחת} other {# פעולות}}"
-      },
       "attachment_type_placeholder": "למשל pdf, doc, jpg",
       "value_placeholder_multi": "ערך (מרובים מופרדים בפסיקים)",
       "regex_placeholder": "ביטוי רגולרי, לדוגמה ^Cron|mailman",
-      "origin_external": "חיצוני",
+      "and_more": "ועוד {count}",
+      "script_rule": "כתוב כסקריפט",
+      "made_elsewhere": "נוצר באפליקציה אחרת",
+      "show_script": "הצגת הסקריפט",
+      "script_mode_title": "המסננים שלך הם סקריפט",
       "managed_by_tooltip": "מנוהל על ידי {source}. ערוך אותו ביישום זה, או השתמש בעורך Sieve הגולמי.",
       "server_rules": "כללי שרת",
       "server_rules_description": "ספק הדואר שלך הוסיף אותם. הם פועלים לפני המסננים שלך ואי אפשר לשנות אותם כאן.",
@@ -3173,7 +3347,6 @@
       "suggest_cc": "עותק {address}",
       "suggest_list": "List-Id",
       "suggest_domain": "@{domain}",
-      "period_title": "טווח תאריכים",
       "period_start": "תאריך התחלה",
       "period_end": "תאריך סיום",
       "validation_period_order": "תאריך הסיום חייב להיות אחרי תאריך ההתחלה",
@@ -3219,7 +3392,28 @@
         "trash_confirm": "{count, plural, one {פעולה זו מעבירה הודעה קיימת אחת לאשפה.} two {פעולה זו מעבירה שתי הודעות קיימות לאשפה.} other {פעולה זו מעבירה # הודעות קיימות לאשפה.}}",
         "trash_confirm_partial": "{count, plural, =0 {פעולה זו מעבירה לאשפה כל הודעה קיימת שתואמת לכלל.} other {פעולה זו מעבירה לפחות # הודעות קיימות לאשפה.}}",
         "trash_button": "שמירה והעברה לאשפה",
-        "delivered_to_new_only": "הכלל הזה פועל רק על דואר חדש. דואר שנמסר לא שומר את הכתובת שאליה נמסר."
+        "delivered_to_new_only": "הכלל הזה פועל רק על דואר חדש. דואר שנמסר לא שומר את הכתובת שאליה נמסר.",
+        "pick_question": "מה יקרה לחלק מהדואר החדש שלך?",
+        "intent_move": "העברת דואר לתיקייה",
+        "intent_move_hint": "למשל ידיעונים לתיקיית ידיעונים",
+        "intent_tag": "תיוג דואר לפי נושא",
+        "intent_tag_hint": "לפי מילים בנושא",
+        "intent_star": "סימון בכוכב לדואר מאדם חשוב",
+        "intent_star_hint": "כדי שיבלוט ברשימה",
+        "intent_read": "סימון דואר כנקרא",
+        "intent_read_hint": "הוא מגיע בלי להיחשב חדש",
+        "intent_forward": "העברת דואר לכתובת אחרת",
+        "intent_forward_hint": "עם עותק או בלי",
+        "intent_delete": "מחיקת דואר משולח מסוים",
+        "intent_delete_hint": "הוא עובר לאשפה, לא לתיבת הדואר הנכנס",
+        "intent_other": "משהו אחר",
+        "intent_other_hint": "שילוב תנאים ופעולות משלך",
+        "what_happens": "מה קורה",
+        "which_mail": "איזה דואר",
+        "add_action": "הוספת פעולה",
+        "remove_action": "הסרת {action}",
+        "more_options": "אפשרויות נוספות",
+        "back": "חזרה"
       }
     },
     "templates": {
@@ -3238,6 +3432,10 @@
       "recipients_placeholder": "email@example.com",
       "identity": "שלח בשם",
       "default_identity": "זהות ברירת מחדל",
+      "sender_member": "הזהות של כל חבר",
+      "sender_mailbox": "תיבת הדואר הזו ({email})",
+      "sender_static": "כתובת קבועה",
+      "sender_address": "כתובת השולח",
       "favorite": "מועדף",
       "cancel": "לְבַטֵל",
       "create": "צור",
@@ -3252,7 +3450,8 @@
       "import": "ייבוא",
       "validation": {
         "empty": "נדרש שם תבנית",
-        "too_long": "שם התבנית חייב להכיל 200 תווים או פחות"
+        "too_long": "שם התבנית חייב להכיל 200 תווים או פחות",
+        "invalid_sender": "נא להזין כתובת אימייל חוקית"
       }
     },
     "files": {
@@ -3827,7 +4026,6 @@
   },
   "setup": {
     "title": "הגדרת Loomix Mail",
-    "subtitle": "הגדירו את מופע דואר הרשת שלכם מהדפדפן.",
     "loading": "טוען…",
     "back": "חזרה",
     "next": "הבא",
@@ -3835,18 +4033,24 @@
     "show": "הצגה",
     "hide": "הסתרה",
     "remove": "הסרה",
-    "on": "פעיל",
-    "off": "כבוי",
     "dismiss": "סגירה",
     "unknown_error": "שגיאה לא ידועה",
     "steps": {
-      "welcome": "ברוכים הבאים",
-      "server": "שרת",
-      "auth": "התחברות",
-      "security": "אבטחה",
-      "logging": "יומנים",
-      "branding": "מיתוג",
-      "review": "סקירה"
+      "server": "שרת דואר",
+      "auth": "כניסה",
+      "password": "סיסמת מנהל"
+    },
+    "more": {
+      "title": "הגדרות נוספות",
+      "secret_own": "סוד הפעלה משלכם",
+      "logs": "יומנים בפורמט {format} מרמה {level}",
+      "branding_default": "מיתוג Loomix",
+      "branding_custom": "מיתוג משלכם",
+      "sync_off": "סנכרון הגדרות כבוי",
+      "telemetry_on": "סטטיסטיקות שימוש פעילות",
+      "locked": "התצורה נעולה",
+      "save_failed": "לא ניתן לשמור את {section}: {reason}",
+      "secret_too_short": "סוד ההפעלה חייב להכיל לפחות {count} תווים. צרו אותו מחדש או הדביקו סוד ארוך יותר."
     },
     "read_only": {
       "title": "התצורה לקריאה בלבד",
@@ -3856,8 +4060,8 @@
       "title": "הכול מוכן",
       "body": "{appName} מוגדר ומוכן לשימוש.",
       "admin_sign_in": "התחברות ללוח הניהול",
-      "webmail_login": "פתיחת ההתחברות לדואר הרשת",
-      "redirecting": "מעבירים אתכם ללוח הניהול…"
+      "open_admin": "פתיחת לוח הניהול",
+      "webmail_login": "פתיחת ההתחברות לדואר הרשת"
     },
     "already": {
       "title": "ההגדרה כבר הושלמה",
@@ -3870,7 +4074,7 @@
       "continue_http": "להמשיך דרך HTTP"
     },
     "errors": {
-      "token_expired": "אסימון ההגדרה הזה כבר אינו תקף. הפעילו מחדש את הקונטיינר כדי לקבל אסימון חדש מהיומנים.",
+      "token_expired": "האסימון הזה לא תואם. העתיקו אותו שוב מיומני הקונטיינר, מהשורה שמתחילה ב-\"Token:\". אסימון תקף לשעה; אחר כך הפעילו מחדש את הקונטיינר לקבלת אסימון חדש.",
       "session_expired": "הפעלת ההגדרה פגה. הדביקו שוב את אסימון ההגדרה כדי להמשיך.",
       "token_required": "הדביקו את אסימון ההגדרה שמופיע ביומני הקונטיינר כדי להמשיך.",
       "already_finished": "ההגדרה כבר הסתיימה. טענו מחדש כדי להתחבר.",
@@ -3888,7 +4092,6 @@
       "continue": "המשך"
     },
     "server": {
-      "title": "שרת",
       "subtitle": "איפה הדואר שלכם נמצא.",
       "app_name": "שם היישום",
       "url_label": "כתובת URL של שרת JMAP",
@@ -3899,6 +4102,13 @@
       "probe_not_jmap": "השרת עונה, אבל לא נראה כמו נקודת קצה של JMAP.",
       "probe_invalid": "כתובת ה-URL הזו אינה תקינה. היא צריכה להתחיל ב-http:// או ב-https://.",
       "probe_unreachable": "לא ניתן היה להתחבר לכתובת הזו. בדקו את כתובת ה-URL ושהשרת מחובר.",
+      "unreachable_dns": "לא נמצא {host}. בדקו את האיות ושרשומת ה-DNS קיימת.",
+      "unreachable_refused": "{host} דחה את החיבור. בדקו את הפורט ושיש שרת דואר פועל.",
+      "unreachable_refused_local": "שום דבר לא עונה ב-{host}. ב-Docker, localhost הוא קונטיינר Loomix עצמו: השתמשו בשם המארח או בשם השירות של שרת הדואר.",
+      "unreachable_timeout": "{host} לא ענה תוך 5 שניות. בדקו את הכתובת ושאין חומת אש שחוסמת את השרת הזה.",
+      "unreachable_tls": "אישור ה-TLS של {host} אינו מהימן. השתמשו באישור מרשות אישורים ציבורית או הוסיפו רשות משלכם עם NODE_EXTRA_CA_CERTS.",
+      "unreachable_port": "{host} הוא פורט של פרוטוקול אחר, כמו IMAP או SMTP. JMAP פועל על HTTPS, בדרך כלל בפורט 443.",
+      "unreachable_redirect": "{host} מפנה למארח אחר. הזינו את הכתובת שאליה הוא מפנה.",
       "not_jmap_hint": "זה יכול לקרות כששרת proxy הפוך מנתב את JMAP בנפרד באותו דומיין. אחרת, בדרך כלל כתובת ה-URL שגויה.",
       "not_jmap_confirm": "אני בטוח שכתובת ה-URL נכונה, להמשיך בכל זאת.",
       "http_title": "כתובת ה-URL הזו משתמשת ב-HTTP לא מוצפן.",
@@ -3929,7 +4139,6 @@
       "stalwart_hint": "מוסיף את דף האבטחה (סיסמה, אימות דו־שלבי וסיסמאות יישומים) ושחזור פריטים שנמחקו. בטוח להפעלה גם בשרתים אחרים."
     },
     "auth": {
-      "title": "אימות",
       "subtitle": "התחברות עם סיסמה זמינה תמיד. OAuth/OIDC הוא אופציונלי.",
       "oauth": "הפעלת OAuth2 / OpenID Connect",
       "oauth_only": "OAuth בלבד (הסתרת טופס הסיסמה)",
@@ -3938,7 +4147,14 @@
       "client_secret_hint": "השאירו ריק עבור לקוחות ציבוריים שמשתמשים ב-PKCE בלבד.",
       "client_secret_placeholder": "הדביקו את הסוד",
       "issuer": "כתובת URL של מנפיק OAuth",
-      "issuer_hint": "עבור ספקי זהות חיצוניים (Keycloak,‏ Authentik,‏ Entra ID ועוד)."
+      "issuer_hint": "עבור ספקי זהות חיצוניים (Keycloak,‏ Authentik,‏ Entra ID ועוד).",
+      "redirect_uris": "כתובות URI להפניה",
+      "redirect_uris_hint": "רשמו אותן אצל ספק הזהות. ההתחברות משתמשת בכתובת של שפת המשתמש.",
+      "redirect_uris_show_all": "הצגת כל {count}",
+      "copy": "העתקה",
+      "copy_uri": "העתקת {uri}",
+      "copied": "הועתק",
+      "copy_failed": "הדפדפן חוסם העתקה כאן. הכתובת מסומנת: הקישו Ctrl+C."
     },
     "security": {
       "title": "אבטחה והפעלות",
@@ -3989,39 +4205,6 @@
       "url_placeholder": "https://… או /branding/file.svg"
     },
     "review": {
-      "title": "כמעט סיימנו",
-      "subtitle": "בדקו את ההגדרות, בחרו סיסמת מנהל והחילו.",
-      "server": "שרת",
-      "app_name": "שם היישום",
-      "jmap_server": "שרת JMAP",
-      "additional": "שרתים נוספים",
-      "additional_count": "הוגדרו: {count}",
-      "additional_auto_pick": "הוגדרו: {count} · נבחרים לפי דומיין",
-      "stalwart": "תכונות Stalwart",
-      "auth": "אימות",
-      "method": "שיטה",
-      "oauth_only": "OAuth בלבד",
-      "password_oauth": "סיסמה + OAuth",
-      "password_only": "סיסמה בלבד",
-      "client_id": "מזהה לקוח OAuth",
-      "security": "אבטחה",
-      "secret": "סוד ההפעלה",
-      "configured": "מוגדר",
-      "not_set": "לא הוגדר",
-      "remember_me": "זכור אותי",
-      "available": "זמין",
-      "disabled": "מושבת",
-      "sync": "סנכרון הגדרות",
-      "needs_secret": "נדרש סוד הפעלה",
-      "telemetry": "טלמטריה אנונימית",
-      "logging": "יומנים",
-      "format": "תבנית",
-      "level": "רמה",
-      "branding": "מיתוג",
-      "customizations": "התאמות",
-      "custom_assets": "הוגדרו קבצים משלכם",
-      "defaults": "ערכי ברירת מחדל",
-      "company": "שם החברה",
       "password_title": "בחרו סיסמת מנהל",
       "password_hint": "תשתמשו בה כדי להתחבר בכתובת <code>{path}</code>. לפחות 8 תווים.",
       "new_password": "סיסמה חדשה",
@@ -4077,6 +4260,7 @@
     "delete": "לִמְחוֹק",
     "delete_conversation": "מחיקת השיחה",
     "delete_conversation_forever": "מחיקת השיחה לצמיתות",
+    "move_conversation": "העברת השיחה אל…",
     "mark_as_spam": "דווח על ספאם",
     "not_spam": "לא ספאם",
     "tag": "תווית",
@@ -4104,7 +4288,7 @@
       "manage": "ניהול כללים",
       "senders_count": "{count, plural, one {שולח אחד} other {# שולחים}}",
       "cross_account": "בחר הודעות מחשבון אחד",
-      "opaque_hint": "המסננים שלך נערכו ידנית. פתח את הגדרות המסננים",
+      "opaque_hint": "המסננים שלך נערכו ידנית. פתח את הגדרות המסננים",
       "loading": "טוען כללים…",
       "load_failed": "לא ניתן לטעון את הכללים",
       "none": "אין עדיין כללים",
@@ -4193,7 +4377,8 @@
       "global_search": "חיפוש בכל מקום",
       "extend_selection": "הרחבת הבחירה למטה / למעלה",
       "accessibility_panel": "פתיחת אפשרויות הנגישות",
-      "focus_notification": "מעבר להתראה האחרונה"
+      "focus_notification": "מעבר להתראה האחרונה",
+      "switch_account": "מעבר לחשבון 1 עד 9 ברשימת החשבונות"
     },
     "threads": {
       "expand_collapse": "הרחב/כווץ את השרשור",
@@ -4235,45 +4420,13 @@
     "back_to_reply": "חזרה לתשובה שלך"
   },
   "identities": {
-    "modal_title": "ניהול זהויות שליחה",
-    "create_new": "צור זהות חדשה",
-    "edit_identity": "ערוך זהות",
-    "delete_confirm": "למחוק את הזהות הזו? לא ניתן לבטל זאת.",
-    "cannot_delete": "לא ניתן למחוק את הזהות הזו",
-    "primary_identity": "ראשוני",
-    "set_as_primary": "הגדר כראשי",
-    "no_identities": "לא נמצאו זהויות",
-    "display": {
-      "reply_to": "תגובה ל:",
-      "bcc": "עותק נסתר:",
-      "signature": "חתימה:",
-      "preview": "תצוגה מקדימה:"
-    },
     "validation_errors": {
-      "invalid_emails": "הודעות אימייל לא חוקיות:{emails}",
-      "unknown_error": "שגיאה לא ידועה"
+      "invalid_emails": "הודעות אימייל לא חוקיות:{emails}"
     },
     "form": {
-      "name_label": "שם תצוגה",
-      "name_placeholder": "למשל, אימייל לעבודה, אישי",
-      "name_required": "נדרש שם",
       "email_label": "כתובת אימייל",
       "email_placeholder": "your.email@example.com",
-      "email_required": "יש צורך באימייל",
-      "email_invalid": "נא להזין כתובת אימייל חוקית",
-      "email_immutable": "לא ניתן לשנות כתובת אימייל לאחר היצירה",
-      "reply_to_label": "תגובה ל (אופציונלי)",
-      "reply_to_placeholder": "different@example.com",
-      "bcc_label": "עותק מוסתר אוטומטי (אופציונלי)",
-      "bcc_placeholder": "archive@example.com",
-      "text_signature_label": "חתימת טקסט",
-      "html_signature_label": "חתימת HTML",
-      "save": "שמור זהות",
-      "cancel": "לְבַטֵל",
-      "creating": "יוצר...",
-      "updating": "מעדכן...",
-      "signature_byte_counter": "{bytes} / {max} בתים",
-      "signature_byte_limit_reached": "הגבול של השרת הושג"
+      "cancel": "לְבַטֵל"
     },
     "sub_address": {
       "button_tooltip": "השתמש בכתובת משנה",
@@ -4298,9 +4451,7 @@
       "identity_name": "נשלח באמצעות זהות:{name}",
       "identity_short": "דרך{name}",
       "subaddress_tag": "+{tag}"
-    },
-    "delete_button": "לִמְחוֹק",
-    "delete_confirm_title": "מחק זהות"
+    }
   },
   "org_signature": {
     "disclaimer_added_on_send": "מתווסף בעת השליחה",
@@ -4312,6 +4463,8 @@
       "description": "החתימה של הארגון שלך מציגה את הפרטים האלה. מלא אותם פעם אחת; כל כתובת שאתה שולח ממנה משתמשת בהם.",
       "preview": "החתימה שלך",
       "fields": {
+        "name_prefix": "תואר לפני השם",
+        "name_suffix": "תואר אחרי השם",
         "title": "תפקיד",
         "department": "מחלקה",
         "phone": "טלפון",
@@ -4612,13 +4765,10 @@
     "form": {
       "create_title": "איש קשר חדש",
       "edit_title": "ערוך איש קשר",
-      "section_address_book": "ספר כתובות",
       "select_address_book": "ספר כתובות",
-      "section_identity": "שם וזהות",
       "contact_type": "סוג איש קשר",
       "type_person": "אדם",
       "type_organization": "ארגון",
-      "section_work": "עבודה וארגון",
       "prefix": "קידומת",
       "prefix_placeholder": "ד\"ר, מר, גברת.",
       "given_name": "שם פרטי",
@@ -4650,8 +4800,9 @@
       "job_title_placeholder": "למשל, מהנדס תוכנה",
       "role": "תפקיד",
       "role_placeholder": "למשל, ראש צוות",
-      "addresses": "כתובות",
       "add_address": "הוסף כתובת",
+      "address": "כתובת",
+      "save_to": "שמירה אל",
       "street": "רחוב",
       "city": "עיר",
       "region": "מדינה/אזור",
@@ -4684,7 +4835,6 @@
       "category_add": "לְהוֹסִיף",
       "note": "הערות",
       "note_placeholder": "הוסף הערה...",
-      "gender": "מגדר",
       "gender_sex": "סקס",
       "gender_male": "זכר",
       "gender_female": "נקבה",
@@ -4693,7 +4843,6 @@
       "gender_unknown": "לא ידוע",
       "gender_identity": "זהות מגדרית",
       "gender_identity_placeholder": "זהות מגדרית...",
-      "calendar": "לוּחַ שָׁנָה",
       "calendar_uri": "כתובת אתר של לוח שנה",
       "scheduling_uri": "כתובת אתר לתזמון",
       "freebusy_uri": "כתובת אתר פנוי/עסוקה",
@@ -4719,7 +4868,6 @@
       "delete": "לִמְחוֹק",
       "upload_photo": "העלה תמונה",
       "remove_photo": "הסר תמונה",
-      "photo_hint": "JPG או PNG, עד 10 MB. יוגדל מחדש.",
       "photo_too_large": "התמונה גדולה מדי (מקס 10 MB)",
       "photo_invalid": "קובץ תמונה לא חוקי",
       "change_photo": "שנה",
@@ -4741,6 +4889,8 @@
       "name_placeholder": "למשל, צוות, משפחה",
       "name_required": "נדרש שם הקבוצה",
       "save_failed": "שמירת הקבוצה נכשלה",
+      "created": "הקבוצה נוצרה",
+      "updated": "הקבוצה עודכנה",
       "members_label": "חברים",
       "search_members": "חפש אנשי קשר להוספה...",
       "no_members": "אין חברים בקבוצה זו",
@@ -4777,7 +4927,6 @@
     "bulk": {
       "selected": "{count, plural, one {נבחר אחד} other {נבחרו #}}",
       "select_all": "בחר הכל",
-      "delete": "לִמְחוֹק",
       "delete_confirm": "למחוק {count, plural, one {איש קשר אחד} other {# אנשי קשר}}?",
       "deleted": "{count, plural, one {נמחק איש קשר אחד} other {נמחקו # אנשי קשר}}",
       "add_to_group": "הוסף לקבוצה",
@@ -4786,7 +4935,6 @@
       "adding_contacts": "מוסיף {count, plural, one {איש קשר אחד} other {# אנשי קשר}}",
       "moving_contacts": "מעביר {count, plural, one {איש קשר אחד} other {# אנשי קשר}}",
       "added_to_group": "אנשי קשר נוספו לקבוצה",
-      "export": "ייצוא",
       "clear": "נקה בחירה"
     },
     "toast": {
@@ -4923,6 +5071,8 @@
       "week_hint": "שבוע (w)",
       "day_hint": "יום (ד)",
       "agenda_hint": "סדר יום (א)",
+      "team_week": "שבוע הצוות",
+      "team_month": "חודש הצוות",
       "tasks": "משימות",
       "tasks_hint": "משימות (ק)"
     },
@@ -4973,11 +5123,12 @@
       "description": "תיאור",
       "location": "מיקום",
       "meeting_link": "קישור לפגישה",
+      "title_example": "ארוחת צהריים של הצוות",
+      "location_example": "המשרד הראשי, חדר 2",
       "start_date": "תאריך התחלה",
       "end_date": "תאריך סיום",
       "start_time": "שעת התחלה",
       "end_time": "שעת סיום",
-      "all_day_event": "אירוע כל היום",
       "calendar_select": "לוּחַ שָׁנָה",
       "show_as": "הצג כ",
       "show_as_busy": "עסוק",
@@ -5003,11 +5154,12 @@
       "cancel": "לְבַטֵל",
       "color": "צבע",
       "expand": "הרחבה",
-      "restore_size": "שחזור גודל"
+      "restore_size": "שחזור גודל",
+      "find_a_time": "מציאת זמן",
+      "description_example": "סדר יום, קישורים, הערות"
     },
     "participants": {
       "availability": {
-        "title": "זמינות",
         "free": "פנוי",
         "busy": "עסוק",
         "tentative": "טנטטיבי",
@@ -5015,7 +5167,9 @@
         "unknown": "לא משתמש בשרת זה",
         "error": "לא ניתן היה לבדוק",
         "checking": "בודק…",
-        "unavailable_on_server": "מידע פנוי/תפוס אינו זמין בשרת זה"
+        "unavailable_on_server": "מידע פנוי/תפוס אינו זמין בשרת זה",
+        "busy_at": "עסוק {time}",
+        "tentative_at": "טנטטיבי {time}"
       },
       "title": "משתתפים",
       "add": "הוסף משתתף",
@@ -5030,11 +5184,11 @@
       "tentative": "טנטטיבי",
       "needs_action": "צריך פעולה",
       "remove": "הסר",
-      "email_placeholder": "הוסף כתובת אימייל או חפש אנשי קשר",
+      "email_placeholder": "שם או כתובת דוא\"ל",
+      "past_event": "האירוע כבר הסתיים. המשתתפים לא יקבלו הודעה.",
       "send_invitations": "שלח הזמנות למשתתפים",
       "status_summary": "{accepted}התקבל,{pending}בהמתנה",
       "invited_by": "הזמנה מאת{name}",
-      "respond_below": "השב באמצעות הכפתורים למטה",
       "rsvp_label": "התגובה שלך",
       "cancel_notification": "המשתתפים יקבלו הודעה על הביטול",
       "you_organizer": "אתה המארגן",
@@ -5100,6 +5254,12 @@
       "this_event": "אירוע זה בלבד",
       "this_and_future": "זה והאירועים הבאים",
       "all_events": "כל האירועים",
+      "edit_task_title": "עריכת משימה חוזרת",
+      "delete_task_question": "למחוק משימה חוזרת?",
+      "task_description": "זוהי משימה חוזרת. אילו משימות ברצונך לשנות?",
+      "this_task": "משימה זו בלבד",
+      "this_and_future_tasks": "משימה זו והבאות אחריה",
+      "all_tasks": "כל המשימות",
       "cancel": "לְבַטֵל",
       "save": "שמור",
       "delete": "לִמְחוֹק",
@@ -5211,6 +5371,8 @@
       "hover_preview_delay_1s": "עיכוב של שנייה",
       "hover_preview_delay_2s": "עיכוב של 2 שניות",
       "hover_preview_off": "מושבת",
+      "maps_provider": "שירות מפות לכתובות",
+      "maps_provider_desc": "פותח את הכתובת של אירוע. השירות שתבחרו מקבל את הכתובת.",
       "organizer_identity": "ארגון הזמנות בתור",
       "organizer_identity_desc": "כתובת היומן שתשמש כמארגן כשמזמינים אנשים לאירועים.",
       "organizer_identity_failed": "שינוי כתובת המארגן נכשל",
@@ -5280,6 +5442,11 @@
       "aria_label": "אירוע יצירה מהיר",
       "add_title": "הוספת כותרת",
       "more_options": "אפשרויות נוספות"
+    },
+    "resources": {
+      "title": "חדרים ומשאבים",
+      "capacity": "קיבולת",
+      "note": "יש לשלוח הזמנה ולהמתין לאישור המשאב לפני שההזמנה תיחשב למאושרת."
     },
     "nav_prev": "הקודם",
     "nav_next": "הבא",
@@ -5551,7 +5718,7 @@
     "caldav_title": "כתובת לאפליקציות אחרות (CalDAV)",
     "caldav_hint": "הוסף את הכתובת הזו ב-Thunderbird, ביומן של Apple או ב-DAVx⁵ כדי לסנכרן את לוחות השנה.",
     "caldav_shared_by": "משותף על ידי {name}:",
-    "freebusy_description": "מי שאתה משתף איתו רואה מתי אתה תפוס, לא מה האירועים שלך. \"הצע זמנים\" משתמש בזה."
+    "freebusy_description": "מי שאתה משתף איתו רואה מתי אתה תפוס, לא מה האירועים שלך. \"מציאת זמן\" משתמשת בזה."
   },
   "ux_p2_pim_cal": {
     "task_list_label": "רשימה",
@@ -5846,6 +6013,7 @@
     "migration_title": "עדכון הקבצים שלך…",
     "migration_description": "ארגון תיקיות וקבצים לתוך המבנה הנכון שלהם. זה קורה רק פעם אחת.",
     "new": "חדש",
+    "upload": "העלאה",
     "my_files": "הקבצים שלי",
     "folders": "תיקיות",
     "files_heading": "קבצים",
@@ -5857,7 +6025,6 @@
     "sidebar_hint": "סמן תיקיות בכוכב ופתח קבצים כדי למצוא אותם כאן.",
     "breadcrumbs": "נתיב התיקייה",
     "show_path": "הצג תיקיות מוסתרות בנתיב",
-    "selection_actions": "פעולות לפריטים שנבחרו",
     "selected_count": "{count, plural, one {פריט אחד נבחר} two {2 נבחרו} other {# נבחרו}}",
     "clear_selection": "נקה בחירה",
     "select_all": "בחר הכול",
@@ -6141,6 +6308,9 @@
     "move_shared_account_down": "הזזה למטה",
     "add_to_favorites": "הוספה למועדפים",
     "remove_from_favorites": "הסרה מהמועדפים",
+    "rename_favorite": "שינוי שם המועדף…",
+    "prompt_rename_favorite": "השם שמוצג במועדפים. התיקייה שומרת על שמה.",
+    "reset_favorite_name": "שחזור שם התיקייה",
     "mute_notifications": "השתקת התראות",
     "unmute_notifications": "ביטול השתקת התראות",
     "mute_account_notifications": "השתקת התראות לחשבון זה",
@@ -6181,7 +6351,8 @@
     "delete_with_contents_title": "התיקייה אינה ריקה",
     "delete_with_contents_message": "התיקייה \"{name}\" עדיין מכילה {count, plural, one {הודעה אחת} other {# הודעות}}. למחוק את התיקייה ואת כל ההודעות שבה? לא ניתן לבטל פעולה זו.",
     "delete_with_contents_confirm": "מחיקת התיקייה וההודעות",
-    "hide_folder": "הסתרה מסרגל הצד"
+    "hide_folder": "הסתרה מסרגל הצד",
+    "change_shared_account_icon": "שינוי סמל או תמונה…"
   },
   "mail_p2_folders": {
     "all_folders": "כל התיקיות",
@@ -6239,7 +6410,6 @@
   "calendar_delegate": {
     "answer_for": "השב בשם {name}",
     "no_write": "אפשר לראות את ההזמנות של {name}, אבל אי אפשר להשיב בשמו. בקשו הרשאת עריכה.",
-    "also_invited": "גם אתם מוזמנים, והשרת הזה לא מבדיל בין התשובה שלכם לזו של {name}. {name} צריך להשיב בעצמו.",
     "answered_by": "נענה על ידי {who}",
     "organizer_owner": "{name} (נשלח על ידך)",
     "organizer_me": "את/ה"
@@ -6275,7 +6445,7 @@
     "error": "לא ניתן היה לשתף את הזמינות שלך. נסו שוב.",
     "group_label": "קבוצה",
     "title": "פנוי/תפוס",
-    "description": "עמיתים בקבוצה רואים מתי אתה תפוס, לא מה האירועים שלך. \"הצע זמנים\" משתמש בזה."
+    "description": "עמיתים בקבוצה רואים מתי אתה תפוס, לא מה האירועים שלך. \"מציאת זמן\" משתמשת בזה."
   },
   "ux_pim_cimport": {
     "file_hint": "לחצו כדי לבחור קובץ vCard או CSV",
@@ -6360,42 +6530,48 @@
     "undo_failed": "לא ניתן היה לבטל את המיזוג במלואו."
   },
   "find_time": {
-    "suggest": "הצע זמנים",
     "searching": "מחפש זמנים פנויים",
-    "slots_title": "פנוי לכל מי ש-Loomix הצליח לבדוק",
     "slot": "{day}, {start} עד {end}",
     "none": "אין זמן פנוי ב-10 ימי העבודה הבאים.",
-    "picked": "האירוע הועבר אל {slot}",
     "rate_limited": "יותר מדי בדיקות בדקה האחרונה. נסו שוב בעוד דקה.",
     "unavailable": "מידע על פנוי/תפוס אינו זמין בשרת הזה, ולכן Loomix לא יכול להציע זמנים.",
-    "not_checked": "לא נבדקו:",
-    "not_checked_item": "{who}: {reason}",
     "reason_external": "מחוץ לארגון שלך",
     "reason_unknown": "זמנים תפוסים לא ידועים",
     "reason_not_found": "לא נמצא בשרת הזה",
     "reason_error": "לא ניתן היה לבדוק",
     "unknown_note": "Loomix רואה זמנים תפוסים רק ביומנים ששותפו איתך. אצל האנשים האלה הוא לא יכול להבדיל בין פנוי ללא משותף.",
     "directory_off": "Loomix לא יכול לחפש אנשים בשרת הזה. מנהל המערכת יכול להפעיל שאילתות ספרייה ב-Stalwart.",
-    "not_looked_up": "לא ניתן היה לחפש את הכתובת",
-    "found": "זמנים פנויים שנמצאו: {count}",
-    "optional_ignored": "זמנים תפוסים של משתתפים אופציונליים לא נלקחים בחשבון."
+    "not_looked_up": "לא ניתן היה לחפש את הכתובת"
+  },
+  "team_availability": {
+    "people": "{count, plural, one {אדם אחד} other {# אנשים}}",
+    "add_people": "הוספת אנשים או קבוצת אנשי קשר",
+    "empty_title": "הוספת הצוות",
+    "empty": "רואים במבט אחד מי נעדר בכל יום ומתי כמה אנשים נעדרים בבת אחת.",
+    "person": "אדם",
+    "free": "פנוי",
+    "partly": "עסוק בחלק מהיום",
+    "partly_tentative": "טנטטיבי בחלק מהיום",
+    "away": "נעדר",
+    "away_tentative": "אולי נעדר",
+    "tentative": "טנטטיבי",
+    "away_count": "נעדרים",
+    "away_rule": "נעדר פירושו עסוק מ־{start} עד {end}, שעות היום של לוח השנה שלך."
   },
   "scheduling_assistant": {
-    "open": "זמינות…",
     "title": "זמינות",
-    "description": "לחצו על הרשת או גררו את האירוע כדי להזיז אותו. גררו את סופו כדי לשנות את המשך.",
-    "previous_day": "היום הקודם",
-    "next_day": "היום הבא",
     "you": "אתה",
-    "everyone": "כל המשתתפים",
-    "optional": "רשות",
     "event": "אירוע: {time}",
     "keyboard_hint": "מקשי החיצים מזיזים את האירוע ב־15 דקות. עם Shift הם משנים את המשך.",
-    "use_time": "להשתמש בזמן הזה",
     "loading": "טוען זמנים תפוסים…",
-    "outside_hours": "מחוץ לשעות העבודה",
-    "everyone_free": "כולם פנויים",
-    "not_checked": "לא ידוע"
+    "you_busy": "את/ה עסוק/ה {time}.",
+    "you_maybe": "ייתכן שאת/ה עסוק/ה {time}.",
+    "person_busy": "{name} עסוק/ה {time}.",
+    "person_maybe": "ייתכן ש{name} עסוק/ה {time}.",
+    "all_free": "כולם פנויים בשעה הזו.",
+    "free_at": "כולם פנויים ב-<times></times>.",
+    "none_free": "אין ביום הזה זמן שבו כולם פנויים.",
+    "find_next": "מציאת הזמן הפנוי הבא"
   },
   "share_notifications": {
     "someone": "מישהו",
@@ -6999,7 +7175,7 @@
   "connector_link": {
     "opening": "פותח…",
     "unknown_title": "הקישור הזה חדש יותר מ-{name} הזה",
-    "unknown_body": "הוא פותח משהו שגרסה {version} לא מכירה. עדכון של {name} אמור לפתור את זה.",
+    "unknown_body": "הוא פותח משהו שהגרסה הזו לא מכירה. עדכון של {name} אמור לפתור את זה.",
     "malformed_title": "הקישור הזה לא לגמרי תקין",
     "malformed_body": "הוא מבקש {label}, אבל הפרמטר {param} חסר או שגוי. לא נפתח דבר.",
     "open_app": "פתיחת {name}"
@@ -7038,6 +7214,8 @@
       "toast_removed": "{name} הוסר",
       "toast_forced": "מנהל המערכת משאיר את {name} פועל",
       "toast_approval_requested": "{name} ממתין לאישור מנהל המערכת",
+      "toast_approved": "המנהל אישר את {name}. הפעל אותו כדי להשתמש בו.",
+      "toast_approved_turn_on": "הפעלה",
       "empty_title": "אין עדיין תוספים",
       "empty_admin": "מנהל המערכת לא הוסיף תוספים.",
       "empty_uploads": "כדי להתחיל, התקינו תוסף מקובץ ZIP.",
@@ -7066,6 +7244,10 @@
       "error_approval_denied": "מנהל המערכת לא אישר את התוסף הזה.",
       "error_approval_pending": "ממתין לאישור התוסף הזה על ידי מנהל המערכת.",
       "error_auto_disabled": "כובה כי נכשל שוב ושוב. הפעילו אותו מחדש כדי לנסות שוב.",
+      "error_server_refused": "השרת דוחה את התוסף הזה, ולכן הוא לא פועל. ההגדרות והנתונים שלו נשמרים. מנהל המערכת שלכם יכול לראות למה.",
+      "error_signature_unchecked": "לא ניתן היה לבדוק את החתימה של התוסף הזה. הוא יפעל שוב בפעם הבאה שתפתחו את האפליקציה, ברגע שהבדיקה תעבוד.",
+      "error_signing_key_gone": "השרת כבר לא מציין את המפתח שבו נחתם התוסף הזה, ולכן הוא לא פועל. מנהל המערכת שלכם יכול להסיר אותו ולהתקין אותו מחדש.",
+      "error_signing_key_changed": "מפתח החתימה של השרת השתנה. התוסף הזה יופעל שוב ברגע שמנהל המערכת שלכם יחתום עליו.",
       "accounts_heading": "חשבונות מחוברים",
       "account_on": "{label} בשרת {host}",
       "account_waiting": "{label} בשרת {host} (ההתחברות לא הושלמה)",
@@ -7074,7 +7256,11 @@
       "forward_remove": "הסרה",
       "forward_remove_label": "הפסקת ההעברה אל {address}",
       "disconnect": "ניתוק",
-      "disconnect_failed": "לא ניתן לנתק את {label}"
+      "disconnect_failed": "לא ניתן לנתק את {label}",
+      "install_needs_version": "התוסף הזה דורש Loomix {required} ומעלה. זו גרסה {current} של Loomix: בקשו מהמנהל לעדכן אותה, או התקינו גרסה ישנה יותר של התוסף.",
+      "install_storage": "הדפדפן לא הצליח לשמור את התוסף ({details}). פנו מקום בדיסק או אפשרו לאתר הזה לשמור נתונים, ונסו שוב.",
+      "toast_updated": "{name} עודכן לגרסה {version}",
+      "toast_updated_off": "{name} {version} הותקן ונשאר כבוי. הפעילו אותו כדי לאשר את מה שהוא מבקש."
     },
     "consent": {
       "title": "לאפשר ל-{name} לעשות זאת?",
@@ -7082,7 +7268,9 @@
       "high_risk_note": "פריטים מסומנים נותנים לתוסף גישה לתוכן הדואר שלכם או מאפשרים לו לשלוח נתונים למקום אחר. אפשרו אותם רק לתוספים שאתם סומכים עליהם.",
       "revoke_hint": "אפשר לכבות את התוסף או להסיר אותו בהגדרות בכל עת.",
       "deny": "לא לאפשר",
-      "allow": "לאפשר"
+      "allow": "לאפשר",
+      "update_title": "{name} {version} מבקש יותר",
+      "update_intro": "הגרסה החדשה צריכה גם את ההרשאות שלמטה. בלעדיהן היא נשארת כבויה עד שתפעילו אותה."
     },
     "permissions": {
       "none": "אינו צריך הרשאות מיוחדות.",
@@ -7234,6 +7422,10 @@
       "http_post": {
         "title": "שימוש בשרת ה-Webmail בשמכם",
         "body": "פנייה לנקודות הקצה האלה בשרת עם פרטי ההתחברות שלכם:"
+      },
+      "translate": {
+        "title": "תרגום טקסט דרך השרת הזה",
+        "body": "שליחת הטקסט של הודעות שאתה מתרגם לשירות התרגום שמנהל המערכת הגדיר לשרת הזה."
       },
       "http_fetch": {
         "title": "התחברות לאתרים אחרים",
@@ -7391,6 +7583,8 @@
     },
     "dialog": {
       "from_plugin": "מהתוסף {name}",
+      "together_title": "לשלוח את ההודעה הזו?",
+      "together_send": "שליחה",
       "ok": "אישור",
       "submit": "שליחה",
       "confirm": "אישור",
@@ -7399,6 +7593,7 @@
       "turn_off": "כיבוי {name}",
       "plugin_menu": "אפשרויות עבור {name}",
       "password_note": "הטופס הזה מגיע מהתוסף {name}, לא מהדואר האינטרנטי. הזינו סיסמה רק אם אתם סומכים על התוסף הזה.",
+      "validate_failed": "התוסף לא הצליח לבדוק זאת. נסה שוב.",
       "toast_auto_disabled": "{name} כובה כי נכשל שוב ושוב."
     },
     "connect": {
@@ -7431,6 +7626,10 @@
       "error_server": "הזינו את כתובת השרת, למשל https://cloud.example.com",
       "error_save": "השמירה נכשלה: {error}"
     }
+  },
+  "plugin_actions": {
+    "section": "פעולות תוספים",
+    "not_ready": "{name} עדיין לא מוכן. נסו שוב בעוד רגע."
   },
   "send_guards": {
     "not_running": "לא נשלח. בדיקה שהארגון שלך מחייב לא פועלת כרגע. נסו שוב בעוד רגע.",
@@ -7524,6 +7723,35 @@
     "not_available_description": "התוסף שהוסיף אותו כבוי או שאינו מותקן עוד.",
     "back_to_mail": "חזרה לדואר"
   },
+  "plugin_frames": {
+    "could_not_show": "לא ניתן היה להציג את {name}",
+    "retry": "ניסיון נוסף",
+    "frame_name": "{name}: {what}",
+    "banner": "באנר",
+    "message_banner": "באנר הודעה",
+    "message_footer": "מתחת להודעה",
+    "list_banner": "מעל רשימת ההודעות",
+    "empty_list": "רשימת הודעות ריקה",
+    "panel": "חלונית צד",
+    "page": "עמוד",
+    "dialog": "תיבת דו-שיח",
+    "notice": "התראה",
+    "sidebar": "סרגל צד",
+    "toolbar": "סרגל כלים",
+    "composer": "כתיבה",
+    "message_details": "פרטי ההודעה",
+    "menu": "תפריט",
+    "event": "אירוע",
+    "contact": "איש קשר",
+    "tasks": "משימות",
+    "file_preview": "תצוגה מקדימה של קובץ",
+    "settings": "הגדרות",
+    "admin": "ניהול"
+  },
+  "plugin_views": {
+    "back": "חזרה",
+    "selection_actions": "פעולות על הבחירה"
+  },
   "plugin_surfaces": {
     "dropdown_list": "רשימה מהתוסף {name}",
     "dropdown_list_labelled": "{label}, רשימה מהתוסף {name}",
@@ -7532,10 +7760,18 @@
     "banners_fewer": "פחות באנרים",
     "opened_by_plugin": "נפתח על ידי התוסף {name}"
   },
+  "plugin_data_surfaces": {
+    "dismiss": "סגירה",
+    "copied": "הועתק",
+    "copy_failed": "לא ניתן להעתיק ללוח. נסו שוב."
+  },
   "command_palette": {
     "title": "לוח פקודות",
     "open": "פתיחת לוח הפקודות",
     "placeholder": "הקלידו פקודה",
+    "placeholder_folders": "הקלידו פקודה או תיקייה",
+    "group_general": "כללי",
+    "in_place": "ב-{name}",
     "no_results": "אין פקודות תואמות",
     "go_to": "מעבר אל {name}",
     "go_to_settings_page": "מעבר להגדרות {name}",
@@ -8061,6 +8297,11 @@
     "failed": "Windows Hello לא ביטל את נעילת האפליקציה. הזינו את קוד ה-PIN.",
     "gone": "Windows Hello כבר לא מבטל את נעילת האפליקציה במחשב הזה. הזינו את קוד ה-PIN."
   },
+  "appLockSealing": {
+    "classical_notice": "חלק מהפריטים ננעלו בהצפנה ישנה יותר, כי חלק מהאפליקציה לא נטען. עכשיו הם פתוחים שוב.",
+    "pin_change_code_missing": "קוד ה-PIN לא שונה, כי חלק מהאפליקציה לא נטען. כדאי לבדוק את החיבור ולנסות שוב.",
+    "vault_busy": "חלון אחר משתמש כרגע בנעילת האפליקציה. כדאי לנסות שוב בעוד רגע."
+  },
   "uxs_general": {
     "time_zone_common": "אזורי זמן נפוצים",
     "time_zone_all": "כל אזורי הזמן",
@@ -8085,25 +8326,35 @@
     },
     "addresses": {
       "description": "הכתובות שמהן אפשר לשלוח, לכל אחת שם וחתימה משלה.",
-      "label": "הכתובות שלכם",
-      "count": "{count, plural, =0 {עדיין אין כתובות} one {כתובת אחת} two {# כתובות} other {# כתובות}}",
-      "manage": "עריכת כתובות…",
-      "modal_title": "כתובות הדואר שלכם",
+      "title": "כתובות וחתימות",
+      "offer_label": "שימוש להודעות חדשות",
+      "offer_hint": "כבוי: רק לתשובה להודעות שנשלחו לכתובת הזו.",
+      "reply_to": "כתובת לתשובה",
+      "reply_to_placeholder": "כמו השולח",
+      "bcc": "תמיד עותק מוסתר אל",
+      "bcc_placeholder": "אף אחד",
+      "default_label": "כתובת ברירת מחדל",
+      "default_is": "זו כתובת ברירת המחדל שלך",
+      "default_set": "הגדרה כברירת מחדל",
+      "delete": "מחיקת הכתובת",
+      "delete_message": "לא תוכל עוד לשלוח מ-{address}.",
+      "cannot_delete": "השרת מנהל את הכתובת הזו. אי אפשר למחוק אותה.",
+      "delete_failed": "לא ניתן היה למחוק את הכתובת. נסו שוב.",
+      "add_failed": "לא ניתן היה להוסיף את הכתובת. {reason}",
+      "save_failed": "לא ניתן היה לשמור את השינוי. נסו שוב.",
+      "filter": "סינון כתובות",
+      "none": "עדיין אין כתובת לשליחה.",
       "add": "הוספת כתובת",
-      "edit": "עריכת כתובת",
       "added": "הכתובת נוספה.",
       "saved": "הכתובת נשמרה.",
       "deleted": "הכתובת נמחקה.",
-      "delete_title": "למחוק את הכתובת הזו?",
-      "offer_new_mail": "להציע להודעות חדשות. כבוי: רק לתשובה להודעות שנשלחו לכתובת הזו.",
-      "offer_new_mail_named": "להציע את {address} להודעות חדשות"
+      "delete_title": "למחוק את הכתובת הזו?"
     },
     "signatures": {
       "title": "חתימות",
-      "description": "נוספת בסוף ההודעות שאתם כותבים. לכל כתובת חתימה משלה, או שהיא משתמשת בחתימה של כתובת אחרת.",
+      "link_description": "לכל כתובת חתימה משלה, בעמוד החשבון.",
       "saved": "החתימה נשמרה.",
       "error": "לא ניתן היה לשמור את החתימה. נסו שוב.",
-      "no_addresses": "עדיין אין כתובת לשליחה.",
       "use_label": "חתימה",
       "own": "חתימה משלה",
       "same_as": "כמו {address}",
@@ -8205,10 +8456,12 @@
     "status_available_per_machine": "גרסה {version} זמינה. Loomix מותקן לכל המשתמשים במחשב הזה, ולכן מנהל מתקין עדכונים.",
     "status_older": "יש לך גרסת בטא. הגרסה היציבה {version} ישנה יותר, ולכן Loomix נשאר בגרסה הזו עד שהיציבה תשיג אותה.",
     "status_error": "לא ניתן היה לחפש עדכונים. Loomix ינסה שוב מאוחר יותר.",
+    "status_refused": "עדכון לא הותקן כי לא ניתן היה לאמת את החתימה שלו. הגרסה הזו ממשיכה לפעול, ו-Loomix ינסה שוב בבדיקה הבאה. אם זה חוזר, התקן את הגרסה העדכנית ביותר מדף הגרסאות.",
     "status_off": "הארגון שלך כיבה עדכונים באפליקציה.",
     "check": "חפש עכשיו",
     "restart": "הפעל מחדש כדי לעדכן",
     "download": "הורדה",
+    "open_releases": "פתח את דף הגרסאות",
     "install_older": "התקן גרסה ישנה יותר…",
     "channel_label": "ערוץ עדכונים",
     "channel_description": "גרסאות בטא מגיעות מוקדם יותר ועלולות להיות בהן יותר בעיות.",
@@ -8756,6 +9009,52 @@
     "starred": "סומן בכוכב",
     "unstarred": "הכוכב הוסר"
   },
+  "plugin_fields": {
+    "error_required": "יש למלא את השדה. ההגדרה לא יכולה להיות ריקה.",
+    "error_required_list": "יש להוסיף לפחות רשומה אחת.",
+    "error_number_range": "יש להזין מספר בין {min} ל-{max}.",
+    "error_number_min": "יש להזין מספר {min} ומעלה.",
+    "error_number_max": "יש להזין מספר עד {max}.",
+    "error_number": "יש להזין מספר.",
+    "error_step": "יש להזין מספר בקפיצות של {step}.",
+    "error_email": "\"{entry}\" אינה כתובת דוא\"ל. יש לכתוב כמו name@example.org.",
+    "error_domain": "\"{entry}\" אינו דומיין. יש לכתוב כמו example.org, בלי https:// ובלי נתיב.",
+    "error_entry_custom": "\"{entry}\": {message}",
+    "error_entry_pattern_example": "\"{entry}\" אינו בצורה הצפויה. יש לכתוב כמו {example}.",
+    "error_entry_pattern": "\"{entry}\" אינו בצורה הצפויה. התיאור מסביר מה נדרש.",
+    "error_pattern_example": "הערך אינו בצורה הצפויה. יש לכתוב כמו {example}.",
+    "error_pattern": "הערך אינו בצורה הצפויה. התיאור מסביר מה נדרש.",
+    "learn_more": "מידע נוסף",
+    "help_label": "עוד על \"{label}\"",
+    "saved": "נשמר",
+    "choose": "בחירה",
+    "remove_entry": "הסרת {entry}",
+    "secret_stored": "נשמר. יש להקליד ערך חדש כדי להחליף.",
+    "show_secret": "הצגה",
+    "hide_secret": "הסתרה"
+  },
+  "plugin_page": {
+    "open": "פתיחת {name}",
+    "details": "פרטים",
+    "version": "גרסה",
+    "made_by": "מאת {author}",
+    "source": "מקור",
+    "reset": "איפוס הגדרות",
+    "reset_description": "מחזיר כל הגדרה בעמוד הזה למצב שבו התוסף הגיע.",
+    "reset_button": "איפוס",
+    "reset_title": "לאפס את ההגדרות של {name}?",
+    "reset_message": "כל הגדרה של התוסף חוזרת לברירת המחדל. מה שהתוסף שמר נשאר.",
+    "reset_done": "ההגדרות של {name} אופסו",
+    "remove": "הסרת התוסף"
+  },
+  "plugin_safety": {
+    "section_title": "כללים מ-{id}",
+    "section_description": "נוספו על ידי תוסף שאינו מותקן כאן. הם עדיין פועלים על הדואר שלך.",
+    "section_remove": "הסרה",
+    "section_removed": "הכללים מ-{id} הוסרו",
+    "notice_label": "{title}, מאת {plugin}",
+    "uninstall_starts_once": "{name} כבוי. הוא יופעל פעם נוספת, עם ההרשאות שנתת לו, כדי להסיר את מה שהגדיר בחשבון שלך."
+  },
   "impersonation": {
     "return_notice": "פתחת את {mailbox} באמצעות התחזות.",
     "return_button": "חזרה לחשבון שלי"
@@ -8763,5 +9062,277 @@
   "admin_access": {
     "label": "משתמשי העל של שרת זה יכולים לפתוח את לוח הניהול",
     "help": "משתמשי העל של שרת זה נכנסים ללוח הניהול בלי סיסמת המנהל, כמו משתמשי העל של שרת ה-JMAP הראשי. יש להפעיל זאת רק עבור שרת שמופעל על ידיך."
+  },
+  "admin": {
+    "sessions": {
+      "delegated": "גישה מואצלת",
+      "title": "הפעלות מנהלים",
+      "scope": "רק ההפעלות שנבחרו בלוח הניהול של Loomix יסתיימו. ההפעלות בדואר ואצל ספק הזהות יישארו פתוחות.",
+      "retry": "יש לרענן את הרשימה כדי לבדוק אילו הפעלות פתוחות.",
+      "ended": "הפעלות שהסתיימו",
+      "current": "הפעלה זו",
+      "active": "פעילות אחרונה"
+    },
+    "nav": {
+      "groups": {
+        "organisation": "משתמשים",
+        "extensions": "הרחבות",
+        "system": "מערכת"
+      },
+      "labels": {
+        "settings": "שרת",
+        "auth": "אימות",
+        "branding": "מיתוג",
+        "policy": "תכונות והגדרות",
+        "organisation": "דומיינים וקבוצות",
+        "org-signatures": "חתימות",
+        "org-templates": "תבניות",
+        "org-security": "אבטחה",
+        "org-sharing": "שיתוף",
+        "org-labels": "סיווג",
+        "org-proofreading": "הגהה",
+        "org-team-mailboxes": "תיבות דואר של צוות",
+        "org-calendars": "לוחות שנה",
+        "org-notices": "הודעות",
+        "org-devices": "מכשירים",
+        "plugins": "תוספים",
+        "themes": "ערכות נושא",
+        "marketplace": "חנות",
+        "version": "עדכונים",
+        "license": "רישיון",
+        "telemetry": "סטטיסטיקת שימוש",
+        "monitoring": "ניטור",
+        "logs": "יומן ביקורת"
+      },
+      "descriptions": {
+        "settings": "איך ה־Loomix הזה מתחבר ומה דף הכניסה מציע",
+        "auth": "OAuth, כניסה יחידה, גישת מנהל ואבטחת הפעלות",
+        "branding": "לוגואים, צבעים ופרטי החברה, לפי דומיין אם צריך",
+        "policy": "אילו תכונות המשתמשים מקבלים, אילו הגדרות מותר להם לשנות ועם מה הם מתחילים, לכולם או לדומיין או לקבוצה אחת",
+        "organisation": "הגדרות משלהם לדומיינים או לקבוצות מסוימים, מה חל על משתמש מסוים, והמדיניות כולה בקובץ אחד",
+        "org-signatures": "החתימה וההצהרה המשפטית שכל הודעה נושאת",
+        "org-templates": "תבניות שכל משתמש יכול לבחור, ומה מותר למשתמשים לשמור משלהם",
+        "org-security": "אזהרות על דואר מחוץ לארגון ואליו, דיווחי פישינג, זמני ניתוק וחיבורים חיצוניים",
+        "org-sharing": "תגים בתיבות דואר משותפות, נציגים ושחזור פריטים שנמחקו",
+        "org-labels": "סיווגים כמו פנימי או סודי שמשתמשים בוחרים בזמן הכתיבה ושמגיעים עם ההודעה",
+        "org-proofreading": "בדיקת איות ודקדוק בזמן הכתיבה: חובה, כבויה או לבחירת המשתמש",
+        "org-team-mailboxes": "הערות והקצאה בתיבות דואר שקבוצה משתפת",
+        "org-calendars": "לוחות שנה של החברה שכל משתמש רואה, שיתוף פנוי/תפוס והיעדרות בלוח השנה",
+        "org-notices": "הודעה בכל האפליקציות, וכמה זמן האשפה והספאם שומרים דואר",
+        "org-devices": "מה מותר למשתמשים לשמור, להדפיס או להשאיר במכשירים שלהם",
+        "plugins": "תוספים שמותקנים לכל המשתמשים, ומה מותר למשתמשים להתקין בעצמם",
+        "themes": "ערכות נושא שמותקנות לכל המשתמשים, ברירות מחדל ומה מותר למשתמשים לבחור",
+        "marketplace": "תוספים וערכות נושא מספריית ההרחבות",
+        "version": "הגרסה הפועלת ובדיקת העדכונים השעתית",
+        "license": "מינוי תמיכה ל-Loomix הזה, אם יש לך",
+        "telemetry": "אות החיים היומי האנונימי, כבוי עד שתפעיל אותו",
+        "monitoring": "דוחות שגיאות, מדדים, בדיקות תקינות ומעקב עבור הכלים שלך",
+        "logs": "מי שינה מה בלוח הזה, ומתי"
+      },
+      "sections": {
+        "settings": {
+          "general": "כללי",
+          "login": "דף הכניסה",
+          "servers": "שרתי JMAP",
+          "wopi": "עריכת מסמכים",
+          "bimi": "לוגואים של מותגים",
+          "scheduling": "תזמון",
+          "sender-check": "בדיקת שולח",
+          "logging": "רישום",
+          "sync": "סנכרון הגדרות"
+        },
+        "auth": {
+          "oauth": "OAuth / OpenID Connect",
+          "sso": "כניסה יחידה",
+          "admin-access": "גישת מנהל",
+          "session": "הפעלה ואבטחה"
+        },
+        "branding": {
+          "scope": "היקף",
+          "images": "תמונות ולוגואים",
+          "fonts": "גופנים",
+          "pwa": "Progressive Web App",
+          "company": "פרטי החברה"
+        },
+        "policy": {
+          "features": "תכונות",
+          "push-relays": "ממסרי Push",
+          "recipient-directory": "ספריית נמענים",
+          "sidebar-apps": "אפליקציות ברירת מחדל בסרגל הצד",
+          "restrictions": "הגדרות נעולות",
+          "simulation": "הדמיית מדיניות"
+        },
+        "organisation": {
+          "scopes": "דומיינים וקבוצות",
+          "effective": "מדיניות בפועל",
+          "policy-file": "קובץ מדיניות"
+        },
+        "org-signatures": {
+          "signature": "חתימה",
+          "details": "פרטי משתמש",
+          "disclaimer": "הצהרה משפטית"
+        },
+        "org-templates": {
+          "library": "ספריית הארגון",
+          "user-templates": "תבניות אישיות ותבניות צוות",
+          "vacation-templates": "תשובות היעדרות"
+        },
+        "org-security": {
+          "external": "דואר חיצוני",
+          "phishing": "דיווחי פישינג",
+          "sessions": "הפעלות",
+          "third-party": "תעבורה לצד שלישי"
+        },
+        "org-sharing": {
+          "shared-tags": "תגים משותפים",
+          "delegates": "נציגים",
+          "recovery": "שחזור פריטים שנמחקו"
+        },
+        "org-labels": {
+          "labels": "סיווגים"
+        },
+        "org-proofreading": {
+          "proofreading": "הגהה"
+        },
+        "org-team-mailboxes": {
+          "team-mailboxes": "תיבות דואר של צוות"
+        },
+        "org-calendars": {
+          "company-calendars": "לוחות שנה של החברה",
+          "resources": "חדרים ומשאבים",
+          "free-busy": "שיתוף פנוי/תפוס",
+          "out-of-office": "היעדרות"
+        },
+        "org-notices": {
+          "announcement": "הודעה",
+          "retention": "אשפה וספאם"
+        },
+        "org-devices": {
+          "devices": "הורדות, הדפסה והתראות",
+          "offline": "מצב לא מקוון",
+          "registered": "מכשירים רשומים"
+        },
+        "plugins": {
+          "policy": "תוספים למשתמשים",
+          "approvals": "בקשות אישור",
+          "installed": "תוספים מותקנים"
+        },
+        "themes": {
+          "installed": "ערכות נושא מותקנות",
+          "policy": "מדיניות ערכות נושא",
+          "offered": "מוצעות למשתמשים"
+        },
+        "version": {
+          "status": "מצב",
+          "schedule": "תזמון",
+          "source": "מקור"
+        },
+        "license": {
+          "licence": "רישיון",
+          "users": "משתמשים",
+          "sync": "סנכרון יומי",
+          "notices": "הודעות",
+          "support": "תמיכה"
+        },
+        "telemetry": {
+          "status": "מצב",
+          "accounts": "פעילות חשבונות",
+          "endpoint": "נקודת קצה",
+          "payload": "תצוגה מקדימה של הנתונים"
+        },
+        "monitoring": {
+          "errors": "דיווח שגיאות",
+          "errors-today": "שגיאות היום",
+          "metrics": "מדדים",
+          "health": "בדיקות תקינות",
+          "tracing": "מעקב"
+        }
+      }
+    },
+    "shell": {
+      "change_password": "שינוי סיסמה",
+      "sign_out": "יציאה מהניהול",
+      "no_results": "אין תוצאות",
+      "read_only_title": "התצורה לקריאה בלבד",
+      "read_only_body": "ADMIN_CONFIG_READONLY מוגדר, כך שאפשר לראות כאן את ההגדרות אבל לא לשמור שינויים. שנה אותן בקובצי התצורה המחוברים או בסביבה.",
+      "pending_approvals": "{count, plural, one {# תוסף ממתין לאישור} two {# תוספים ממתינים לאישור} other {# תוספים ממתינים לאישור}}",
+      "loading_panel": "טוען את לוח הניהול…",
+      "auth_failed": "אימות המנהל נכשל",
+      "state_not_set": "לא הוגדר",
+      "state_password": "סיסמה",
+      "state_none": "אין",
+      "state_servers": "{count, plural, one {שרת אחד} two {שני שרתים} other {# שרתים}}",
+      "state_waiting": "{count} ממתינים",
+      "state_expired": "פג תוקף",
+      "state_days_left": "{count, plural, one {נותר יום אחד} two {נותרו יומיים} other {נותרו # ימים}}",
+      "state_invalid": "לא תקף",
+      "attention_jmap_title": "עדיין אף אחד לא יכול להתחבר",
+      "attention_jmap_body": "הזינו למטה את כתובת ה-URL של שרת ה-JMAP. זו הכתובת של שרת Stalwart או של שרת JMAP אחר שלכם.",
+      "state_up_to_date": "מעודכן",
+      "state_update": "v{version} זמינה",
+      "attention_session_secret": "SESSION_SECRET לא מוגדר או משתמש בערך ברירת מחדל. ההפעלות אינן מאובטחות.",
+      "attention_admin_password": "ADMIN_PASSWORD עדיין מוגדר במשתני הסביבה. הסר אותו, הגיבוב כבר שמור באופן מאובטח.",
+      "licence_attention": "רישיון: {parts}. שום דבר לא מושבת.",
+      "licence_expired": "פג תוקף",
+      "licence_ends_in": "{count, plural, one {מסתיים בעוד יום אחד} two {מסתיים בעוד יומיים} other {מסתיים בעוד # ימים}}",
+      "licence_over": "{count, plural, one {משתמש אחד מעבר לרישיון} other {# משתמשים מעבר לרישיון}}",
+      "licence_sync_failed": "הסנכרון האחרון נכשל"
+    },
+    "common": {
+      "revert": "חזרה לברירת המחדל",
+      "source_env": "מוגדר בסביבה",
+      "source_admin": "מוגדר בלוח הזה",
+      "on": "פועל",
+      "off": "כבוי",
+      "unsaved_changes": "שינויים שלא נשמרו",
+      "discard": "ביטול השינויים",
+      "save_changes": "שמירת השינויים"
+    },
+    "org": {
+      "applies_to": "חל על",
+      "everyone": "כולם",
+      "manage_scopes": "ניהול דומיינים וקבוצות",
+      "scope_note": "השינויים כאן חלים על {scope} בלבד. הגדרות שההיקף הזה לא משנה מגיעות מ״כולם״.",
+      "matches_nobody": "עדיין לא תואם לאף אחד",
+      "everyone_value": "כולם:",
+      "inherited_value": "מ״כולם״:",
+      "use_everyone": "שימוש בערך של ״כולם״",
+      "lock": "נעל",
+      "hide": "הסתר",
+      "restriction_hidden": "מוסתר",
+      "restriction_locked": "נעול",
+      "restriction_limited": "מוגבל ל־{values}",
+      "restriction_free": "המשתמשים בוחרים",
+      "loading": "טוען",
+      "save": "שמירה",
+      "save_note": "המשתמשים יקבלו את השינוי תוך 15 דקות"
+    }
+  },
+  "shared_account_icon": {
+    "title": "שינוי סמל או תמונה",
+    "preview_sidebar": "תצוגה מקדימה בסרגל הצד",
+    "tab_icon": "סמל",
+    "tab_image": "תמונה",
+    "background_color": "צבע רקע",
+    "custom_color": "צבע מותאם אישית",
+    "choose_image": "בחירת תמונה",
+    "replace_image": "החלפת תמונה",
+    "image_hint": "PNG, JPEG, WebP, GIF או SVG (עד 10 MB)",
+    "image_invalid": "לא ניתן לקרוא את התמונה. יש לבחור קובץ PNG, JPEG, WebP, GIF או SVG.",
+    "image_too_large": "התמונה גדולה מדי. יש לבחור קובץ קטן מ-10 MB.",
+    "loading_books": "טוען פנקסי כתובות…",
+    "no_email_address": "לא נמצאה כתובת דוא״ל עבור חשבון משותף זה, ולכן לא ניתן לשמור אותו כאיש קשר.",
+    "no_writable_book": "אין פנקס כתובות הניתן לכתיבה כדי לשמור איש קשר זה.",
+    "personal_fallback_notice": "לא נמצא פנקס כתובות משותף הניתן לכתיבה. סמל זה יישמר בפנקס הכתובות האישי שלך, כך שרק אתה תראה אותו.",
+    "saved_in_book": "נשמר כאיש קשר ב-{book}",
+    "save_in_label": "שמירה בפנקס כתובות",
+    "reset_to_initials": "איפוס לראשי תיבות",
+    "cancel": "ביטול",
+    "save": "שמירה",
+    "saving": "שומר…",
+    "save_failed": "שמירת הסמל נכשלה",
+    "remove_failed": "איפוס הסמל נכשל",
+    "toast_saved": "סמל החשבון המשותף נשמר",
+    "toast_removed": "סמל החשבון המשותף אופס לראשי תיבות"
   }
 }

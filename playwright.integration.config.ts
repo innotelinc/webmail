@@ -1,6 +1,6 @@
+import { defineConfig } from '@playwright/test';
 import { readdirSync, readFileSync } from 'node:fs';
 import path from 'node:path';
-import { defineConfig } from '@playwright/test';
 
 /**
  * Integration test config: drives the containerised webmail (+ Stalwart) stack
@@ -9,33 +9,6 @@ import { defineConfig } from '@playwright/test';
  * Run:  npx playwright test -c playwright.integration.config.ts
  */
 const WEBMAIL_URL = process.env.IT_WEBMAIL_URL ?? 'http://localhost:3000';
-
-/**
- * The enterprise and multi-instance specs need their own throwaway rig (ent-*
- * accounts on a VM Stalwart, or three replicas reachable over ssh) and read it
- * from the environment. Without it every test throws from requireEntEnv,
- * requireHaEnv or requireOrgEnv and the suite fails, so those specs are left
- * out of a run that has no rig — they still run wherever the rig is configured.
- */
-const ENT_RIG_CONFIGURED = Boolean(process.env.IT_ENT_PASSWORD && process.env.IT_ADMIN_PASSWORD);
-const HA_RIG_CONFIGURED = Boolean(process.env.IT_HA_PASSWORD && process.env.IT_ADMIN_PASSWORD);
-// The 19-org specs also need a server whose admin dashboard is configured; the
-// CI stack runs without one, so they are rig-only in exactly the same way.
-const ORG_RIG_CONFIGURED = Boolean(process.env.IT_ORG_PASSWORD && process.env.IT_ADMIN_PASSWORD);
-const RIG_GATES = [
-  ...(ENT_RIG_CONFIGURED ? [] : ['requireEntEnv']),
-  ...(HA_RIG_CONFIGURED ? [] : ['requireHaEnv']),
-  ...(ORG_RIG_CONFIGURED ? [] : ['requireOrgEnv']),
-];
-const ENT_SPECS = RIG_GATES.length === 0
-  ? []
-  : readdirSync('./integration/tests')
-      .filter((file) => {
-        if (!file.endsWith('.spec.ts')) return false;
-        const source = readFileSync(path.join('./integration/tests', file), 'utf8');
-        return RIG_GATES.some((gate) => source.includes(gate));
-      })
-      .map((file) => `**/${file}`);
 
 /**
  * Video capture mode, overridable via IT_VIDEO. Default `retain-on-failure`
@@ -50,9 +23,25 @@ const VIDEO: VideoMode = VIDEO_MODES.includes(process.env.IT_VIDEO as VideoMode)
   ? (process.env.IT_VIDEO as VideoMode)
   : 'retain-on-failure';
 
+/**
+ * Specs written for the test servers (the ent, org, ha, dso and team mailbox
+ * rigs) sign in to accounts the suite's own Stalwart doesn't have. They are
+ * left out unless a rig's password is set, as its run-spec script does.
+ */
+const RIG_PASSWORDS = ['IT_ENT_PASSWORD', 'IT_ORG_PASSWORD', 'IT_HA_PASSWORD', 'IT_DSO_PASSWORD', 'IT_TM_PASSWORD'];
+// A spec that only borrows a helper from those files runs here too: what
+// marks a rig's spec is its guard or its password.
+const RIG_SPEC = /\brequire(Ent|Org|Ha)Env\b|IT_(DSO|TM)_PASSWORD/;
+const TEST_DIR = path.join(__dirname, 'integration/tests');
+const rigSpecs = RIG_PASSWORDS.some((name) => process.env[name])
+  ? []
+  : readdirSync(TEST_DIR)
+    .filter((file) => file.endsWith('.spec.ts') && RIG_SPEC.test(readFileSync(path.join(TEST_DIR, file), 'utf8')))
+    .map((file) => `**/${file}`);
+
 export default defineConfig({
   testDir: './integration/tests',
-  testIgnore: ENT_SPECS,
+  testIgnore: rigSpecs,
   // next dev compiles routes lazily and each test logs in fresh, so give
   // individual tests and their polling assertions generous headroom.
   timeout: 90_000,

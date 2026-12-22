@@ -10,14 +10,14 @@ import { useAuthStore } from '@/stores/auth-store';
 import { useIdentityStore } from '@/stores/identity-store';
 import { useManagedAccountStore } from '@/stores/managed-account-store';
 import type { VacationForward } from '@/lib/jmap/sieve-types';
-import { isPeriodBoundary } from '@/lib/sieve/period';
+import { isPeriodBoundary, periodStatus } from '@/lib/sieve/period';
 import { ownDomains } from '@/lib/sieve/vacation-audience';
-import { sanitizeEmailHtml } from '@/lib/email-sanitization';
+import { sanitizeEmailHtml, sanitizeEmailHtmlForPreview } from '@/lib/email-sanitization';
 import { htmlToPlainText } from '@/lib/html-to-text';
 import { isValidEmail } from '@/lib/validation';
 import { Loader2, AlertTriangle, Eye, EyeOff, Check } from '@/components/icons';
 import { toast } from '@/stores/toast-store';
-import { cn } from '@/lib/utils';
+import { cn } from '@/lib/cn';
 import { VacationCalendarBlock, VacationFilterWarning } from './vacation-calendar-block';
 import { VacationTemplatePicker } from './vacation-template-picker';
 import type { FilledVacationTemplate } from '@/lib/vacation-templates';
@@ -26,6 +26,10 @@ import { useSettingsStore } from '@/stores/settings-store';
 import { companyName } from '@/lib/org/signature-state';
 import { fromWallClock, getWallClock, parseLocalDateTime, resolveTimeZone } from '@/lib/timezone';
 import { textToParagraphHtml } from '@/lib/text-to-paragraph-html';
+import { useGatedPageLinks } from '@/hooks/use-gated-page-links';
+import { usePeriodStatus } from '@/hooks/use-period-status';
+import { pageLinkAddress } from '@/lib/link-gate-holder';
+import { gateLinkClick, linkText, openExternalLink } from '@/lib/plugin-hook-result';
 
 const STALWART_VACATION_LIMITS = { subject: 511, body: 2047 };
 
@@ -53,25 +57,44 @@ function isBlankReply(stored: { isEnabled: boolean; subject: string; textBody: s
   return !stored.isEnabled && !stored.subject.trim() && !stored.textBody.trim() && !hasReadableText(stored.htmlBody);
 }
 
-/** A switch with its state written out next to it ("Active" / "Inactive"). */
-function StatusSwitch({ checked, onChange, activeLabel, inactiveLabel }: {
+/**
+ * A switch with its state written out next to it: "Active" or "Inactive", and
+ * for one that is on outside the period, where the server does not act on it,
+ * "Scheduled" before the period and "Expired" after it. A stored period that
+ * is over loads as off, so "Expired" is only seen where the switch or the end
+ * date was set here.
+ */
+function StatusSwitch({ checked, onChange, from, until }: {
   checked: boolean;
   onChange: (checked: boolean) => void;
-  activeLabel: string;
-  inactiveLabel: string;
+  /** The period as the date fields hold it. */
+  from: string | null;
+  until: string | null;
 }) {
+  const t = useTranslations('settings.vacation');
+  const period = usePeriodStatus(from, until);
+  const running = checked && period !== 'scheduled' && period !== 'expired';
+  const label = !checked
+    ? t('status.inactive')
+    : period === 'scheduled'
+      ? t('status.scheduled')
+      : period === 'expired'
+        ? t('status.expired')
+        : t('status.active');
   return (
     <div className="flex items-center gap-3">
-      <span className={`text-xs font-medium px-2 py-0.5 rounded-full ${
-        checked
-          ? 'bg-green-100 text-green-700 dark:bg-green-900/30 dark:text-green-400'
-          : 'bg-muted text-muted-foreground'
-      }`}>
-        {checked ? activeLabel : inactiveLabel}
+      {/* Plain words next to the switch, not a pill. */}
+      <span className={`text-xs ${running ? 'font-medium text-green-700 dark:text-green-400' : 'text-muted-foreground'}`}>
+        {label}
       </span>
       <ToggleSwitch checked={checked} onChange={onChange} />
     </div>
   );
+}
+
+/** Whether a stored period is over: the server no longer answers or forwards for it. */
+function hasEnded(from: string | null | undefined, until: string | null | undefined): boolean {
+  return periodStatus({ activeFrom: from || undefined, activeUntil: until || undefined }) === 'expired';
 }
 
 /** A stored moment as the date field shows it: the wall clock in the user's time zone (Settings > Language and region). */
@@ -145,7 +168,7 @@ export function VacationSettings() {
     updateVacationResponse,
   } = useVacationStore();
 
-  const [localEnabled, setLocalEnabled] = useState(isEnabled);
+  const [localEnabled, setLocalEnabled] = useState(() => isEnabled && !hasEnded(fromDate, toDate));
   // The date fields as typed ("yyyy-mm-ddThh:mm" on the browser's clock).
   const [fromInput, setFromInput] = useState(() => (fromDate ? utcToLocalDatetime(fromDate, timeZone) : ''));
   const [toInput, setToInput] = useState(() => (toDate ? utcToLocalDatetime(toDate, timeZone) : ''));
@@ -194,7 +217,7 @@ export function VacationSettings() {
   const [needMessage, setNeedMessage] = useState(false);
   const [needAddress, setNeedAddress] = useState(false);
   const [showPreview, setShowPreview] = useState(false);
-  const [forwardEnabled, setForwardEnabled] = useState(forward?.enabled ?? false);
+  const [forwardEnabled, setForwardEnabled] = useState(() => (forward?.enabled ?? false) && !hasEnded(fromDate, toDate));
   const [forwardTo, setForwardTo] = useState(forward?.to ?? '');
   const [forwardKeep, setForwardKeep] = useState(forward?.keepCopy ?? false);
   const [audienceOnly, setAudienceOnly] = useState<'all' | 'internal' | 'external'>(audience?.only ?? 'all');
@@ -228,7 +251,15 @@ export function VacationSettings() {
   // fields keep what was typed while it ran. Only what the user changed is
   // saved, never a render that hasn't caught up with a load yet.
   const touched = useRef(false);
-  const lastSent = useRef<{ reply: string; forward: boolean } | null>(null);
+  const lastSent = useRef<{
+    reply: string;
+    forward: boolean;
+    forwardFields: string;
+    audience: boolean;
+    audienceOnly: string;
+  } | null>(null);
+  // The forwarding fields as set here, to tell whether they changed while a save ran.
+  const forwardFields = JSON.stringify([forwardEnabled, forwardTo, forwardKeep]);
   const syncedAccount = useRef<string | null>(null);
   const storedReply = JSON.stringify([isEnabled, fromDate, toDate, subject, textBody, htmlBody]);
   useEffect(() => {
@@ -238,9 +269,15 @@ export function VacationSettings() {
     const sent = newAccount ? null : lastSent.current;
     if (newAccount) lastSent.current = null;
     const stored = useVacationStore.getState();
-    if (!sent || sent.reply !== storedReply) {
+    // Loaded, or changed elsewhere since this card saved.
+    const fresh = !sent || sent.reply !== storedReply;
+    // Taken fresh, switches whose period is over are off, as the server no
+    // longer answers or forwards for them; the next save made here stores
+    // that. One switched on here stays on.
+    const ended = fresh && hasEnded(stored.fromDate, stored.toDate);
+    if (fresh) {
       touched.current = false;
-      setLocalEnabled(stored.isEnabled);
+      setLocalEnabled(stored.isEnabled && !ended);
       setFromInput(stored.fromDate ? utcToLocalDatetime(stored.fromDate, timeZone) : '');
       setToInput(stored.toDate ? utcToLocalDatetime(stored.toDate, timeZone) : '');
       setInputZone(timeZone);
@@ -261,14 +298,17 @@ export function VacationSettings() {
     }
     // Forwarding a save didn't send takes what the server has now; one it
     // sent stays as set here, also when its filters part failed and it
-    // waits to be saved again.
-    if (!sent || sent.reply !== storedReply || !sent.forward) {
-      setForwardEnabled(stored.forward?.enabled ?? false);
+    // waits to be saved again. So does forwarding changed here while the
+    // save ran, which the next save sends; the same goes for the recipients.
+    if (fresh || (!sent.forward && sent.forwardFields === forwardFields)) {
+      setForwardEnabled((stored.forward?.enabled ?? false) && !ended);
       setForwardTo(stored.forward?.to ?? '');
       setForwardKeep(stored.forward?.keepCopy ?? false);
       setNeedAddress(false);
     }
-    setAudienceOnly(stored.audience?.only ?? 'all');
+    if (fresh || (!sent.audience && sent.audienceOnly === audienceOnly)) {
+      setAudienceOnly(stored.audience?.only ?? 'all');
+    }
     // The time zone is read when the fields load, not followed while typing.
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [accountKey, isLoading, storedReply, forward, audience]);
@@ -352,6 +392,9 @@ export function VacationSettings() {
     return { sanitizedHtml, textBody: sanitizedHtml ? textFromHtml(sanitizedHtml) : '' };
   }, [bodyEdited, localBody, htmlBody, textBody]);
   const bodyEmpty = !payload.textBody.trim() && !hasReadableText(payload.sanitizedHtml);
+  // The preview's links meet the plugins' link check, also from the browser's menu.
+  const [previewEl, setPreviewEl] = useState<HTMLDivElement | null>(null);
+  useGatedPageLinks(previewEl, payload.sanitizedHtml);
 
   // Stalwart refuses a subject of 512 bytes or more and a text or HTML body
   // of 2048 bytes or more, answering only "Field could not be set."
@@ -447,6 +490,9 @@ export function VacationSettings() {
         localEnabled, localFromDate || null, localToDate || null, localSubject, textBody, sanitizedHtml,
       ]),
       forward: forwardChanged,
+      forwardFields,
+      audience: audienceChanged,
+      audienceOnly,
     };
 
     try {
@@ -501,6 +547,26 @@ export function VacationSettings() {
     }, saveDelay.current);
     return () => clearTimeout(timer);
   }, [canAutoSave, isSaving, snapshot]);
+
+  // The period running out while the card is open: the server stops
+  // answering and forwarding, and the switches go off with it, unless they or
+  // the dates were changed here. That alone is not saved; the next change
+  // made here saves both off.
+  const storedEnded = usePeriodStatus(fromDate, toDate) === 'expired';
+  const lastPeriod = useRef({ ended: storedEnded, from: fromDate, until: toDate });
+  useEffect(() => {
+    const last = lastPeriod.current;
+    lastPeriod.current = { ended: storedEnded, from: fromDate, until: toDate };
+    // Only the clock running past the end: dates loaded or saved are taken
+    // as the sync above has them, an end typed here included.
+    if (!storedEnded || last.ended || last.from !== fromDate || last.until !== toDate) return;
+    if ((localFromDate || null) !== (fromDate || null) || (localToDate || null) !== (toDate || null)) return;
+    if (!userChanges) touched.current = false;
+    if (localEnabled === isEnabled) setLocalEnabled(false);
+    if (forwardEnabled === (forward?.enabled ?? false)) setForwardEnabled(false);
+    // With what the card holds at that moment.
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [storedEnded, fromDate, toDate]);
 
   if (!isSupported) {
     return (
@@ -557,8 +623,8 @@ export function VacationSettings() {
           <StatusSwitch
             checked={localEnabled}
             onChange={switchReply}
-            activeLabel={t('status.active')}
-            inactiveLabel={t('status.inactive')}
+            from={localFromDate}
+            until={localToDate}
           />
         </SettingItem>
         {!localEnabled && <VacationFilterWarning accountId={managedAccountId ?? undefined} />}
@@ -694,14 +760,19 @@ export function VacationSettings() {
                     // Preview renders into the app's own DOM. Intercept anchor
                     // clicks so following a link doesn't navigate the whole app
                     // away (and lose the unsaved responder), opening a new tab.
+                    // The plugins' link check sees it like a link in a message.
+                    ref={setPreviewEl}
                     onClick={(e) => {
                       const anchor = (e.target as HTMLElement).closest('a');
                       if (anchor?.href) {
                         e.preventDefault();
-                        window.open(anchor.href, '_blank', 'noopener,noreferrer');
+                        void openExternalLink({ href: pageLinkAddress(anchor) || anchor.href, target: '_blank', text: linkText(anchor) });
                       }
                     }}
-                    dangerouslySetInnerHTML={{ __html: payload.sanitizedHtml ?? '' }}
+                    onAuxClick={gateLinkClick}
+                    // The reply nobody edited here is the server's as it is:
+                    // sanitized for this page, sent unchanged.
+                    dangerouslySetInnerHTML={{ __html: sanitizeEmailHtmlForPreview(payload.sanitizedHtml ?? '') }}
                   />
                 ) : (
                   <p className="text-sm text-muted-foreground whitespace-pre-wrap">{payload.textBody}</p>
@@ -718,8 +789,8 @@ export function VacationSettings() {
             <StatusSwitch
               checked={forwardEnabled}
               onChange={switchForward}
-              activeLabel={t('status.active')}
-              inactiveLabel={t('status.inactive')}
+              from={localFromDate}
+              until={localToDate}
             />
           </SettingItem>
           {/* The address shows while forwarding is off, so it can be filled in before switching on. */}

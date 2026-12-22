@@ -9,6 +9,8 @@ import { Button } from '@/components/ui/button';
 import { ConfirmDialog } from '@/components/ui/confirm-dialog';
 import { apiFetch } from '@/lib/browser-navigation';
 import type { DeviceView } from '@/lib/devices/types';
+import { useAdminNavText } from '@/components/admin/admin-nav-text';
+import { useLatestRequest } from '@/hooks/use-latest-request';
 
 const PAGE_SIZE = 100;
 
@@ -27,6 +29,7 @@ function when(iso: string | null): string {
  * with no draft and no save bar: each action happens when it's confirmed.
  */
 export function DeviceRegistryPanel() {
+  const nav = useAdminNavText();
   const [devices, setDevices] = useState<DeviceView[] | null>(null);
   const [total, setTotal] = useState(0);
   const [offset, setOffset] = useState(0);
@@ -36,20 +39,27 @@ export function DeviceRegistryPanel() {
   const [busy, setBusy] = useState<string | null>(null);
   const [pending, setPending] = useState<Pending | null>(null);
 
+  // Only the list of the page and search on screen is shown, also when an
+  // action's reload from an earlier page finishes after it.
+  const beginLoad = useLatestRequest(`${offset}|${search}`);
   const load = useCallback(async () => {
+    const current = beginLoad(`${offset}|${search}`);
+    // Asked from a screen that is gone (an action's follow-up): nothing to show.
+    if (!current()) return;
     try {
       const params = new URLSearchParams({ offset: String(offset), limit: String(PAGE_SIZE) });
       if (search) params.set('q', search);
       const res = await apiFetch(`/api/admin/devices?${params}`);
       if (!res.ok) throw new Error(`HTTP ${res.status}`);
       const data = await res.json() as { devices: DeviceView[]; total: number };
+      if (!current()) return;
       setDevices(data.devices);
       setTotal(data.total);
       setError(null);
     } catch (e) {
-      setError(`Could not load the devices (${(e as Error).message})`);
+      if (current()) setError(`Could not load the devices (${(e as Error).message})`);
     }
-  }, [offset, search]);
+  }, [offset, search, beginLoad]);
 
   useEffect(() => { void load(); }, [load]);
 
@@ -96,7 +106,7 @@ export function DeviceRegistryPanel() {
   return (
     <SettingsSection
       id="registered"
-      title="Registered devices"
+      title={nav.section('org-devices', 'registered')}
       description="Browsers with offline mode on and desktop apps. A wipe deletes the mail, keys and files kept on the device and signs the account out the next time the device reaches this instance. A device that was signed out or had its browser data cleared has nothing left, and can't confirm: its row keeps saying the wipe is waiting."
     >
       <form

@@ -2,7 +2,8 @@
 
 import { useMemo } from "react";
 import { useLocale, useTranslations } from "next-intl";
-import { useEmailStore, removalFolder, canRemoveFromFolder } from "@/stores/email-store";
+import { useEmailStore } from "@/stores/email-store";
+import { removalFolder, canRemoveFromFolder } from "@/stores/email/moves";
 import { archiveInboxTarget } from "@/lib/archive-inbox";
 import { useEmailTagScope, type TagScope } from "@/hooks/use-account-tags";
 import { Email, Mailbox } from "@/lib/jmap/types";
@@ -16,15 +17,14 @@ import {
 import { PluginSlot } from "@/components/plugins/plugin-slot";
 import { PluginActions, useMessageActionTarget, usePluginActions, useRowActionTarget } from "@/components/plugins/plugin-actions";
 import { usePluginRowBadges } from "@/components/email/plugin-row-badges";
-import {
-  MoreHorizontal,
-} from "@/components/icons";
+import { MoreVertical } from "@/components/icons";
 import { rowMenuSections, useMessageActionList, useSelectionActionList, type MessageActionEntry, type MessageActionKey } from "./message-actions";
 import { restoreTarget, restoreTargetForAll } from "@/lib/trash-origin";
 import { resolveMoveOwnerAccountId } from "@/lib/move-targets";
 import { buildMoveMenu, type MoveMenuModel } from "@/lib/move-menu";
 import { MoveFolderList, moveMenuIsEmpty, useMoveMenu } from "./move-target-list";
 import { useChooseMoveFolder } from "./move-to-dialog";
+import { pointAnchorRect } from "@/components/ui/anchored-popover";
 import { useMessageActionShortcut } from "./message-action-shortcuts";
 import { useConnectionState } from "@/hooks/use-connection-state";
 import { getEmailTagIds } from "@/lib/thread-utils";
@@ -50,6 +50,8 @@ interface EmailContextMenuProps {
   email: Email;
   /** A conversation row's unread state: unread while any of its messages is. */
   unread?: boolean;
+  /** A conversation row's star: starred while any of its messages is. */
+  starred?: boolean;
   /** A conversation row's tags: every tag any of its messages has. */
   tagIds?: string[];
   position: Position;
@@ -85,6 +87,8 @@ interface EmailContextMenuProps {
   onDelete?: () => void;
   /** The reader's ⋮: delete the open conversation (#1885). */
   onDeleteConversation?: () => void;
+  /** The reader's ⋮: move the open conversation, after asking where. */
+  onMoveConversation?: () => void;
   onArchive?: () => void;
   /** In Archive: what takes Archive's place, when the host knows better than the browsed folder (a message window). */
   onMoveToInbox?: () => void;
@@ -178,6 +182,7 @@ export function EmailContextMenu({
   position,
   isOpen,
   unread,
+  starred,
   tagIds,
   onClose,
   menuRef,
@@ -199,6 +204,7 @@ export function EmailContextMenu({
   onTogglePinned,
   onDelete,
   onDeleteConversation,
+  onMoveConversation,
   onArchive,
   onMoveToInbox,
   onSetTag,
@@ -297,7 +303,7 @@ export function EmailContextMenu({
       model={moveModel}
       onPick={(mailboxId) => handleAction(() => onPick?.(mailboxId))}
       onChooseFolder={chooseMoveFolder && onPick
-        ? () => handleAction(() => chooseMoveFolder({ emails: movedEmails, onMove: onPick }))
+        ? () => handleAction(() => chooseMoveFolder({ emails: movedEmails, onMove: onPick, anchorRect: pointAnchorRect(position.x, position.y) }))
         : undefined}
     />
   );
@@ -332,6 +338,7 @@ export function EmailContextMenu({
   const singleEntries = useMessageActionList({
     email,
     unread,
+    starred,
     currentMailboxRole,
     canMove: canMoveAnywhere,
     moveUnavailableHint,
@@ -346,6 +353,7 @@ export function EmailContextMenu({
     onArchive,
     onDelete,
     onDeleteConversation,
+    onMoveConversation,
     onMarkAsRead,
     onToggleStar,
     onTogglePinned,
@@ -508,7 +516,7 @@ export function EmailContextMenu({
   const moreMenu = (entries: MessageActionEntry[], batch: boolean) => (
     <>
       <ContextMenuSeparator />
-      <ContextMenuSubMenu icon={MoreHorizontal} label={tViewer("more_actions")} testId="ctx-more">
+      <ContextMenuSubMenu icon={MoreVertical} label={tViewer("more_actions")} testId="ctx-more">
         {renderEntries(entries, "more-", batch)}
         {pluginEntries}
       </ContextMenuSubMenu>
@@ -529,6 +537,7 @@ export function EmailContextMenu({
         <ContextMenuHeader>{t("items_selected", { count: selectedCount })}</ContextMenuHeader>
         {renderEntries(selectionLists.top, "", true)}
         {moreMenu(selectionLists.more, true)}
+        {extraEntries}
       </>
     );
   } else if (rowMenu) {

@@ -2,6 +2,17 @@ import { act, fireEvent, render, screen, waitFor } from '@testing-library/react'
 import { afterEach, describe, expect, it, vi } from 'vitest';
 import { useAdminUnsavedStore } from '@/stores/admin-unsaved-store';
 
+// Admin texts come from the catalog (admin.*): render them in English.
+vi.mock('next-intl', async () => {
+  const { createTranslator } = await import('use-intl/core');
+  const messages = (await import('@/locales/en/common.json')).default;
+  return {
+    useTranslations: (namespace?: string) => createTranslator({ locale: 'en', messages, namespace: namespace as never }),
+    useLocale: () => 'en',
+    useFormatter: () => ({ dateTime: (d: Date | string) => String(d), relativeTime: (d: Date | string) => String(d), number: (n: number) => String(n) }),
+  };
+});
+
 // Saving, uploading or checking reloads the page's data. The pages used to
 // put the loading skeleton back for that reload, which unmounted the whole
 // page and dropped the admin back at the top of it.
@@ -62,6 +73,32 @@ describe('admin pages keep their content while reloading', () => {
     expect(name).toBeInTheDocument();
     await release();
     expect(screen.getByRole('textbox', { name: 'Application name' })).toBe(name);
+  });
+
+  it('settings: a save refused with a page that is not JSON says so and does not keep saving', async () => {
+    apiFetch.mockImplementation(async (_url: string, init?: RequestInit) => {
+      if (init?.method === 'PATCH') return new Response('<html>Bad Gateway</html>', { status: 502, headers: { 'content-type': 'text/html' } });
+      return json(config());
+    });
+    render(<SettingsPage />);
+    const name = await screen.findByRole('textbox', { name: 'Application name' });
+    fireEvent.change(name, { target: { value: 'Mail2' } });
+    fireEvent.click(screen.getByRole('button', { name: /Save changes/ }));
+    await waitFor(() => expect(toast.error).toHaveBeenCalledWith('Failed to save'));
+    expect(screen.getByRole('button', { name: /Save changes/ })).not.toBeDisabled();
+  });
+
+  it('settings: a save whose request fails says so and does not keep saving', async () => {
+    apiFetch.mockImplementation(async (_url: string, init?: RequestInit) => {
+      if (init?.method === 'PATCH') throw new TypeError('Failed to fetch');
+      return json(config());
+    });
+    render(<SettingsPage />);
+    const name = await screen.findByRole('textbox', { name: 'Application name' });
+    fireEvent.change(name, { target: { value: 'Mail2' } });
+    fireEvent.click(screen.getByRole('button', { name: /Save changes/ }));
+    await waitFor(() => expect(toast.error).toHaveBeenCalledWith('Failed to save'));
+    expect(screen.getByRole('button', { name: /Save changes/ })).not.toBeDisabled();
   });
 
   it('branding: the field stays mounted through the reload after a save', async () => {

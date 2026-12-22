@@ -3,15 +3,17 @@
 import { useCallback } from "react";
 import { emailListDate } from "@/lib/email-date";
 import { useTranslations } from "next-intl";
-import { cleanPreview, formatDate } from "@/lib/utils";
+import { formatDate } from "@/lib/date-format";
+import { cleanMailListPreview } from "@/lib/mail-list-preview";
 import { Email } from "@/lib/jmap/types";
-import { cn } from "@/lib/utils";
+import { cn } from "@/lib/cn";
 import { Avatar } from "@/components/ui/avatar";
 import { useSenderWarning } from "@/hooks/use-sender-warning";
 import { useBrandDomain } from "@/hooks/use-brand-domain";
 import { Paperclip, Star, Circle, CheckSquare, Square, Reply, Forward, CalendarClock } from "@/components/icons";
 import { useEmailDrag } from "@/hooks/use-email-drag";
 import { useLongPress } from "@/hooks/use-long-press";
+import { isModifiedClick, pickRowsOnClick } from "@/components/email/list-row-parts";
 import { useEmailStore } from "@/stores/email-store";
 import { useShallow } from "zustand/react/shallow";
 import { useSettingsStore } from "@/stores/settings-store";
@@ -22,6 +24,7 @@ import { useEmailTagScope } from "@/hooks/use-account-tags";
 import { useRowTagDisplay } from "@/hooks/use-tag-display";
 import { TagBadge } from "./tag-badge";
 import { ROW_TAG_GROUP_CLASS } from "./row-tag-classes";
+import { PluginRowBadges } from "./plugin-row-badges";
 import { useListRowShape, LIST_COLUMN_CLASS } from "@/hooks/use-list-row-shape";
 import { SizeCell, listLeadClass } from "./list-columns";
 import { densityShowsAvatar } from "@/lib/density";
@@ -99,12 +102,8 @@ export function ThreadEmailItem({
   };
 
   const handleClick = (e: React.MouseEvent) => {
-    if (e.ctrlKey || e.metaKey) {
-      e.preventDefault();
-      toggleEmailSelection(email);
-    } else if (e.shiftKey) {
-      e.preventDefault();
-      selectRangeEmails(email);
+    if (pickRowsOnClick(e, { toggle: () => toggleEmailSelection(email), range: () => selectRangeEmails(email) })) {
+      return;
     } else if (selectedEmailKeys.size > 0) {
       // Selection mode: the whole row is the checkbox (#1014).
       toggleEmailSelection(email);
@@ -115,6 +114,7 @@ export function ThreadEmailItem({
 
   const senderName = sender?.name || sender?.email?.split('@')[0] || t('unknown_sender');
   const selectLabel = tBatch('select_row', { sender: senderName, subject: email.subject || t('no_subject') });
+  const preview = cleanMailListPreview(email.preview);
   const a11y = rowA11yProps({
     rowKey: emailKeyFor(email),
     label: rowLabel([
@@ -126,7 +126,7 @@ export function ThreadEmailItem({
       isForwarded && tStatus('forwarded'),
       email.hasAttachment && tStatus('has_attachment'),
       // The row shows the message's text where the subject would be.
-      cleanPreview(email.preview),
+      preview,
     ]),
     selected: !!selected,
     level: 2,
@@ -139,7 +139,7 @@ export function ThreadEmailItem({
   const rowHandlers = {
     onClick: handleClick,
     onDoubleClick: (e: React.MouseEvent) => {
-      if (e.ctrlKey || e.metaKey || e.shiftKey) return;
+      if (isModifiedClick(e)) return;
       if (!onDoubleClick || selectedEmailKeys.size > 0) return;
       e.preventDefault();
       onDoubleClick();
@@ -200,6 +200,8 @@ export function ThreadEmailItem({
                 </span>
               </span>
               <div className="flex min-w-0 flex-1 items-center gap-2 text-sm">
+                {/* Plugins' badges, as on the conversation's own row. */}
+                <PluginRowBadges email={email} />
                 {showTagChips && tagIds.length > 0 && (
                   <span className={ROW_TAG_GROUP_CLASS}>
                     {tagIds.map((id) => (
@@ -208,7 +210,7 @@ export function ThreadEmailItem({
                   </span>
                 )}
                 <span className={cn("flex-1 min-w-0 truncate", isUnread ? "text-muted-foreground" : "text-muted-foreground")}>
-                  {cleanPreview(email.preview) || t('no_preview_available')}
+                  {preview || t('no_preview_available')}
                 </span>
               </div>
             </div>
@@ -253,7 +255,7 @@ export function ThreadEmailItem({
       )}
       onClick={handleClick}
       onDoubleClick={(e) => {
-        if (e.ctrlKey || e.metaKey || e.shiftKey) return;
+        if (isModifiedClick(e)) return;
         if (!onDoubleClick || selectedEmailKeys.size > 0) return;
         e.preventDefault();
         onDoubleClick();
@@ -346,6 +348,7 @@ export function ThreadEmailItem({
                 <Paperclip className="w-3 h-3 text-muted-foreground" />
               )}
             </div>
+            <PluginRowBadges email={email} />
             {showTagChips && tagIds.length > 0 && (
               <span className={ROW_TAG_GROUP_CLASS}>
                 {tagIds.map((id) => (
@@ -361,7 +364,7 @@ export function ThreadEmailItem({
                 ? "text-muted-foreground"
                 : "text-muted-foreground"
             )}>
-              {cleanPreview(email.preview) || t('no_preview_available')}
+              {preview || t('no_preview_available')}
             </span>
 
             {/* Date */}

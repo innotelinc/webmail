@@ -1,4 +1,141 @@
 {
+  "policy_impact": {
+    "title": "估算受影响的账号数",
+    "description": "每行输入一个账号，后面列出该账号所属群组的地址。用空格或逗号分隔地址。文本最多 5,000 行，大小不超过 512 KiB。Loomix 只在你的浏览器中检查这份样本。关闭此部分后，样本将被清空。",
+    "sample": "账号和群组地址",
+    "estimate": "估算影响",
+    "clear": "清空样本",
+    "cancel": "取消",
+    "failed": "无法计算影响。请检查样本后重试。",
+    "limit": "文本不得超过 5,000 行和 512 KiB。",
+    "duplicate": "第 {line} 行的账号重复。请将该账号的所有群组放在同一行。",
+    "invalid": "请检查第 {line} 行的地址。每行必须包含一个账号地址，最多可输入 4,096 个字符。",
+    "empty": "请至少输入一个账号。",
+    "result": "此样本共包含 {total} 个账号，其中 {affected} 个账号的实际生效设置会发生变化。"
+  },
+  "guest_schedule": {
+    "loading": "正在加载…",
+    "duration": "时长 {minutes} 分钟。所有时间均按 {zone} 时区显示。",
+    "poll": "会议时间投票",
+    "closed": "投票已结束。",
+    "unavailable": "投票不可用。请检查邀请或稍后重试。",
+    "deadline": "投票截止时间：{date}",
+    "saved": "投票已保存。你可以在投票结束前修改选择。",
+    "failed": "无法保存投票。请检查投票是否仍在进行。",
+    "yes": "有空",
+    "prefer": "首选",
+    "no": "没空",
+    "save": "保存投票",
+    "booking": "预约申请",
+    "inactive": "此申请已失效。请使用原始链接或联系组织者。",
+    "limit": "申请次数已达上限。请稍后重试。",
+    "conflict": "该时段或申请已变更。请刷新页面以查看最新选项。",
+    "invalid": "请检查你的邮箱地址和所选时间。",
+    "paused": "页面或申请不可用。请保留此链接，并请组织者刷新预约页面。",
+    "withdrawn": "申请已撤回。",
+    "offline": "无法加载你的申请。请检查链接后重试。",
+    "approved": "组织者已批准",
+    "pending": "等待批准",
+    "receipt": "请保存此私密页面的网址，以便查看你的申请。任何持有链接的人都可以管理待批准的申请。",
+    "wait": "请等待日历邀请。如需更改或取消预约，请回复邀请。",
+    "another": "选择其他时间",
+    "choose": "请选择要申请的时段",
+    "email": "接收邀请的邮箱地址",
+    "approval": "组织者必须先批准你的申请，才能发送邀请。",
+    "change": "修改申请",
+    "request": "提交预约申请",
+    "empty": "没有其他可用时段。",
+    "confirm": "确认撤回",
+    "withdraw": "撤回申请",
+    "refresh": "刷新"
+  },
+  "booking_pages": {
+    "title": "预约页面",
+    "turn_on": "开启预约页面",
+    "error_times": "请检查时间。每个时间必须唯一，晚于最短提前通知时间，并在一年之内。",
+    "error_changed": "此请求或页面已更改。请先刷新再继续。",
+    "error_unavailable": "预约页面不可用。请检查账户和网络连接。",
+    "error_failed": "无法保存或加载预约页面。请重试。",
+    "busy": "你的日历在此时间已有安排。请先解决冲突再批准。",
+    "no_conflict": "未发现冲突。批准后会更新访客页面。请另外创建邀请。",
+    "availability_unknown": "无法获取空闲状态。确认批准前请手动检查日历。",
+    "appointment_type": "预约类型",
+    "location": "公开地点",
+    "time_zone": "时区",
+    "duration": "时长（分钟）",
+    "buffer": "每侧缓冲时间（分钟）（两个预约都会加上各自的缓冲）",
+    "notice": "最短提前通知（分钟）",
+    "advance": "可提前预约的天数",
+    "start": "开始时间 {number}",
+    "add_time": "添加时间",
+    "remove_time": "移除最后一个时间",
+    "publish_note": "任何拥有链接的人都能看到预约类型、地点和提供的时间，并可提交未经验证的电子邮件地址。请求需要你批准。发布不会检查或占用你的日历。",
+    "back": "返回",
+    "publish": "发布页面",
+    "new": "新建预约页面",
+    "refresh": "刷新",
+    "refresh_note": "请至少每 30 天刷新一次页面，以便继续接收请求。更改日历访问规则也可能使访客链接暂停，直到你刷新。",
+    "empty": "还没有页面。发布具体时间供访客申请。",
+    "limit": "删除一个已暂停的页面才能创建新页面。上限为十个页面。",
+    "page_paused": "{title}（已暂停）",
+    "page_published": "{title}（已发布）",
+    "page_details": "{minutes} 分钟，{zone}。请求：{count}",
+    "public_link": "公开链接",
+    "resume": "恢复",
+    "pause": "暂停接收请求",
+    "confirm_delete": "确认删除",
+    "delete": "删除页面",
+    "request_pending": "{email}（等待批准）",
+    "request_approved": "{email}（已批准）",
+    "past": "已过去的预约",
+    "confirm_approval": "确认批准",
+    "approve": "检查并批准",
+    "create_invitation": "创建邀请",
+    "confirm_removal": "确认移除",
+    "remove": "移除请求",
+    "remove_note": "该时间可能会重新空出。请通知访客，并另外取消任何日历邀请。",
+    "loading": "正在加载…"
+  },
+  "meeting_polls": {
+    "title": "会议投票",
+    "turn_on": "开启会议投票",
+    "error_search": "搜索前请输入访客、时长和未来的投票截止时间。",
+    "rate_limited": "已达到空闲状态查询上限。请稍后再试。",
+    "availability_unavailable": "无法获取空闲状态。",
+    "no_times": "未来十个工作日内未找到可用时间。",
+    "not_checked": "空闲状态未知：{emails}",
+    "check_again": "发送邀请前请再次检查空闲状态。",
+    "check_failed": "无法检查空闲状态。请手动输入时间。",
+    "error_invalid": "请选择一年内互不相同的未来时间、早于第一个选项的截止时间，以及最多 50 个不同的地址。",
+    "error_conflict": "请检查投票状态和 25 个投票的上限。刷新以查看更改。",
+    "error_unavailable": "投票不可用。请检查账户和网络连接。",
+    "error_failed": "投票不可用。请重试。",
+    "meeting_title": "会议标题",
+    "guests": "访客电子邮件地址，用逗号分隔",
+    "deadline": "投票截止时间",
+    "suggest": "推荐截止时间之后的时间",
+    "option": "选项 {number}",
+    "create_note": "创建后，请私下把每位访客的投票链接分享给对方。任何拥有该链接的人都可以更改投票。不会占用日历时间。",
+    "create": "创建投票",
+    "new": "新建投票",
+    "limit": "删除一个已关闭或已取消的投票才能创建新投票。上限为 25 个投票。",
+    "refresh_note": "请至少每 30 天刷新一次投票，以保持投票开放。更改日历访问规则也可能使访客链接暂停，直到你刷新。",
+    "empty": "还没有投票。问问访客哪些时间合适。",
+    "poll_open": "{title}（进行中）",
+    "poll_expired": "{title}（已过期）",
+    "poll_closed": "{title}（已关闭）",
+    "poll_cancelled": "{title}（已取消）",
+    "details": "{minutes} 分钟，{zone}。截止 {deadline}。已投票：{voted}/{total}",
+    "option_counts": "可参加：{available}，首选：{preferred}",
+    "create_event_for": "在 {time} 创建活动",
+    "create_event": "创建活动",
+    "link_note": "每个链接只发给对应的访客。任何拥有链接的人都可以代其投票。",
+    "close": "结束投票",
+    "cancel": "取消投票",
+    "delete": "删除投票",
+    "confirm_close": "确认结束",
+    "confirm_cancel": "确认取消"
+  },
   "meta_description": "基于 JMAP 的自托管网页邮件，集邮件、日历、联系人和文件于一体",
   "login": {
     "title": "网页邮箱",
@@ -26,7 +163,8 @@
       "oauth_issuer_mismatch": "通过此身份提供者登录的配置不正确。管理员需要设置其颁发者（issuer）地址。",
       "token_exchange_failed": "密码和验证码已通过，但邮件服务器拒绝为此应用建立会话。请联系管理员检查其 OAuth 客户端设置。",
       "login_refused": "邮件服务器在检查你的验证码之前拒绝了此次登录。请让管理员检查 OAuth 客户端设置。",
-      "primary_sign_in_required": "请先登录你的主账户。此服务器只能作为附加账户添加。"
+      "primary_sign_in_required": "请先登录你的主账户。此服务器只能作为附加账户添加。",
+      "server_too_old": "Loomix 需要 Stalwart 1.0.3 或更高版本。请更新 Stalwart，或在此之前使用 Loomix 1.22。"
     },
     "show_password": "显示密码",
     "hide_password": "隐藏密码",
@@ -50,19 +188,7 @@
     "or": "或",
     "sign_in_sso": "使用 SSO 登录",
     "add_account_title": "添加账户",
-    "add_account_subtitle": "使用其他账户登录",
     "subtitle": "登录您的账户",
-    "version": {
-      "details": "版本详情",
-      "version_line": "版本：{value}",
-      "build_line": "构建：{value}",
-      "latest_line": "最新：{value}",
-      "copy": "复制版本信息",
-      "security_update": "有可用的安全更新",
-      "unsupported": "此版本已不再受支持",
-      "new_version": "有可用的新版本",
-      "release_notes": "发行说明"
-    },
     "cancel": "取消",
     "website": "网站",
     "imprint": "法律信息",
@@ -74,10 +200,10 @@
     "demo_tagline": "体验功能完整的邮件客户端，无需账号。",
     "demo_no_signup": "无需注册，直接使用示例数据体验",
     "mobile_handoff": {
-      "title": "Open the Loomix mobile app?",
-      "description": "This sign-in page was opened by an app on this device. Your sign-in for {username} will be handed to the app that registered the Loomix link. Continue only if you started this from the Loomix mobile app.",
-      "confirm": "Hand over to the app",
-      "cancel": "Stay in the webmail"
+      "title": "打开 Loomix 移动应用？",
+      "description": "这个登录页面是由本设备上的一个应用打开的。{username} 的登录将交给注册了 Loomix 链接的应用。只有从 Loomix 移动应用发起时才继续。",
+      "confirm": "交给应用",
+      "cancel": "留在网页邮箱"
     },
     "web_app": {
       "entry_title": "输入浏览器中显示的代码",
@@ -118,13 +244,6 @@
     "reason_max": "由于会话已达到 {hours, plural, other {# 小时}}的最长时限，您已退出登录。",
     "drafts_not_saved": "有一封或多封打开的邮件未能保存为草稿。",
     "seconds_left": "还剩 {seconds, plural, other {# 秒}}"
-  },
-  "totp_reauth": {
-    "title": "会话已过期",
-    "description": "您的两步验证码已更新。请输入身份验证器应用中的新验证码以继续。",
-    "oauth_hint": "如不想再看到此提示，请让管理员启用 OAuth 登录（Stalwart 内置的 OAuth 或外部身份提供商）。",
-    "code_label": "验证码",
-    "verify": "验证"
   },
   "ux_p3_words": {
     "appearance_description": "更改 {appName} 的外观。",
@@ -236,6 +355,8 @@
     "mail": "邮件",
     "nav_label": "导航",
     "add_app": "应用",
+    "more_apps": "更多",
+    "more_apps_marked": "更多，有新内容",
     "shared": "共享",
     "shared_account_hidden": "已从侧边栏隐藏。可在 设置 › 布局 中重新显示。",
     "notifications_muted": "通知已静音",
@@ -245,9 +366,9 @@
     "unified_all_unread": "全部未读",
     "unified_all_starred": "全部加星标",
     "unified_all_mail": "全部邮件",
-    "remove_account": "Remove account",
+    "remove_account": "移除账户",
     "remove_account_title": "移除账户？",
-    "remove_account_confirm": "Remove {account} from this device? You can add it back later.",
+    "remove_account_confirm": "要从此设备移除 {account} 吗？之后可以再添加回来。",
     "labels": "标签",
     "create_label": "新建标签",
     "mv_tasks": "任务",
@@ -355,8 +476,6 @@
     "show_popular": "热门",
     "show_all": "全部",
     "no_icons_found": "没有找到图标",
-    "inline_badge": "内嵌",
-    "tab_badge": "新标签页",
     "show_on_mobile": "在手机上显示"
   },
   "email_list": {
@@ -409,7 +528,6 @@
     "conversations_count_simple": "{count} 个会话",
     "no_conversations": "暂无会话",
     "loading_more": "正在加载更多邮件...",
-    "no_more_emails": "没有更多邮件了",
     "batch_actions": {
       "select": "选择邮件",
       "select_row": "选择 {sender}：{subject}",
@@ -418,8 +536,6 @@
       "mark_read": "标记为已读",
       "mark_unread": "标记为未读",
       "delete": "删除",
-      "delete_confirm_title": "要删除这些邮件吗？",
-      "delete_confirm_message": "确定要删除{count, plural, one {1 封邮件} other {# 封邮件}}吗？",
       "clear_selection": "清除选择",
       "more": "所选项目的更多操作"
     },
@@ -458,14 +574,6 @@
     "reschedule_send": "重新计划",
     "cancel_and_edit": "取消并编辑",
     "cancel_and_compose_again": "取消并重新撰写",
-    "confirm_remove": {
-      "delete_title": "{count, plural, other {要删除 # 封邮件吗？}}",
-      "delete_message": "{count, plural, other {邮件将移到废纸篓。}}",
-      "archive_title": "{count, plural, other {要归档 # 封邮件吗？}}",
-      "archive_message": "{count, plural, other {邮件将移到归档。}}",
-      "delete": "删除",
-      "archive": "归档"
-    },
     "status": {
       "folder_loaded": "{folder}：{count, plural, =0 {没有邮件} other {# 封邮件}}",
       "search_results": "{count, plural, =0 {没有结果} other {# 个结果}}"
@@ -479,6 +587,10 @@
       "next": "下一页",
       "position": "{more, select, yes {第 {page} 页，共 {pages} 页或更多} other {第 {page} 页，共 {pages} 页}}"
     }
+  },
+  "category_tab_strip": {
+    "earlier": "上一组分类",
+    "later": "更多分类"
   },
   "mail_list_extra": {
     "selected_conversations": "{count, plural, other {已选择 # 个会话}}",
@@ -532,10 +644,13 @@
     "save_pending": "尚未保存。服务器响应后 Loomix 会重试。"
   },
   "email_viewer": {
+    "copy_link_address": "复制链接地址",
     "read_receipt": {
       "prompt": "发件人请求已读回执：",
+      "label": "已读回执",
       "send": "发送回执",
       "ignore": "忽略",
+      "requested_by": "请求人：{address}",
       "sent": "已读回执已发送。",
       "send_failed": "无法发送已读回执",
       "mdn_subject": "已读：{subject}",
@@ -559,7 +674,7 @@
     "forward": "转发",
     "delete": "删除",
     "archive": "归档",
-    "archive_mailbox_not_found": "Archive mailbox not found - cannot archive email",
+    "archive_mailbox_not_found": "找不到归档文件夹，无法归档邮件",
     "star": "加星标",
     "unstar": "取消星标",
     "mark_unread": "标记为未读",
@@ -568,6 +683,7 @@
     "read": "已读",
     "move": "移动",
     "print": "打印",
+    "print_all": "打印全部",
     "view_source": "查看源码",
     "fullscreen": "全屏",
     "exit_fullscreen": "退出全屏",
@@ -578,6 +694,28 @@
     "keyboard_shortcuts": "键盘快捷键",
     "email_source": "邮件源码",
     "draft_banner": "这是一封草稿邮件",
+    "own_response": {
+      "replied_on": "您已于 {date} 回复此邮件。",
+      "replied": "您已回复此邮件。",
+      "forwarded_on": "您已于 {date} 转发此邮件。",
+      "forwarded": "您已转发此邮件。"
+    },
+    "license_activation": {
+      "label": "Loomix 许可证",
+      "prompt": "已附加 Loomix 许可证文件。",
+      "details": "{customer} · {plan}",
+      "replaces_current": "将替换当前安装在此服务器上的许可证。",
+      "activate": "激活许可证",
+      "replace": "替换许可证",
+      "activated": "已在此服务器上激活 Loomix 许可证。",
+      "already_active": "此 Loomix 许可证已在此服务器上激活。",
+      "newer_active": "此 Loomix 许可证的更新版本已在此服务器上激活。",
+      "sign_in_prompt": "已附加 Loomix 许可证文件。请登录管理面板以在此服务器上激活。",
+      "open_admin": "打开许可证设置",
+      "sign_in_admin": "登录管理面板",
+      "read_failed": "无法读取许可证文件。",
+      "activate_failed": "无法激活许可证。"
+    },
     "edit_draft": "编辑",
     "copy_source": "复制到剪贴板",
     "source_loading": "正在加载源代码",
@@ -593,6 +731,7 @@
     "download": "下载",
     "download_all": "全部下载",
     "download_all_partial": "有 {count} 个附件未包含在 ZIP 中。",
+    "downloading": "正在下载…",
     "from": "发件人",
     "to": "收件人",
     "cc": "抄送",
@@ -602,6 +741,7 @@
     "show_details": "查看详情",
     "hide_details": "隐藏详情",
     "external_content_warning": "图片和外部内容已被屏蔽",
+    "external_content_label": "外部内容",
     "load_external_content": "加载图片",
     "trust_sender": "始终信任此发件人",
     "sender_check": {
@@ -960,6 +1100,8 @@
     "plugin_panel_hide": "隐藏插件面板",
     "plugin_panel": "插件面板",
     "copy": "复制",
+    "quick_reply_saved_to_drafts": "未发送，已保存到草稿。",
+    "quick_reply_copy_in_drafts": "草稿中有一份副本。",
     "contact_added": "已添加联系人",
     "save_to_files": {
       "title": "保存到文件",
@@ -1036,11 +1178,39 @@
     "show": "查看"
   },
   "mail_p3_actions": {
-    "move_to_inbox": "移到收件箱",
+    "move_to_inbox": "移到收件箱"
+  },
+  "remove_questions": {
+    "delete_title": "{count, plural, other {要删除 # 封邮件吗？}}",
+    "delete_message": "{count, plural, other {邮件将移到废纸篓。}}",
+    "delete_conversation_title": "删除此会话？",
+    "delete_conversation_message": "会话中的邮件将移到废纸篓。",
+    "includes_sent": "{count, plural, other {其中包括你发送的 # 封邮件。}}",
+    "archive_title": "{count, plural, other {要归档 # 封邮件吗？}}",
+    "archive_message": "{count, plural, other {邮件将移到归档。}}",
+    "archive_conversation_title": "归档此会话？",
+    "archive_conversation_message": "会话中的邮件将移到归档。",
+    "delete": "删除",
+    "archive": "归档",
+    "delete_confirm_title": "要删除这些邮件吗？",
+    "delete_confirm_message": "确定要删除{count, plural, one {1 封邮件} other {# 封邮件}}吗？",
     "delete_forever_title": "要永久删除这封邮件吗？",
     "delete_forever_batch_title": "{count, plural, one {要永久删除这封邮件吗？} other {要永久删除这 # 封邮件吗？}}",
     "delete_forever_message": "删除后无法恢复。",
-    "delete_forever_batch_message": "{count, plural, one {删除后无法恢复。} other {删除后无法恢复。}}"
+    "delete_forever_batch_message": "{count, plural, one {删除后无法恢复。} other {删除后无法恢复。}}",
+    "delete_conversation_forever_title": "永久删除此会话？",
+    "delete_conversation_forever_message": "{count, plural, other {会话中的 # 封邮件删除后无法恢复。}}",
+    "delete_mixed_message": "{forever, plural, other {# 封邮件将被永久删除}}，{trash, plural, other {# 封将移到废纸篓}}。",
+    "leave_line": "{count, plural, other {# 封邮件将离开{folder}，仍保留在其他文件夹中。}}",
+    "leave_title": "从{folder}中移除？",
+    "remove": "移除",
+    "delete_conversations_title": "{count, plural, one {删除此会话？} other {删除 # 个会话？}}",
+    "delete_conversations_message": "{count, plural, one {其中的邮件将移至回收站。} other {其中的邮件将移至回收站。}}",
+    "delete_conversations_confirm_message": "确定要删除 {count, plural, one {1 个会话} other {# 个会话}}吗？",
+    "delete_conversations_forever_title": "{count, plural, one {永久删除此会话？} other {永久删除这 # 个会话？}}",
+    "delete_mixed_forever_leave": "{forever, plural, other {# 封邮件将被永久删除}}，{leave, plural, other {# 封将从{folder}移除并保留在其他文件夹中}}。",
+    "delete_mixed_trash_leave": "{trash, plural, other {# 封邮件将移至回收站}}，{leave, plural, other {# 封将从{folder}移除并保留在其他文件夹中}}。",
+    "delete_mixed_all": "{forever, plural, other {# 封将被永久删除}}，{trash, plural, other {# 封移至回收站}}，{leave, plural, other {# 封将从{folder}移除并保留在其他文件夹中}}。"
   },
   "external_mail": {
     "sender_label": "外部",
@@ -1079,6 +1249,7 @@
     "pick_required": "选择密级",
     "required_hint": "您的组织要求设置密级。",
     "required_toast": "发送前请选择密级。",
+    "encryption_required": "此标签要求加密。请在撰写邮件时启用 S/MIME 或 OpenPGP 加密。",
     "quick_reply_needs_label": "此回复需要设置密级。请在这里选择，然后发送。",
     "forward_needs_label": "必须设置密级。请从撰写窗口转发此邮件。",
     "received_hint": "由发件人的邮件程序设置。任何人都可以设置密级，因此它不能证明任何事情。"
@@ -1106,8 +1277,8 @@
     "send": "发送",
     "cancel": "取消",
     "attach": "附件",
-    "attach_photos": "Photos & Videos",
-    "attach_files": "Files",
+    "attach_photos": "照片和视频",
+    "attach_files": "文件",
     "attach_from_files": "从文件添加附件",
     "files_picker": {
       "attach": "{count, plural, =0 {添加附件} other {添加 # 个文件}}",
@@ -1125,6 +1296,7 @@
     "to_placeholder": "收件人",
     "cc_placeholder": "抄送",
     "bcc_placeholder": "密送",
+    "domain_typo_hint": "您是不是要输入 {address}？",
     "subject_placeholder": "主题",
     "cc_label": "抄送：",
     "bcc_label": "密送：",
@@ -1160,6 +1332,8 @@
     "attach_from_device": "从此设备上传",
     "templates_menu": "模板",
     "insert_template": "插入模板…",
+    "signature": "签名",
+    "insert_signature": "插入签名",
     "options": "选项",
     "tags": "标签",
     "option_plain_text": "纯文本",
@@ -1195,6 +1369,7 @@
     "drop_files": "拖放要附加的文件",
     "show_less": "收起",
     "send_failed": "发送邮件失败",
+    "send_changed_while_sending": "邮件在发送过程中发生了更改。请检查后重新发送。",
     "send_timeout": "服务器已停止响应。再次发送前请检查“已发送”文件夹——邮件可能已经发出。",
     "submission_quota": "服务器上此账户的已发送邮件记录过多。Loomix 已删除了能删除的记录；如果问题仍然出现，请让管理员提高邮件提交数量上限。",
     "submission_limit": "由于达到上限，服务器拒绝发送此邮件：{reason}",
@@ -1241,7 +1416,16 @@
       "back": "返回编辑"
     },
     "placeholder_words": {
-      "before": ["您的-", "你的-", "贵公司-", "插入-", "输入-", "填写-", "添加-", "在此-"],
+      "before": [
+        "您的-",
+        "你的-",
+        "贵公司-",
+        "插入-",
+        "输入-",
+        "填写-",
+        "添加-",
+        "在此-"
+      ],
       "after": [],
       "unfinished": []
     },
@@ -1302,6 +1486,7 @@
       "link_address": "链接地址",
       "link_text": "文本",
       "link_invalid": "地址中不能包含空格",
+      "link_unsupported": "此地址无法设为链接。如果是文件或网络文件夹，请将路径写成文本。",
       "table": "表格",
       "format_painter": "格式刷",
       "clear_formatting": "清除格式",
@@ -1404,7 +1589,6 @@
   "compose_dock": {
     "open_draft": "打开",
     "reply_type": "回复类型：{kind}",
-    "resize_reply": "调整回复大小",
     "fields_menu": "更多字段"
   },
   "confirm_dialog": {
@@ -1458,6 +1642,16 @@
     "source_copied": "源码已复制到剪贴板",
     "error_sending": "发送邮件失败",
     "error_deleting": "删除邮件失败",
+    "some_not_deleted": "{count, plural, other {有 # 封邮件无法删除}}",
+    "deleted_mixed": "{forever, plural, other {已永久删除 # 封}}，{trash, plural, other {已将 # 封移到废纸篓}}",
+    "server_said": "服务器回复：{reason}",
+    "delete_refused": "服务器拒绝删除，未说明原因。",
+    "delete_trash_missing": "其中一个账户没有废纸篓文件夹。",
+    "spam_own_copies": "{count, plural, other {未举报为垃圾邮件：这些是你发送的邮件。}}",
+    "row_only_drafts": "{count, plural, other {未更改：这些是草稿。请打开草稿箱进行更改。}}",
+    "archive_own_copies": "{count, plural, other {未归档：这些是你发送的邮件，仍保留在已发送中。}}",
+    "left_folder": "{count, plural, other {已从{folder}移出 # 封。仍保留在其他文件夹中。}}",
+    "plugin_stopped_action": "插件已阻止此操作。",
     "error_loading": "无法加载邮件",
     "new_email": "新邮件",
     "new_email_from": "来自 {sender}",
@@ -1479,15 +1673,6 @@
     "email_tagged": "邮件已加标签",
     "emails_tagged": "{count} 封邮件已加标签",
     "tag_failed": "标记失败",
-    "identity_created": "身份已创建",
-    "identity_updated": "身份已更新",
-    "identity_deleted": "身份已删除",
-    "identity_set_primary": "主要身份已更新",
-    "identity_create_failed": "无法创建身份：{error}",
-    "identity_update_failed": "无法更新身份：{error}",
-    "identity_delete_failed": "无法删除身份：{error}",
-    "identity_unauthorized": "您无权从此邮箱地址发送",
-    "identity_not_found": "未找到身份",
     "vacation_saved": "外出设置已保存",
     "vacation_save_failed": "无法保存外出设置",
     "filters_saved": "过滤规则已保存",
@@ -1518,7 +1703,10 @@
     "emails_marked_unread": "{count, plural, other {已将 # 封邮件标记为未读}}",
     "tag_removed": "已移除标签",
     "tag_removed_count": "{count, plural, other {已从 # 封邮件移除标签}}",
-    "new_mail_count": "{count, plural, other {# 封新邮件}}"
+    "new_mail_count": "{count, plural, other {# 封新邮件}}",
+    "deleted_mixed_forever_leave": "{forever, plural, other {# 封已永久删除}}，{leave, plural, other {# 封已从{folder}移除}}",
+    "deleted_mixed_trash_leave": "{trash, plural, other {# 封已移至回收站}}，{leave, plural, other {# 封已从{folder}移除}}",
+    "deleted_mixed_all": "{forever, plural, other {# 封已永久删除}}，{trash, plural, other {# 封已移至回收站}}，{leave, plural, other {# 封已从{folder}移除}}"
   },
   "org_notice": {
     "label": "公告",
@@ -1564,8 +1752,7 @@
     "edit_as_html": "以 HTML 编辑",
     "edit_formatted": "返回格式编辑器",
     "html_source_label": "HTML 签名",
-    "signature_size": "已用 {bytes} / {max} 字节",
-    "signature_too_long": "对服务器来说太长（{bytes} / {max} 字节）。请缩短。"
+    "signature_refused": "服务器不接受这么长的签名（{bytes} 字节）。请缩短。"
   },
   "retention_notice": {
     "line": "此处的邮件会在移入 {count, plural, other {# 天}} 后删除。"
@@ -1810,15 +1997,7 @@
         "description": "隐藏文件夹侧边栏顶部的账户选择器。您仍然可以从底部导航栏切换账户。"
       },
       "sidebar_account_switcher": {
-        "label": "侧边栏顶部的账户切换器",
-        "description": "在文件夹上方显示账户切换器，并在邮件列表上显示圆形的“写邮件”按钮。关闭后，“写邮件”会改为显示在文件夹上方。"
-      },
-      "compose_placement": {
-        "label": "写邮件按钮",
-        "description": "在电脑上写邮件按钮的位置。手机上它始终位于邮件列表上方。",
-        "floating": "邮件列表上方",
-        "sidebar": "文件夹侧边栏顶部",
-        "rail": "导航栏顶部"
+        "label": "侧边栏顶部的账户切换器"
       },
       "show_rail_account_list": {
         "label": "在导航导轨上显示账户头像",
@@ -1828,8 +2007,8 @@
         "label": "统一邮箱",
         "description": "显示当前账户及其共享文件夹的合并文件夹（收件箱、已发送等）。只有在有内容可合并时才会显示此部分：开启跨所有账户合并且连接了多个账户、在下方包含群组收件箱，或开启全部邮件、未读或加星标。这三项是单独的选项，需由管理员开启后才会出现。",
         "cross_account": {
-          "label": "Across all accounts",
-          "description": "Merge the unified mailbox across every connected account instead of staying within the active account."
+          "label": "跨所有账户",
+          "description": "把所有已连接账户的邮件合并到统一邮箱，而不只限于当前账户。"
         },
         "include_group": {
           "label": "包含群组收件箱",
@@ -1841,8 +2020,8 @@
       "all_mail": {
         "folders_label": "Folders in All Mail",
         "folders_description": "Choose which folders are merged into the All Mail view.",
-        "account_hint": "Applies to {account}.",
-        "no_folders": "No folders available."
+        "account_hint": "适用于 {account}。",
+        "no_folders": "没有可用的文件夹。"
       },
       "colorful_sidebar_icons": {
         "label": "彩色侧边栏图标",
@@ -1850,7 +2029,7 @@
       },
       "tint_list_rows": {
         "label": "Tint List Rows by Tag Color",
-        "description": "Shade each message row with its first tag color. Disable to keep rows plain; tag dots and chips still show the color."
+        "description": "用第一个标签的颜色给每行邮件上色。关闭后行保持原样，标签圆点和标签块仍显示颜色。"
       },
       "show_folder_total_count": {
         "label": "显示邮件总数",
@@ -1973,17 +2152,17 @@
         "relax": "放松"
       },
       "push_all": {
-          "title": "All accounts",
-          "description": "Turn push on or off for several accounts at once. One browser subscription serves them all.",
-          "select_all": "Select every connected account",
-          "state_on": "notifications on",
-          "state_off": "notifications off",
-          "enable_selected": "Enable for selected",
-          "disable_selected": "Disable for selected",
-          "result_enabled": "Notifications enabled for {count} accounts.",
-          "result_partial": "Enabled for {enabled} accounts; {failed} could not be enabled.",
-          "result_disabled": "Notifications disabled for {count} accounts."
-        },
+        "title": "所有账户",
+        "description": "一次为多个账户打开或关闭推送。一个浏览器订阅即可服务所有账户。",
+        "select_all": "选择所有已连接的账户",
+        "state_on": "通知已开启",
+        "state_off": "通知已关闭",
+        "enable_selected": "为所选账户开启",
+        "disable_selected": "为所选账户关闭",
+        "result_enabled": "已为 {count} 个账户开启通知。",
+        "result_partial": "已为 {enabled} 个账户开启；{failed} 个无法开启。",
+        "result_disabled": "已为 {count} 个账户关闭通知。"
+      },
       "sound_selection": {
         "title": "声音",
         "description": "选择通知时播放的声音",
@@ -1997,8 +2176,8 @@
         "enabled_desc": "新邮件到达时显示通知",
         "sound": "新邮件提示音",
         "sound_desc": "新邮件到达时播放音频提醒",
-        "inbox_only": "Inbox only",
-        "inbox_only_desc": "Only notify for mail that lands in the Inbox; skip mail a filter files into another folder"
+        "inbox_only": "仅收件箱",
+        "inbox_only_desc": "只在邮件进入收件箱时通知；被过滤器放进其他文件夹的邮件不通知"
       },
       "calendar": {
         "title": "日历通知",
@@ -2025,7 +2204,7 @@
         "status_busy": "工作中…",
         "status_inactive": "在此设备上未启用",
         "status_unsupported": "此浏览器不支持 Web Push",
-        "status_lite": "Web Push is not available in Loomix Lite; it needs the Loomix server.",
+        "status_lite": "Loomix Lite 不支持网页推送，需要 Loomix 服务器。",
         "status_demo": "演示版不提供后台通知。",
         "title": "{appName} 关闭时的通知",
         "devices_title": "已注册的设备",
@@ -2051,6 +2230,7 @@
         "error_not_granted": "未允许通知，因此推送保持关闭。",
         "error_verification_timeout": "邮件服务器未及时确认此设备，因此推送保持关闭。请一分钟后重试。",
         "error_relay": "目前无法连接推送中继，因此推送保持关闭。请稍后重试。",
+        "error_push_service": "此浏览器无法连接到其推送服务，因此推送仍处于关闭状态。在 Brave 中，请在“隐私和安全”下开启 \"Use Google services for push messaging\"，然后重新启动浏览器。否则，请检查是否有 VPN、防火墙或内容拦截器阻止了它，或改用其他浏览器。",
         "error_teardown": "此浏览器的推送已关闭，但无法连接邮件服务器或中继。通知可能还会持续几天。如需尽快停止，请在恢复联网后打开高级设置，并在已注册设备中撤销此设备。"
       }
     },
@@ -2074,12 +2254,12 @@
         "preview_older": "更早："
       },
       "date_locale": {
-        "label": "Date format region",
-        "description": "How numeric dates are ordered (day, month, year)",
-        "auto": "Automatic",
+        "label": "日期格式地区",
+        "description": "数字日期的排列顺序（日、月、年）",
+        "auto": "自动",
         "iso": "ISO 8601",
-        "dmy": "Day/Month/Year",
-        "mdy": "Month/Day/Year"
+        "dmy": "日/月/年",
+        "mdy": "月/日/年"
       },
       "time_format": {
         "label": "时间格式",
@@ -2094,10 +2274,10 @@
         "monday": "周一"
       },
       "time_zone": {
-        "label": "Time zone",
-        "description": "Show email and calendar times in this time zone instead of the one reported by your browser",
-        "auto": "Automatic ({zone})",
-        "preview_now": "Now:"
+        "label": "时区",
+        "description": "按这个时区显示邮件和日历时间，而不是浏览器报告的时区",
+        "auto": "自动（{zone}）",
+        "preview_now": "现在："
       }
     },
     "email_behavior": {
@@ -2108,14 +2288,14 @@
         "unread_first": "未读优先"
       },
       "unread_section_size": {
-        "label": "显示的未读邮件数",
-        "description": "“未读优先”区域显示多少封最新的未读邮件",
         "5": "5 封邮件",
         "10": "10 封邮件",
         "15": "15 封邮件",
         "20": "20 封邮件",
         "25": "25 封邮件",
-        "50": "50 封邮件"
+        "50": "50 封邮件",
+        "label": "显示的未读邮件数",
+        "description": "“未读优先”区域显示多少封最新的未读邮件"
       },
       "clear_search_on_folder_change": {
         "label": "切换文件夹时清除搜索",
@@ -2228,7 +2408,7 @@
       },
       "reply_under_message": {
         "label": "在邮件下方打开回复",
-        "description": "回复或转发会在原邮件下方打开，原邮件仍可在上方阅读。关闭后，它会像新邮件一样占据整个阅读区域。"
+        "description": "回复或转发会在原邮件下方打开，原邮件在上方折叠为一行。关闭后，它会像新邮件一样占据整个阅读区域。"
       },
       "quick_reply": {
         "label": "快速回复",
@@ -2268,10 +2448,11 @@
         "label": "签名分隔符",
         "description": "在签名前加入标准的 “-- ” 分隔行（RFC 3676）。如果希望正文直接连到签名，请关闭。"
       },
+      "allow_sub_addressing": "允许用户在撰写邮件时为发件人地址添加 +tag 等标签。",
       "sub_address_delimiter": {
         "label": "子地址分隔符",
         "description": "用于分隔用户名和子地址标签的字符。请选择与您的邮件服务器一致的分隔符（例如 user{delimiter}tag@domain.com）。",
-        "option": "{delimiter}  (user{delimiter}tag@domain.com)",
+        "option": "{delimiter}（user{delimiter}tag@domain.com）",
         "custom": "自定义…",
         "custom_input_label": "自定义分隔字符"
       },
@@ -2292,6 +2473,14 @@
       "always_light_mode": {
         "label": "始终以浅色模式显示邮件",
         "description": "即使应用处于深色模式，也在浅色背景上显示邮件和你正在撰写的文字"
+      },
+      "always_collapse_quotes": {
+        "label": "始终折叠引用文本",
+        "description": "即使引用文本后面还有回复或签名，也将其隐藏在 ••• 后面。关闭时，只折叠邮件末尾的引用。"
+      },
+      "show_conversation": {
+        "label": "显示整个会话",
+        "description": "打开邮件时一并显示同一会话中的其他邮件。关闭后，只显示你打开的邮件。"
       },
       "external_content": {
         "label": "外部内容",
@@ -2357,7 +2546,7 @@
         "keywords_label": "触发关键词",
         "keywords_description": "在消息中发现时触发提醒的词语或短语",
         "add_placeholder": "添加关键词...",
-        "add": "Add",
+        "add": "添加",
         "remove": "删除"
       },
       "empty_subject_warning": {
@@ -2387,9 +2576,21 @@
         "label": "推荐共享邮箱的收件人",
         "description": "从共享邮箱的地址发送时，也会推荐该邮箱曾写信给的人。登录时会读取每个共享邮箱“已发送”文件夹中的最近邮件。"
       },
+      "collect_recipient_addresses": {
+        "label": "收集你写信过的地址",
+        "description": "你发信给的、不在任何通讯录中的人，会保存在服务器上的通讯录“Collected Addresses”中，并在你撰写邮件时作为建议显示。关闭后不再收集新地址；已有的地址可以在联系人中删除。"
+      },
       "hide_inline_image_attachments": {
         "label": "在附件列表中隐藏内嵌图片",
         "description": "嵌入到邮件正文中的图片不会作为单独的附件显示"
+      },
+      "attachment_actions": {
+        "label": "附件按钮",
+        "description": "选择邮件上方的附件显示哪些按钮。点击附件仍会打开它",
+        "download": "下载",
+        "save_to_files": "保存到文件",
+        "rename": "重命名",
+        "copy_as_file": "复制为文件"
       },
       "attachment_image_previews": {
         "label": "在附件中显示图片预览",
@@ -2492,51 +2693,48 @@
         "add": "添加账户"
       },
       "backup": {
-        "title": "Account list backup",
-        "description": "Keep the list of accounts in this browser on the server, encrypted with a password only you know, and bring it back on another device. Mailbox passwords are not saved: you sign in to each restored account yourself.",
-        "description_passwords": "Keep the list of accounts in this browser on the server, encrypted with a password only you know, and bring it back on another device. You can include the mailbox passwords, so the restored accounts sign in by themselves.",
-        "status_none": "No list is saved for {account}.",
-        "status_saved": "A list is saved for {account}.",
-        "save": "Save list",
-        "restore": "Restore list",
-        "delete": "Delete saved list",
-        "cancel": "Cancel",
-        "delete_confirm": "Delete the saved account list from the server?",
+        "title": "账户列表备份",
+        "description": "把此浏览器里的账户列表保存到服务器上，用只有您知道的密码加密，可以在其他设备上恢复。不保存邮箱密码：恢复后的账户需要您逐个登录。",
+        "description_passwords": "把此浏览器里的账户列表保存到服务器上，用只有您知道的密码加密，可以在其他设备上恢复。可以包含邮箱密码，这样恢复后的账户会自动登录。",
+        "status_none": "{account} 没有保存的列表。",
+        "status_saved": "{account} 已保存了一份列表。",
+        "save": "保存列表",
+        "restore": "恢复列表",
+        "delete": "删除已保存的列表",
+        "cancel": "取消",
+        "delete_confirm": "要从服务器删除已保存的账户列表吗？",
         "delete_message": "其他设备将无法再从中恢复账户。",
-        "password": "Backup password",
-        "password_hint": "At least 10 characters. It cannot be recovered: if you forget it, save the list again with a new one.",
-        "restore_hint": "The password chosen when the list was saved.",
-        "confirm": "Confirm password",
-        "include_passwords": "Include mailbox passwords",
-        "include_passwords_hint": "Accounts signed in here with a password will sign in by themselves after a restore. Anyone who knows the backup password gets into every mailbox in the list.",
-        "saved": "List saved ({count, plural, one {# account} other {# accounts}}).",
-        "restored": "Accounts added: {added}. Accounts already here and updated: {updated}. Open each new account from the account list to sign in.",
-        "restored_signed_in": "Accounts added: {added}. Accounts already here and updated: {updated}.",
-        "skipped": "{count, plural, one {# account was} other {# accounts were}} not added: the account limit is reached.",
-        "saved_passwords": "Passwords included for {count, plural, one {# account} other {# accounts}}.",
-        "signed_in": "Signed in to {count, plural, one {# account} other {# accounts}} with the saved password.",
-        "sign_in_failed": "{count, plural, one {# saved password was} other {# saved passwords were}} refused: sign in to those accounts from the account list.",
-        "deleted": "Saved list deleted.",
-        "prompt_title": "Restore your other accounts?",
-        "prompt_description": "A list of accounts is saved for {account}. Enter its backup password to add them to this browser, or do it later from Settings.",
-        "prompt_not_now": "Not now",
-        "prompt_done": "Done",
+        "password": "备份密码",
+        "password_hint": "至少 10 个字符。密码无法找回：忘记后请用新密码重新保存列表。",
+        "restore_hint": "保存列表时设置的密码。",
+        "confirm": "确认密码",
+        "include_passwords": "包含邮箱密码",
+        "include_passwords_hint": "在这里用密码登录的账户恢复后会自动登录。知道备份密码的人能进入列表里的每个邮箱。",
+        "saved": "列表已保存（{count, plural, other {# 个账户}}）。",
+        "restored": "新增账户：{added}。已有并已更新的账户：{updated}。请从账户列表逐个打开新账户登录。",
+        "restored_signed_in": "新增账户：{added}。已有并已更新的账户：{updated}。",
+        "skipped": "{count, plural, other {# 个账户}}未添加：已达到账户数量上限。",
+        "saved_passwords": "已为 {count, plural, other {# 个账户}}包含密码。",
+        "signed_in": "已用保存的密码登录 {count, plural, other {# 个账户}}。",
+        "sign_in_failed": "{count, plural, other {# 个保存的密码}}被拒绝：请从账户列表登录这些账户。",
+        "deleted": "已删除保存的列表。",
+        "prompt_title": "恢复您的其他账户？",
+        "prompt_description": "{account} 保存了一份账户列表。输入备份密码把它们添加到此浏览器，或稍后在设置里操作。",
+        "prompt_not_now": "以后再说",
+        "prompt_done": "完成",
         "errors": {
-          "mismatch": "The passwords do not match.",
-          "password_length": "Use at least 10 characters.",
-          "unlock_failed": "Wrong password, or the list was saved for another account.",
-          "owner_signin_required": "Sign in to this account again, then retry.",
-          "https_required": "This needs a secure (HTTPS) connection.",
-          "storage_failed": "The server could not read or store the list. Try again later."
+          "mismatch": "两次输入的密码不一致。",
+          "password_length": "至少使用 10 个字符。",
+          "unlock_failed": "密码错误，或者这份列表属于另一个账户。",
+          "owner_signin_required": "请重新登录此账户后再试。",
+          "https_required": "需要安全的（HTTPS）连接。",
+          "storage_failed": "服务器无法读取或保存列表，请稍后再试。"
         }
       },
       "shared_accounts": {
         "title": "与我共享",
         "description": "您可以管理的群组和共享账户。选择一个以编辑其筛选器、休假自动回复、日历和联系人。",
         "shared_label": "共享账户"
-      },
-      "sections": {
-        "addresses": "电子邮件地址"
       }
     },
     "security": {
@@ -2687,7 +2885,6 @@
         "enabled": "启用静态加密",
         "disabled_success": "静态加密已禁用",
         "error": "无法更新加密设置",
-        "algorithm_label": "加密算法",
         "encrypt_on_append": "上传时加密新邮件",
         "allow_spam_training": "在加密邮件前允许垃圾邮件训练",
         "enable_encryption": "启用加密",
@@ -2765,19 +2962,9 @@
       }
     },
     "identities": {
-      "description": "管理您可以发送邮件的邮箱地址",
-      "identities_count": {
-        "label": "你的身份",
-        "description": "配置用于发送的邮箱地址",
-        "count_zero": "暂无身份",
-        "count_one": "1 个身份",
-        "count_other": "{count} 个身份"
-      },
-      "manage": "管理身份",
       "sub_addressing": {
         "label": "子寻址",
-        "description": "使用 user+tag@domain.com 这类标签来整理收到的邮件",
-        "learn_more": "了解更多"
+        "description": "使用 user+tag@domain.com 这类标签来整理收到的邮件"
       }
     },
     "vacation": {
@@ -2790,6 +2977,8 @@
         "label": "发送自动回复",
         "description": "向给您发送邮件的人自动发送回复",
         "active": "已开启",
+        "scheduled": "未开始",
+        "expired": "已过期",
         "inactive": "已关闭"
       },
       "date_range": {
@@ -2861,8 +3050,8 @@
       "role_trash": "已删除",
       "role_junk": "垃圾邮件",
       "role_archive": "归档",
-      "role_scheduled": "Scheduled",
-      "role_snoozed": "Snoozed",
+      "role_scheduled": "定时发送",
+      "role_snoozed": "已延后",
       "role_none": "无",
       "create_folder": "创建文件夹",
       "create_subfolder": "新建子文件夹",
@@ -2968,9 +3157,9 @@
         "button": "查看快捷方式"
       },
       "refresh_cache": {
-        "label": "Refresh cached data",
+        "label": "刷新缓存数据",
         "description": "从服务器重新加载联系人、日历和文件夹。你将保持登录。",
-        "button": "Refresh",
+        "button": "刷新",
         "confirm_title": "刷新缓存数据?"
       },
       "reset_settings": {
@@ -3184,7 +3373,6 @@
         "stop": "不再应用后面的规则"
       },
       "move_to_folder": "选择文件夹",
-      "copy_to_folder": "选择文件夹",
       "forward_to": "转发至邮箱地址",
       "forward_placeholder": "email@example.com",
       "forward_keep_copy": "保留副本",
@@ -3192,23 +3380,15 @@
       "forward_unavailable": "此服务器不允许转发。过滤规则中的转发操作不会生效。",
       "reject_message": "拒绝留言",
       "reject_placeholder": "您的邮件已被拒绝",
-      "label_name": "标签名称",
       "label_placeholder": "选择标签",
       "header_name": "标头名称",
       "condition_value": "条件值",
       "header_placeholder": "例如，X-Mailing-List",
       "size_bytes": "大小（以字节为单位）",
-      "system_managed": "系统管理的规则",
       "opaque_warning": "该脚本是在可视化编辑器之外编辑的。仅可使用原始 Sieve 编辑。",
       "open_sieve_editor": "打开原始 Sieve 编辑器",
       "fetch_error": "加载过滤器失败",
-      "expanded_view": "展开视图",
-      "show_rule_details": "显示每条规则的条件和操作",
-      "expanded_view_description": "显示包含详细条件和操作的过滤规则",
-      "if": "如果",
       "then": "然后",
-      "match_all_conditions": "全部匹配",
-      "match_any_condition": "任一匹配",
       "and": "和",
       "or": "或",
       "cancel": "取消",
@@ -3228,11 +3408,6 @@
       "validation_action_reject": "请输入拒收消息",
       "validation_header_name": "标头名称只能包含字母 A-Z、数字、连字符和下划线",
       "validation_regex": "此正则表达式无效",
-      "templates_section": "从模板开始",
-      "template_newsletters": "将订阅邮件移至文件夹",
-      "template_receipts": "自动归档收据",
-      "template_important": "标记重要邮件",
-      "template_notifications": "过滤通知",
       "sieve_editor": {
         "title": "Sieve 脚本编辑器",
         "warning": "编辑原始 Sieve 脚本可能会破坏可视化规则编辑。此处所做的更改会覆盖视觉生成器。",
@@ -3247,11 +3422,11 @@
         "overwrite_message": "此脚本已不包含你在可视化编辑器中创建的规则。保存后它们将被替换，且无法撤销。",
         "validation_failed": "验证请求失败"
       },
-      "rule_summary": {
-        "conditions_count": "{count, plural, one {# 个条件} other {# 个条件}}",
-        "actions_count": "{count, plural, one {# 个操作} other {# 个操作}}"
-      },
-      "origin_external": "外部",
+      "and_more": "以及另外 {count} 个",
+      "script_rule": "以脚本编写",
+      "made_elsewhere": "在其他应用中创建",
+      "show_script": "显示脚本",
+      "script_mode_title": "你的过滤器是一个脚本",
       "managed_by_tooltip": "由 {source} 管理。请在该应用中编辑，或使用原始 Sieve 编辑器。",
       "server_rules": "服务器规则",
       "server_rules_description": "这些规则由您的邮件服务商添加，会在您的过滤器之前运行，无法在此更改。",
@@ -3272,7 +3447,6 @@
       "suggest_cc": "抄送 {address}",
       "suggest_list": "List-Id",
       "suggest_domain": "@{domain}",
-      "period_title": "日期范围",
       "period_start": "开始日期",
       "period_end": "结束日期",
       "validation_period_order": "结束日期必须晚于开始日期",
@@ -3318,7 +3492,28 @@
         "trash_confirm": "{count, plural, other {这会将 # 封现有邮件移到已删除。}}",
         "trash_confirm_partial": "{count, plural, =0 {这会将所有符合规则的现有邮件移到已删除。} other {这会将至少 # 封现有邮件移到已删除。}}",
         "trash_button": "保存并移到已删除",
-        "delivered_to_new_only": "此规则仅适用于新邮件。已投递的邮件不会保留其投递地址。"
+        "delivered_to_new_only": "此规则仅适用于新邮件。已投递的邮件不会保留其投递地址。",
+        "pick_question": "要如何处理部分新邮件？",
+        "intent_move": "将邮件移到文件夹",
+        "intent_move_hint": "例如把新闻通讯移到“新闻通讯”",
+        "intent_tag": "为某个主题的邮件加标签",
+        "intent_tag_hint": "按主题中的词语",
+        "intent_star": "为重要联系人的邮件加星标",
+        "intent_star_hint": "让它在列表中更醒目",
+        "intent_read": "将邮件标为已读",
+        "intent_read_hint": "收到后不算作新邮件",
+        "intent_forward": "将邮件转发到其他地址",
+        "intent_forward_hint": "可选择是否保留副本",
+        "intent_delete": "删除某个发件人的邮件",
+        "intent_delete_hint": "进入废纸篓，而不是收件箱",
+        "intent_other": "其他",
+        "intent_other_hint": "自由组合条件和操作",
+        "what_happens": "执行的操作",
+        "which_mail": "哪些邮件",
+        "add_action": "添加操作",
+        "remove_action": "移除{action}",
+        "more_options": "更多选项",
+        "back": "返回"
       }
     },
     "templates": {
@@ -3337,6 +3532,10 @@
       "recipients_placeholder": "email@example.com",
       "identity": "发送为",
       "default_identity": "默认身份",
+      "sender_member": "每位成员自己的身份",
+      "sender_mailbox": "此邮箱 ({email})",
+      "sender_static": "固定地址",
+      "sender_address": "发件人地址",
       "favorite": "收藏",
       "cancel": "取消",
       "create": "创建",
@@ -3351,7 +3550,8 @@
       "import": "导入",
       "validation": {
         "empty": "模板名称为必填项",
-        "too_long": "模板名称不得超过 200 个字符"
+        "too_long": "模板名称不得超过 200 个字符",
+        "invalid_sender": "请输入有效的邮箱地址"
       }
     },
     "files": {
@@ -3882,7 +4082,6 @@
   },
   "setup": {
     "title": "Loomix Mail 设置",
-    "subtitle": "在浏览器中配置你的网页邮箱实例。",
     "loading": "正在加载…",
     "back": "返回",
     "next": "下一步",
@@ -3890,18 +4089,24 @@
     "show": "显示",
     "hide": "隐藏",
     "remove": "移除",
-    "on": "开",
-    "off": "关",
     "dismiss": "关闭",
     "unknown_error": "未知错误",
     "steps": {
-      "welcome": "欢迎",
-      "server": "服务器",
-      "auth": "认证",
-      "security": "安全",
-      "logging": "日志",
-      "branding": "品牌",
-      "review": "检查"
+      "server": "邮件服务器",
+      "auth": "登录",
+      "password": "管理员密码"
+    },
+    "more": {
+      "title": "更多设置",
+      "secret_own": "自定义会话密钥",
+      "logs": "日志为 {format} 格式，级别 {level}",
+      "branding_default": "Loomix 品牌",
+      "branding_custom": "自定义品牌",
+      "sync_off": "设置同步已关闭",
+      "telemetry_on": "使用统计已开启",
+      "locked": "配置已锁定",
+      "save_failed": "无法保存{section}：{reason}",
+      "secret_too_short": "会话密钥至少需要 {count} 个字符。请重新生成或粘贴更长的密钥。"
     },
     "read_only": {
       "title": "配置为只读",
@@ -3911,8 +4116,8 @@
       "title": "一切就绪",
       "body": "{appName} 已配置完成，可以使用了。",
       "admin_sign_in": "登录管理面板",
-      "webmail_login": "打开网页邮箱登录页",
-      "redirecting": "正在前往管理面板…"
+      "open_admin": "打开管理面板",
+      "webmail_login": "打开网页邮箱登录页"
     },
     "already": {
       "title": "设置已完成",
@@ -3925,7 +4130,7 @@
       "continue_http": "继续使用 HTTP"
     },
     "errors": {
-      "token_expired": "该设置令牌已失效。重启容器即可在日志中获取新令牌。",
+      "token_expired": "该令牌不匹配。请从容器日志中以“Token:”开头的那一行重新复制。令牌有效期为一小时，过期后请重启容器以获取新令牌。",
       "session_expired": "设置会话已过期。请重新粘贴设置令牌以继续。",
       "token_required": "请粘贴容器日志中显示的设置令牌以继续。",
       "already_finished": "设置已结束。请刷新页面登录。",
@@ -3943,7 +4148,6 @@
       "continue": "继续"
     },
     "server": {
-      "title": "服务器",
       "subtitle": "你的邮件所在之处。",
       "app_name": "应用名称",
       "url_label": "JMAP 服务器 URL",
@@ -3954,6 +4158,13 @@
       "probe_not_jmap": "已连上服务器，但它看起来不是 JMAP 端点。",
       "probe_invalid": "该 URL 无效。必须以 http:// 或 https:// 开头。",
       "probe_unreachable": "无法连接到该地址。请检查 URL 以及服务器是否在线。",
+      "unreachable_dns": "找不到 {host}。请检查拼写以及 DNS 记录是否存在。",
+      "unreachable_refused": "{host} 拒绝了连接。请检查端口以及邮件服务器是否正在运行。",
+      "unreachable_refused_local": "{host} 没有响应。在 Docker 中，localhost 指的是 Loomix 容器本身：请使用邮件服务器的主机名或服务名。",
+      "unreachable_timeout": "{host} 在 5 秒内没有响应。请检查地址，并确认没有防火墙阻止此服务器。",
+      "unreachable_tls": "{host} 的 TLS 证书不受信任。请使用公共 CA 签发的证书，或通过 NODE_EXTRA_CA_CERTS 添加你自己的 CA。",
+      "unreachable_port": "{host} 是其他协议（如 IMAP 或 SMTP）的端口。JMAP 通过 HTTPS 运行，通常使用 443 端口。",
+      "unreachable_redirect": "{host} 重定向到了另一个主机。请输入它重定向到的地址。",
       "not_jmap_hint": "当反向代理在同一域名下单独路由 JMAP 时可能出现这种情况。否则通常是 URL 有误。",
       "not_jmap_confirm": "我确定这个 URL 正确，仍然继续。",
       "http_title": "此 URL 使用未加密的 HTTP。",
@@ -3984,7 +4195,6 @@
       "stalwart_hint": "添加“安全”页面（密码、双重验证和应用专用密码）以及恢复已删除项目。在其他服务器上启用也没有问题。"
     },
     "auth": {
-      "title": "认证",
       "subtitle": "密码登录始终可用。OAuth/OIDC 为可选项。",
       "oauth": "启用 OAuth2 / OpenID Connect",
       "oauth_only": "仅限 OAuth（隐藏密码表单）",
@@ -3993,7 +4203,14 @@
       "client_secret_hint": "对于只使用 PKCE 的公共客户端，请留空。",
       "client_secret_placeholder": "粘贴密钥",
       "issuer": "OAuth 签发者 URL",
-      "issuer_hint": "用于外部身份提供商（Keycloak、Authentik、Entra ID 等）。"
+      "issuer_hint": "用于外部身份提供商（Keycloak、Authentik、Entra ID 等）。",
+      "redirect_uris": "重定向 URI",
+      "redirect_uris_hint": "请在身份提供商处注册这些 URI。登录时使用与用户语言对应的 URI。",
+      "redirect_uris_show_all": "显示全部 {count} 个",
+      "copy": "复制",
+      "copy_uri": "复制 {uri}",
+      "copied": "已复制",
+      "copy_failed": "浏览器不允许在此处复制。地址已选中：请按 Ctrl+C。"
     },
     "security": {
       "title": "安全与会话",
@@ -4044,39 +4261,6 @@
       "url_placeholder": "https://… 或 /branding/file.svg"
     },
     "review": {
-      "title": "快完成了",
-      "subtitle": "检查设置，选择管理员密码并应用。",
-      "server": "服务器",
-      "app_name": "应用名称",
-      "jmap_server": "JMAP 服务器",
-      "additional": "其他服务器",
-      "additional_count": "已配置 {count} 个",
-      "additional_auto_pick": "已配置 {count} 个 · 按域名选择",
-      "stalwart": "Stalwart 功能",
-      "auth": "认证",
-      "method": "方式",
-      "oauth_only": "仅 OAuth",
-      "password_oauth": "密码 + OAuth",
-      "password_only": "仅密码",
-      "client_id": "OAuth 客户端 ID",
-      "security": "安全",
-      "secret": "会话密钥",
-      "configured": "已配置",
-      "not_set": "未设置",
-      "remember_me": "记住我",
-      "available": "可用",
-      "disabled": "已禁用",
-      "sync": "设置同步",
-      "needs_secret": "需要会话密钥",
-      "telemetry": "匿名遥测",
-      "logging": "日志",
-      "format": "格式",
-      "level": "级别",
-      "branding": "品牌",
-      "customizations": "自定义项",
-      "custom_assets": "已配置自定义文件",
-      "defaults": "使用默认值",
-      "company": "公司名称",
       "password_title": "选择管理员密码",
       "password_hint": "你将用它在 <code>{path}</code> 登录。至少 8 个字符。",
       "new_password": "新密码",
@@ -4132,6 +4316,7 @@
     "delete": "删除",
     "delete_conversation": "删除会话",
     "delete_conversation_forever": "永久删除会话",
+    "move_conversation": "移动会话到…",
     "mark_as_spam": "举报垃圾邮件",
     "not_spam": "不是垃圾邮件",
     "tag": "标签",
@@ -4159,7 +4344,7 @@
       "manage": "管理规则",
       "senders_count": "{count, plural, other {# 个发件人}}",
       "cross_account": "请选择同一账户中的邮件",
-      "opaque_hint": "你的过滤器已被手动编辑。请打开过滤器设置",
+      "opaque_hint": "你的过滤器已被手动编辑。请打开过滤器设置",
       "loading": "正在加载规则…",
       "load_failed": "无法加载规则",
       "none": "暂无规则",
@@ -4225,6 +4410,9 @@
     "move_shared_account_down": "下移",
     "add_to_favorites": "添加到收藏夹",
     "remove_from_favorites": "从收藏夹中移除",
+    "rename_favorite": "重命名收藏…",
+    "prompt_rename_favorite": "在收藏中显示的名称。文件夹本身的名称不变。",
+    "reset_favorite_name": "恢复文件夹名称",
     "mute_notifications": "静音通知",
     "unmute_notifications": "取消静音通知",
     "mute_account_notifications": "静音此账户的通知",
@@ -4265,7 +4453,8 @@
     "placeholder_folder_name": "文件夹名称",
     "create": "创建",
     "rename_confirm": "重命名",
-    "hide_folder": "从侧边栏隐藏"
+    "hide_folder": "从侧边栏隐藏",
+    "change_shared_account_icon": "更改图标或图片…"
   },
   "mail_p2_folders": {
     "all_folders": "所有文件夹",
@@ -4333,7 +4522,8 @@
       "global_search": "全局搜索",
       "extend_selection": "向下 / 向上扩展选择",
       "accessibility_panel": "打开无障碍选项",
-      "focus_notification": "转到最新通知"
+      "focus_notification": "转到最新通知",
+      "switch_account": "切换到账户列表中的第 1 至 9 个账户"
     },
     "threads": {
       "expand_collapse": "展开/折叠会话",
@@ -4375,45 +4565,13 @@
     "back_to_reply": "返回回复"
   },
   "identities": {
-    "modal_title": "管理发送身份",
-    "create_new": "创建新身份",
-    "edit_identity": "编辑身份",
-    "delete_confirm": "删除这个身份？此操作无法撤消。",
-    "cannot_delete": "该身份无法删除",
-    "primary_identity": "主要",
-    "set_as_primary": "设为主要",
-    "no_identities": "没有找到身份信息",
-    "display": {
-      "reply_to": "回复地址：",
-      "bcc": "密送:",
-      "signature": "签名：",
-      "preview": "预览："
-    },
     "validation_errors": {
-      "invalid_emails": "无效邮箱地址：{emails}",
-      "unknown_error": "未知错误"
+      "invalid_emails": "无效邮箱地址：{emails}"
     },
     "form": {
-      "name_label": "显示名称",
-      "name_placeholder": "例如，工作邮箱、个人邮箱",
-      "name_required": "名称为必填项",
       "email_label": "邮箱地址",
       "email_placeholder": "your.email@example.com",
-      "email_required": "邮箱地址为必填项",
-      "email_invalid": "请输入有效的邮箱地址",
-      "email_immutable": "邮箱地址创建后无法更改",
-      "reply_to_label": "回复地址（可选）",
-      "reply_to_placeholder": "reply@example.com",
-      "bcc_label": "自动密送（可选）",
-      "bcc_placeholder": "archive@example.com",
-      "text_signature_label": "文字签名",
-      "html_signature_label": "HTML 签名",
-      "signature_byte_counter": "{bytes} / {max} 字节",
-      "signature_byte_limit_reached": "已达服务器限制",
-      "save": "保存身份",
-      "cancel": "取消",
-      "creating": "创建中...",
-      "updating": "更新中..."
+      "cancel": "取消"
     },
     "sub_address": {
       "button_tooltip": "使用子地址",
@@ -4438,9 +4596,7 @@
       "identity_name": "使用身份发送：{name}",
       "identity_short": "通过 {name}",
       "subaddress_tag": "+{tag}"
-    },
-    "delete_button": "删除",
-    "delete_confirm_title": "删除身份"
+    }
   },
   "org_signature": {
     "disclaimer_added_on_send": "发送时添加",
@@ -4452,6 +4608,8 @@
       "description": "您组织的签名会显示这些信息。只需填写一次，您用于发送的每个地址都会使用它们。",
       "preview": "您的签名",
       "fields": {
+        "name_prefix": "姓名前的头衔",
+        "name_suffix": "姓名后的头衔",
         "title": "职位",
         "department": "部门",
         "phone": "电话",
@@ -4734,18 +4892,18 @@
       "calendar_uri": "日历 URL",
       "scheduling_uri": "调度 URL",
       "freebusy_uri": "空闲/忙碌 URL",
-      "section_contact": "Contact details",
-      "section_work": "Work",
-      "section_personal": "Personal",
-      "email_default_label": "Email",
-      "phone_default_label": "Phone",
-      "address_default_label": "Address",
-      "online_service_default_label": "Online",
-      "organization_label": "Organization",
-      "title_label": "Title",
-      "role_label": "Role",
-      "language_label": "Language",
-      "related_default_label": "Related",
+      "section_contact": "联系方式",
+      "section_work": "工作",
+      "section_personal": "个人",
+      "email_default_label": "邮箱",
+      "phone_default_label": "电话",
+      "address_default_label": "地址",
+      "online_service_default_label": "在线",
+      "organization_label": "单位",
+      "title_label": "职位",
+      "role_label": "角色",
+      "language_label": "语言",
+      "related_default_label": "相关",
       "related_unknown": "未知联系人",
       "related_remove": "从相关联系人中移除",
       "more_actions": "更多操作",
@@ -4755,24 +4913,21 @@
     "activity": {
       "recent_emails": "Recent Emails",
       "upcoming_events": "Upcoming Events",
-      "no_emails": "No recent emails",
-      "no_events": "No upcoming events",
-      "no_subject": "(No subject)",
-      "no_title": "(No title)",
+      "no_emails": "最近没有邮件",
+      "no_events": "没有即将到来的日程",
+      "no_subject": "（无主题）",
+      "no_title": "（无标题）",
       "load_failed": "Failed to load",
-      "unknown_sender": "Unknown sender",
-      "all_day": "All day"
+      "unknown_sender": "未知发件人",
+      "all_day": "全天"
     },
     "form": {
       "create_title": "新联系人",
       "edit_title": "编辑联系人",
-      "section_address_book": "地址簿",
       "select_address_book": "地址簿",
-      "section_identity": "姓名和身份",
       "contact_type": "联系人类型",
       "type_person": "个人",
       "type_organization": "组织",
-      "section_work": "工作与组织",
       "prefix": "前缀",
       "prefix_placeholder": "博士、先生、女士",
       "given_name": "名",
@@ -4804,8 +4959,9 @@
       "job_title_placeholder": "例如，软件工程师",
       "role": "角色",
       "role_placeholder": "例如，团队负责人",
-      "addresses": "地址",
       "add_address": "添加地址",
+      "address": "地址",
+      "save_to": "保存到",
       "street": "街道",
       "city": "城市",
       "region": "州/地区",
@@ -4838,7 +4994,6 @@
       "category_add": "添加",
       "note": "笔记",
       "note_placeholder": "添加注释...",
-      "gender": "性别",
       "gender_sex": "性别",
       "gender_male": "男性",
       "gender_female": "女性",
@@ -4847,7 +5002,6 @@
       "gender_unknown": "未知",
       "gender_identity": "性别认同",
       "gender_identity_placeholder": "性别认同...",
-      "calendar": "日历",
       "calendar_uri": "日历 URL",
       "scheduling_uri": "调度 URL",
       "freebusy_uri": "空闲/忙碌 URL",
@@ -4873,7 +5027,6 @@
       "delete": "删除",
       "upload_photo": "上传照片",
       "remove_photo": "移除照片",
-      "photo_hint": "JPG 或 PNG, 最大 10MB。将会调整大小。",
       "photo_too_large": "图像过大 (最大 10MB)",
       "photo_invalid": "无效的图像文件",
       "change_photo": "更改",
@@ -4895,15 +5048,17 @@
       "name_placeholder": "例如，团队、家庭",
       "name_required": "群组名称为必填项",
       "save_failed": "保存群组失败",
+      "created": "已创建群组",
+      "updated": "群组已更新",
       "members_label": "成员",
       "search_members": "搜索联系人以添加...",
       "no_members": "该群组中没有成员",
       "member_count": "{count, plural, =0 {无成员} one {1 位成员} other {# 位成员}}",
       "send_email": "发送邮件",
-      "send_email_to": "To",
-      "send_email_cc": "Cc",
-      "send_email_bcc": "Bcc",
-      "no_member_emails": "This group has no members with an email address."
+      "send_email_to": "收件人",
+      "send_email_cc": "抄送",
+      "send_email_bcc": "密送",
+      "no_member_emails": "这个群组里没有带邮箱地址的成员。"
     },
     "import": {
       "title": "导入联系人",
@@ -4931,7 +5086,6 @@
     "bulk": {
       "selected": "{count, plural, one {已选择 1 项} other {已选择 # 项}}",
       "select_all": "全选",
-      "delete": "删除",
       "delete_confirm": "删除{count, plural, one {1 位联系人} other {# 位联系人}}？",
       "deleted": "{count, plural, one {已删除 1 位联系人} other {已删除 # 位联系人}}",
       "add_to_group": "添加到群组",
@@ -4940,7 +5094,6 @@
       "adding_contacts": "正在添加{count, plural, one {1 位联系人} other {# 位联系人}}",
       "moving_contacts": "正在移动{count, plural, one {1 位联系人} other {# 位联系人}}",
       "added_to_group": "联系人已添加至群组",
-      "export": "导出",
       "clear": "清除选择"
     },
     "toast": {
@@ -5063,6 +5216,8 @@
       "week_hint": "周 (w)",
       "day_hint": "天 (d)",
       "agenda_hint": "议程 (a)",
+      "team_week": "团队周视图",
+      "team_month": "团队月视图",
       "tasks": "任务",
       "tasks_hint": "任务 (k)"
     },
@@ -5113,11 +5268,12 @@
       "description": "描述",
       "location": "地点",
       "meeting_link": "会议链接",
+      "title_example": "团队午餐",
+      "location_example": "总部 2 号会议室",
       "start_date": "开始日期",
       "end_date": "结束日期",
       "start_time": "开始时间",
       "end_time": "结束时间",
-      "all_day_event": "全天活动",
       "calendar_select": "日历",
       "show_as": "显示为",
       "show_as_busy": "忙碌",
@@ -5143,11 +5299,12 @@
       "cancel": "取消",
       "color": "颜色",
       "expand": "展开",
-      "restore_size": "还原"
+      "restore_size": "还原",
+      "find_a_time": "查找时间",
+      "description_example": "议程、链接、备注"
     },
     "participants": {
       "availability": {
-        "title": "空闲状态",
         "free": "空闲",
         "busy": "忙碌",
         "tentative": "暂定",
@@ -5155,7 +5312,9 @@
         "unknown": "不是此服务器上的用户",
         "error": "无法检查",
         "checking": "正在检查…",
-        "unavailable_on_server": "此服务器不提供空闲/忙碌信息"
+        "unavailable_on_server": "此服务器不提供空闲/忙碌信息",
+        "busy_at": "忙碌 {time}",
+        "tentative_at": "暂定 {time}"
       },
       "title": "参加者",
       "add": "添加参与者",
@@ -5171,11 +5330,11 @@
       "needs_action": "待处理",
       "remove": "移除",
       "edit": "编辑",
-      "email_placeholder": "添加邮箱地址或搜索联系人",
+      "email_placeholder": "姓名或邮箱地址",
+      "past_event": "此日程已结束，不会通知参与者。",
       "send_invitations": "向参与者发送邀请",
       "status_summary": "{accepted} 已接受，{pending} 待处理",
       "invited_by": "来自 {name} 的邀请",
-      "respond_below": "使用下面的按钮回复",
       "rsvp_label": "您的回应",
       "cancel_notification": "参与者将收到取消通知",
       "you_organizer": "您是组织者",
@@ -5240,6 +5399,12 @@
       "this_event": "仅限本次活动",
       "this_and_future": "本次及后续活动",
       "all_events": "所有活动",
+      "edit_task_title": "编辑重复任务",
+      "delete_task_question": "删除重复任务？",
+      "task_description": "这是一个重复任务。您想修改哪些任务？",
+      "this_task": "仅此任务",
+      "this_and_future_tasks": "此任务及后续任务",
+      "all_tasks": "所有任务",
       "cancel": "取消",
       "save": "保存",
       "delete": "删除",
@@ -5351,6 +5516,8 @@
       "hover_preview_delay_1s": "1秒延迟",
       "hover_preview_delay_2s": "2秒延迟",
       "hover_preview_off": "关闭",
+      "maps_provider": "地址使用的地图服务",
+      "maps_provider_desc": "用于打开日程的地址。所选服务会收到该地址。",
       "organizer_identity": "以此身份组织邀请",
       "organizer_identity_desc": "邀请他人参加活动时用作组织者的日历地址。",
       "organizer_identity_failed": "无法更改组织者地址",
@@ -5420,6 +5587,11 @@
       "aria_label": "快速创建事件",
       "add_title": "添加标题",
       "more_options": "更多选项"
+    },
+    "resources": {
+      "title": "房间和资源",
+      "capacity": "容量",
+      "note": "请发送邀请。资源接受邀请后，预订才会确认。"
     },
     "nav_prev": "上一项",
     "nav_next": "下一项",
@@ -5691,7 +5863,7 @@
     "caldav_title": "其他应用使用的地址 (CalDAV)",
     "caldav_hint": "在 Thunderbird、Apple 日历或 DAVx⁵ 中添加此地址即可同步日历。",
     "caldav_shared_by": "{name} 共享：",
-    "freebusy_description": "共享对象能看到你何时忙碌，看不到活动内容。“建议时间”会用到它。"
+    "freebusy_description": "共享对象能看到你何时忙碌，看不到活动内容。“查找时间”会用到它。"
   },
   "ux_p2_pim_cal": {
     "task_list_label": "列表",
@@ -5959,10 +6131,10 @@
     "duplicate": "创建副本",
     "duplicate_success": "复制成功",
     "duplicate_error": "复制失败",
-    "share": "Share",
-    "shared": "Shared",
-    "shared_with_me": "Shared with me",
-    "shared_by": "Shared by {name}",
+    "share": "共享",
+    "shared": "已共享",
+    "shared_with_me": "与我共享",
+    "shared_by": "{name} 共享的",
     "shared_files_from": "来自 {name} 的文件",
     "create_file_success": "文件已创建",
     "create_file_error": "创建文件失败",
@@ -5986,6 +6158,7 @@
     "migration_title": "正在更新您的文件…",
     "migration_description": "正在将文件夹和文件整理为正确的结构。此操作仅执行一次。",
     "new": "新建",
+    "upload": "上传",
     "my_files": "我的文件",
     "folders": "文件夹",
     "files_heading": "文件",
@@ -5997,7 +6170,6 @@
     "sidebar_hint": "收藏文件夹或打开文件后，它们会显示在这里。",
     "breadcrumbs": "文件夹路径",
     "show_path": "显示路径中隐藏的文件夹",
-    "selection_actions": "所选项目的操作",
     "selected_count": "{count, plural, other {已选择 # 项}}",
     "clear_selection": "取消选择",
     "select_all": "全选",
@@ -6427,7 +6599,6 @@
   "calendar_delegate": {
     "answer_for": "代表 {name} 回复",
     "no_write": "你能看到 {name} 的邀请，但不能代为回复。请向对方申请编辑权限。",
-    "also_invited": "你也被邀请了，此服务器无法区分你和 {name} 的回复。这一项需要 {name} 自己回复。",
     "answered_by": "由 {who} 回复",
     "organizer_owner": "{name}（由你代发）",
     "organizer_me": "你"
@@ -6463,7 +6634,7 @@
     "error": "无法共享你的忙闲时间，请重试。",
     "group_label": "群组",
     "title": "忙闲",
-    "description": "群组中的同事能看到你何时忙碌，看不到活动内容。“建议时间”会用到它。"
+    "description": "群组中的同事能看到你何时忙碌，看不到活动内容。“查找时间”会用到它。"
   },
   "ux_pim_cimport": {
     "file_hint": "点击选择 vCard 或 CSV 文件",
@@ -6548,42 +6719,48 @@
     "undo_failed": "无法完全撤销合并。"
   },
   "find_time": {
-    "suggest": "建议时间",
     "searching": "正在查找空闲时间",
-    "slots_title": "Loomix 能查到的所有人都有空",
     "slot": "{day} {start} 至 {end}",
     "none": "未来 10 个工作日内没有空闲时间。",
-    "picked": "活动已移到 {slot}",
     "rate_limited": "过去一分钟内查询过多，请一分钟后再试。",
     "unavailable": "此服务器不提供忙闲信息，Loomix 无法建议时间。",
-    "not_checked": "未检查：",
-    "not_checked_item": "{who}：{reason}",
     "reason_external": "组织外部",
     "reason_unknown": "忙碌时间未知",
     "reason_not_found": "在此服务器上找不到",
     "reason_error": "无法检查",
     "unknown_note": "Loomix 只能看到与你共享的日历中的忙碌时间。对这些人，它无法区分有空和未共享。",
     "directory_off": "Loomix 无法在此服务器上查找用户。管理员可以在 Stalwart 中开启目录查询。",
-    "not_looked_up": "无法查找此地址",
-    "found": "找到的空闲时间：{count}",
-    "optional_ignored": "不计入可选参与者的忙碌时间。"
+    "not_looked_up": "无法查找此地址"
+  },
+  "team_availability": {
+    "people": "{count, plural, other {# 人}}",
+    "add_people": "添加人员或联系人群组",
+    "empty_title": "添加你的团队",
+    "empty": "一眼看出谁在哪天不在，以及哪些天有多人同时不在。",
+    "person": "人员",
+    "free": "空闲",
+    "partly": "部分忙碌",
+    "partly_tentative": "部分暂定",
+    "away": "不在",
+    "away_tentative": "可能不在",
+    "tentative": "暂定",
+    "away_count": "不在人数",
+    "away_rule": "不在指你日历的每日时段 {start} 至 {end} 全部忙碌。"
   },
   "scheduling_assistant": {
-    "open": "空闲情况…",
     "title": "空闲情况",
-    "description": "点击网格或拖动日程即可移动。拖动其末端可更改时长。",
-    "previous_day": "前一天",
-    "next_day": "后一天",
     "you": "你",
-    "everyone": "所有参与者",
-    "optional": "可选",
     "event": "日程：{time}",
     "keyboard_hint": "方向键每次将日程移动 15 分钟。按住 Shift 则更改时长。",
-    "use_time": "使用此时间",
     "loading": "正在加载忙碌时间…",
-    "outside_hours": "工作时间以外",
-    "everyone_free": "所有人都有空",
-    "not_checked": "未知"
+    "you_busy": "你在 {time} 有安排。",
+    "you_maybe": "你在 {time} 可能有安排。",
+    "person_busy": "{name} 在 {time} 有安排。",
+    "person_maybe": "{name} 在 {time} 可能有安排。",
+    "all_free": "此时所有人都有空。",
+    "free_at": "所有人都有空的时间：<times></times>",
+    "none_free": "这一天没有所有人都有空的时间。",
+    "find_next": "查找下一个空闲时间"
   },
   "share_notifications": {
     "someone": "有人",
@@ -6998,7 +7175,7 @@
   "connector_link": {
     "opening": "正在打开…",
     "unknown_title": "此链接比当前的 {name} 更新",
-    "unknown_body": "它要打开的内容是版本 {version} 无法识别的。更新 {name} 后即可打开。",
+    "unknown_body": "它要打开的内容是此版本无法识别的。更新 {name} 后即可打开。",
     "malformed_title": "此链接不太对",
     "malformed_body": "它请求 {label}，但参数 {param} 缺失或格式错误。未打开任何内容。",
     "open_app": "打开 {name}"
@@ -7037,6 +7214,8 @@
       "toast_removed": "{name} 已移除",
       "toast_forced": "管理员要求 {name} 保持开启",
       "toast_approval_requested": "{name} 正在等待管理员批准",
+      "toast_approved": "管理员已批准 {name}。打开即可使用。",
+      "toast_approved_turn_on": "打开",
       "empty_title": "暂无插件",
       "empty_admin": "管理员尚未添加任何插件。",
       "empty_uploads": "从 ZIP 文件安装插件即可开始使用。",
@@ -7065,6 +7244,10 @@
       "error_approval_denied": "管理员未批准此插件。",
       "error_approval_pending": "正在等待管理员批准此插件。",
       "error_auto_disabled": "由于反复出错已关闭。重新开启即可再试一次。",
+      "error_server_refused": "服务器拒绝了此插件，因此它不会运行。其设置和数据会保留。你的管理员可以查看原因。",
+      "error_signature_unchecked": "无法检查此插件的签名。检查恢复正常后，下次打开应用时它会再次运行。",
+      "error_signing_key_gone": "服务器不再列出用于签名此插件的密钥，因此它不会运行。你的管理员可以将其移除后重新安装。",
+      "error_signing_key_changed": "服务器的签名密钥已更改。你的管理员重新签名后，此插件会重新启动。",
       "accounts_heading": "已连接的账户",
       "account_on": "{host} 上的 {label}",
       "account_waiting": "{host} 上的 {label}（尚未完成登录）",
@@ -7073,7 +7256,11 @@
       "forward_remove": "移除",
       "forward_remove_label": "停止转发到 {address}",
       "disconnect": "断开连接",
-      "disconnect_failed": "无法断开 {label} 的连接"
+      "disconnect_failed": "无法断开 {label} 的连接",
+      "install_needs_version": "此插件需要 Loomix {required} 或更高版本。当前为 Loomix {current}：请让管理员更新，或安装此插件的旧版本。",
+      "install_storage": "此浏览器无法保存插件（{details}）。请释放空间或允许此网站存储数据，然后重试。",
+      "toast_updated": "{name} 已更新到 {version}",
+      "toast_updated_off": "{name} {version} 已安装，但保持关闭。开启它以允许其所需的权限。"
     },
     "consent": {
       "title": "允许 {name} 执行这些操作？",
@@ -7081,7 +7268,9 @@
       "high_risk_note": "带标记的项目会让插件访问您的邮件内容，或将数据发送到其他地方。请只对您信任的插件允许。",
       "revoke_hint": "您可以随时在设置中关闭或移除此插件。",
       "deny": "不允许",
-      "allow": "允许"
+      "allow": "允许",
+      "update_title": "{name} {version} 需要更多权限",
+      "update_intro": "新版本还需要以下权限。不授予的话，在你开启之前它会保持关闭。"
     },
     "permissions": {
       "none": "不需要特殊权限。",
@@ -7233,6 +7422,10 @@
       "http_post": {
         "title": "代表您使用网页邮箱服务器",
         "body": "使用您的登录信息调用以下服务器端点："
+      },
+      "translate": {
+        "title": "通过此服务器翻译文本",
+        "body": "将你翻译的邮件文本发送到管理员为此服务器设置的翻译服务。"
       },
       "http_fetch": {
         "title": "连接其他网站",
@@ -7390,6 +7583,8 @@
     },
     "dialog": {
       "from_plugin": "来自插件 {name}",
+      "together_title": "发送这封邮件？",
+      "together_send": "发送",
       "ok": "确定",
       "submit": "提交",
       "confirm": "确认",
@@ -7398,6 +7593,7 @@
       "turn_off": "关闭 {name}",
       "plugin_menu": "{name} 选项",
       "password_note": "此表单来自插件 {name}，而不是网页邮箱。只有在您信任此插件时才输入密码。",
+      "validate_failed": "插件无法检查此内容。请重试。",
       "toast_auto_disabled": "{name} 因反复出错已被关闭。"
     },
     "connect": {
@@ -7430,6 +7626,10 @@
       "error_server": "请输入服务器地址，例如 https://cloud.example.com",
       "error_save": "无法保存：{error}"
     }
+  },
+  "plugin_actions": {
+    "section": "插件操作",
+    "not_ready": "{name} 尚未就绪，请稍后再试。"
   },
   "send_guards": {
     "not_running": "未发送。你的组织要求的一项检查当前未运行。请稍后再试。",
@@ -7475,7 +7675,7 @@
     "account_error": "无法搜索 {account}",
     "recent_searches": "最近搜索",
     "recurring": "重复",
-    "no_subject": "(no subject)",
+    "no_subject": "（无主题）",
     "empty_hint": "在所有账户中搜索邮件、联系人、日程和文件。可尝试 from:、subject:、has:attachment、after:2026-01-01。",
     "flat_by_date": "按日期平铺",
     "grouped": "分组",
@@ -7523,6 +7723,35 @@
     "not_available_description": "添加此页面的插件已关闭或已不再安装。",
     "back_to_mail": "返回邮件"
   },
+  "plugin_frames": {
+    "could_not_show": "无法显示 {name}",
+    "retry": "重试",
+    "frame_name": "{name}：{what}",
+    "banner": "横幅",
+    "message_banner": "邮件横幅",
+    "message_footer": "邮件下方",
+    "list_banner": "邮件列表上方",
+    "empty_list": "空邮件列表",
+    "panel": "侧边面板",
+    "page": "页面",
+    "dialog": "对话框",
+    "notice": "通知",
+    "sidebar": "侧边栏",
+    "toolbar": "工具栏",
+    "composer": "撰写",
+    "message_details": "邮件详情",
+    "menu": "菜单",
+    "event": "日程",
+    "contact": "联系人",
+    "tasks": "任务",
+    "file_preview": "文件预览",
+    "settings": "设置",
+    "admin": "管理"
+  },
+  "plugin_views": {
+    "back": "返回",
+    "selection_actions": "所选内容操作"
+  },
   "plugin_surfaces": {
     "dropdown_list": "来自插件 {name} 的列表",
     "dropdown_list_labelled": "{label},来自插件 {name} 的列表",
@@ -7531,10 +7760,18 @@
     "banners_fewer": "收起横幅",
     "opened_by_plugin": "由插件 {name} 打开"
   },
+  "plugin_data_surfaces": {
+    "dismiss": "关闭",
+    "copied": "已复制",
+    "copy_failed": "无法复制到剪贴板。请重试。"
+  },
   "command_palette": {
     "title": "命令面板",
     "open": "打开命令面板",
     "placeholder": "输入命令",
+    "placeholder_folders": "输入命令或文件夹",
+    "group_general": "常规",
+    "in_place": "位于 {name}",
     "no_results": "没有匹配的命令",
     "go_to": "前往{name}",
     "go_to_settings_page": "前往{name}设置",
@@ -8060,6 +8297,11 @@
     "failed": "Windows Hello 没有解锁应用。请输入 PIN。",
     "gone": "Windows Hello 在这台电脑上已无法解锁应用。请输入 PIN。"
   },
+  "appLockSealing": {
+    "classical_notice": "由于应用的一部分无法加载，部分项目使用了较旧的加密方式锁定。现在它们已重新打开。",
+    "pin_change_code_missing": "由于应用的一部分无法加载，PIN 未更改。请检查网络连接后重试。",
+    "vault_busy": "另一个窗口正在使用应用锁。请稍后重试。"
+  },
   "uxs_general": {
     "time_zone_common": "常用时区",
     "time_zone_all": "所有时区",
@@ -8084,25 +8326,35 @@
     },
     "addresses": {
       "description": "你可以用来发信的地址,每个地址都有自己的名字和签名。",
-      "label": "你的地址",
-      "count": "{count, plural, =0 {还没有地址} other {# 个地址}}",
-      "manage": "编辑地址…",
-      "modal_title": "你的电子邮件地址",
+      "title": "地址和签名",
+      "offer_label": "用于新邮件",
+      "offer_hint": "关闭后：只在回复发到此地址的邮件时使用。",
+      "reply_to": "回复地址",
+      "reply_to_placeholder": "与发件人相同",
+      "bcc": "始终密送给",
+      "bcc_placeholder": "无",
+      "default_label": "默认地址",
+      "default_is": "这是你的默认地址",
+      "default_set": "设为默认",
+      "delete": "删除地址",
+      "delete_message": "你将无法再从 {address} 发送邮件。",
+      "cannot_delete": "此地址由服务器管理，无法删除。",
+      "delete_failed": "无法删除地址。请重试。",
+      "add_failed": "无法添加地址。{reason}",
+      "save_failed": "无法保存更改。请重试。",
+      "filter": "筛选地址",
+      "none": "还没有可以发信的地址。",
       "add": "添加地址",
-      "edit": "编辑地址",
       "added": "地址已添加。",
       "saved": "地址已保存。",
       "deleted": "地址已删除。",
-      "delete_title": "删除这个地址?",
-      "offer_new_mail": "用于新邮件。关闭后：只在回复发到此地址的邮件时使用。",
-      "offer_new_mail_named": "将 {address} 用于新邮件"
+      "delete_title": "删除这个地址?"
     },
     "signatures": {
       "title": "签名",
-      "description": "添加在你所写邮件的末尾。每个地址都有自己的签名，或使用另一个地址的签名。",
+      "link_description": "每个地址都有自己的签名，在“账户”页面。",
       "saved": "签名已保存。",
       "error": "无法保存签名。请重试。",
-      "no_addresses": "还没有可以发信的地址。",
       "use_label": "签名",
       "own": "自己的签名",
       "same_as": "与 {address} 相同",
@@ -8204,10 +8456,12 @@
     "status_available_per_machine": "版本 {version} 可用。Loomix 是为这台电脑的所有用户安装的，因此由管理员安装更新。",
     "status_older": "你使用的是测试版。稳定版 {version} 更旧，因此 Loomix 会保持当前版本，直到稳定版赶上。",
     "status_error": "无法检查更新。Loomix 稍后会再试。",
+    "status_refused": "无法验证更新的签名，因此未安装该更新。当前版本会继续运行，Loomix 会在下次检查时再试。如果反复出现，请从发布页面安装最新版本。",
     "status_off": "你的组织已关闭应用内更新。",
     "check": "立即检查",
     "restart": "重新启动以更新",
     "download": "下载",
+    "open_releases": "打开发布页面",
     "install_older": "安装旧版本…",
     "channel_label": "更新渠道",
     "channel_description": "测试版更早推出，问题可能更多。",
@@ -8755,6 +9009,52 @@
     "starred": "已加星标",
     "unstarred": "已取消星标"
   },
+  "plugin_fields": {
+    "error_required": "请填写此项。此设置不能为空。",
+    "error_required_list": "请至少添加一项。",
+    "error_number_range": "请输入 {min} 到 {max} 之间的数字。",
+    "error_number_min": "请输入不小于 {min} 的数字。",
+    "error_number_max": "请输入不大于 {max} 的数字。",
+    "error_number": "请输入数字。",
+    "error_step": "请输入以 {step} 为步长的数字。",
+    "error_email": "“{entry}”不是邮箱地址。请写成 name@example.org 的形式。",
+    "error_domain": "“{entry}”不是域名。请写成 example.org 的形式，不带 https:// 或路径。",
+    "error_entry_custom": "“{entry}”：{message}",
+    "error_entry_pattern_example": "“{entry}”格式不符合要求。请写成 {example} 的形式。",
+    "error_entry_pattern": "“{entry}”格式不符合要求。说明中写明了要求。",
+    "error_pattern_example": "格式不符合要求。请写成 {example} 的形式。",
+    "error_pattern": "格式不符合要求。说明中写明了要求。",
+    "learn_more": "了解更多",
+    "help_label": "关于“{label}”",
+    "saved": "已保存",
+    "choose": "请选择",
+    "remove_entry": "移除 {entry}",
+    "secret_stored": "已保存。输入新值即可替换。",
+    "show_secret": "显示",
+    "hide_secret": "隐藏"
+  },
+  "plugin_page": {
+    "open": "打开 {name}",
+    "details": "详情",
+    "version": "版本",
+    "made_by": "作者：{author}",
+    "source": "来源",
+    "reset": "重置设置",
+    "reset_description": "将此页面的所有设置恢复为插件的初始状态。",
+    "reset_button": "重置",
+    "reset_title": "要重置 {name} 的设置吗？",
+    "reset_message": "此插件的每项设置都会恢复为默认值。插件保存的数据会保留。",
+    "reset_done": "已重置 {name} 的设置",
+    "remove": "移除插件"
+  },
+  "plugin_safety": {
+    "section_title": "来自 {id} 的规则",
+    "section_description": "由此处未安装的插件添加，仍会作用于你的邮件。",
+    "section_remove": "移除",
+    "section_removed": "已移除来自 {id} 的规则",
+    "notice_label": "{title}，来自 {plugin}",
+    "uninstall_starts_once": "{name} 已关闭。它会以你授予的权限再启动一次，以移除它在你账户中设置的内容。"
+  },
   "impersonation": {
     "return_notice": "你通过模拟登录打开了 {mailbox}。",
     "return_button": "返回我的账户"
@@ -8762,5 +9062,277 @@
   "admin_access": {
     "label": "此服务器的超级用户可以打开管理面板",
     "help": "此服务器的超级用户无需管理员密码即可登录管理面板，与主 JMAP 服务器的超级用户相同。仅对你自己运营的服务器开启。"
+  },
+  "admin": {
+    "sessions": {
+      "delegated": "委派访问权限",
+      "title": "管理员会话",
+      "scope": "仅结束所选的 Loomix 管理面板会话。邮件和身份提供商会话将保持登录。",
+      "retry": "请刷新列表以查看仍在使用的会话。",
+      "ended": "已退出",
+      "current": "当前会话",
+      "active": "上次活动"
+    },
+    "nav": {
+      "groups": {
+        "organisation": "用户",
+        "extensions": "附加组件",
+        "system": "系统"
+      },
+      "labels": {
+        "settings": "服务器",
+        "auth": "身份验证",
+        "branding": "品牌",
+        "policy": "功能与设置",
+        "organisation": "域名与群组",
+        "org-signatures": "签名",
+        "org-templates": "模板",
+        "org-security": "安全",
+        "org-sharing": "共享",
+        "org-labels": "密级",
+        "org-proofreading": "校对",
+        "org-team-mailboxes": "团队邮箱",
+        "org-calendars": "日历",
+        "org-notices": "公告",
+        "org-devices": "设备",
+        "plugins": "插件",
+        "themes": "主题",
+        "marketplace": "市场",
+        "version": "更新",
+        "license": "许可证",
+        "telemetry": "使用统计",
+        "monitoring": "监控",
+        "logs": "审计日志"
+      },
+      "descriptions": {
+        "settings": "此 Loomix 的连接方式以及登录页提供的内容",
+        "auth": "OAuth、单点登录、管理员访问和会话安全",
+        "branding": "徽标、颜色和公司信息，可按域名分别设置",
+        "policy": "用户获得哪些功能、可以更改哪些设置以及使用什么初始值，适用于所有人或某个域名或群组",
+        "organisation": "为部分域名或群组单独设置，查看对某个用户生效的内容，并将策略保存在一个文件中",
+        "org-signatures": "每封邮件附带的签名和法律免责声明",
+        "org-templates": "所有用户都可选用的模板，以及用户可以保留哪些自己的模板",
+        "org-security": "关于与组织外部往来邮件的警告、钓鱼邮件举报、自动退出时间和外部连接",
+        "org-sharing": "共享邮箱中的标签、代理人以及恢复已删除项目",
+        "org-labels": "用户撰写时选择、并随邮件一起送达的密级标签，例如“内部”或“机密”",
+        "org-proofreading": "用户撰写时的拼写和语法检查：强制、关闭或由用户选择",
+        "org-team-mailboxes": "群组共享邮箱中的备注和分配",
+        "org-calendars": "所有用户都能看到的公司日历、忙闲共享以及日历中的外出状态",
+        "org-notices": "在所有应用中显示的公告，以及“已删除”和“垃圾邮件”保留邮件的时长",
+        "org-devices": "用户可以在设备上保存、打印或保留哪些内容",
+        "plugins": "为所有用户安装的插件，以及用户可以自行安装哪些插件",
+        "themes": "为所有用户安装的主题、默认设置以及用户可以选择的主题",
+        "marketplace": "来自扩展目录的插件和主题",
+        "version": "当前运行的版本和每小时的更新检查",
+        "license": "此 Loomix 的支持订阅(如有)",
+        "telemetry": "匿名的每日心跳信号，除非您开启，否则保持关闭",
+        "monitoring": "面向您自己工具的错误报告、指标、健康检查和链路追踪",
+        "logs": "谁在此面板中更改了什么，以及何时更改"
+      },
+      "sections": {
+        "settings": {
+          "general": "常规",
+          "login": "登录页",
+          "servers": "JMAP 服务器",
+          "wopi": "文档编辑",
+          "bimi": "品牌徽标",
+          "scheduling": "日程安排",
+          "sender-check": "发件人检查",
+          "logging": "日志记录",
+          "sync": "设置同步"
+        },
+        "auth": {
+          "oauth": "OAuth / OpenID Connect",
+          "sso": "单点登录",
+          "admin-access": "管理员访问",
+          "session": "会话与安全"
+        },
+        "branding": {
+          "scope": "范围",
+          "images": "图片与徽标",
+          "fonts": "字体",
+          "pwa": "Progressive Web App",
+          "company": "公司信息"
+        },
+        "policy": {
+          "features": "功能",
+          "push-relays": "推送中继",
+          "recipient-directory": "收件人目录",
+          "sidebar-apps": "默认侧边栏应用",
+          "restrictions": "锁定的设置",
+          "simulation": "策略模拟"
+        },
+        "organisation": {
+          "scopes": "域名与群组",
+          "effective": "生效策略",
+          "policy-file": "策略文件"
+        },
+        "org-signatures": {
+          "signature": "签名",
+          "details": "用户信息",
+          "disclaimer": "免责声明"
+        },
+        "org-templates": {
+          "library": "组织模板库",
+          "user-templates": "个人与团队模板",
+          "vacation-templates": "外出回复"
+        },
+        "org-security": {
+          "external": "外部邮件",
+          "phishing": "钓鱼邮件举报",
+          "sessions": "会话",
+          "third-party": "第三方流量"
+        },
+        "org-sharing": {
+          "shared-tags": "共享标签",
+          "delegates": "代理人",
+          "recovery": "恢复已删除项目"
+        },
+        "org-labels": {
+          "labels": "密级标签"
+        },
+        "org-proofreading": {
+          "proofreading": "校对"
+        },
+        "org-team-mailboxes": {
+          "team-mailboxes": "团队邮箱"
+        },
+        "org-calendars": {
+          "company-calendars": "公司日历",
+          "resources": "房间和资源",
+          "free-busy": "忙闲共享",
+          "out-of-office": "外出"
+        },
+        "org-notices": {
+          "announcement": "公告",
+          "retention": "已删除和垃圾邮件"
+        },
+        "org-devices": {
+          "devices": "下载、打印与通知",
+          "offline": "离线模式",
+          "registered": "已注册的设备"
+        },
+        "plugins": {
+          "policy": "面向用户的插件",
+          "approvals": "审批请求",
+          "installed": "已安装的插件"
+        },
+        "themes": {
+          "installed": "已安装的主题",
+          "policy": "主题策略",
+          "offered": "提供给用户的主题"
+        },
+        "version": {
+          "status": "状态",
+          "schedule": "计划",
+          "source": "来源"
+        },
+        "license": {
+          "licence": "许可证",
+          "users": "用户",
+          "sync": "每日同步",
+          "notices": "通知",
+          "support": "支持"
+        },
+        "telemetry": {
+          "status": "状态",
+          "accounts": "账户活动",
+          "endpoint": "端点",
+          "payload": "数据预览"
+        },
+        "monitoring": {
+          "errors": "错误报告",
+          "errors-today": "今日错误",
+          "metrics": "指标",
+          "health": "健康检查",
+          "tracing": "链路追踪"
+        }
+      }
+    },
+    "shell": {
+      "change_password": "更改密码",
+      "sign_out": "退出管理",
+      "no_results": "没有匹配项",
+      "read_only_title": "配置为只读",
+      "read_only_body": "已设置 ADMIN_CONFIG_READONLY，因此您可以在此查看设置，但无法保存更改。请改为在挂载的配置文件或环境中进行更改。",
+      "pending_approvals": "{count, plural, other {# 个插件等待审批}}",
+      "loading_panel": "正在加载管理面板…",
+      "auth_failed": "管理员身份验证失败",
+      "state_not_set": "未设置",
+      "state_password": "密码",
+      "state_none": "无",
+      "state_servers": "{count, plural, other {# 个服务器}}",
+      "state_waiting": "{count} 个待批准",
+      "state_expired": "已过期",
+      "state_days_left": "{count, plural, other {剩余 # 天}}",
+      "state_invalid": "无效",
+      "attention_jmap_title": "还没有人能登录",
+      "attention_jmap_body": "请在下方输入 JMAP 服务器 URL。这是你的 Stalwart 或其他 JMAP 服务器的地址。",
+      "state_up_to_date": "已是最新",
+      "state_update": "v{version} 可用",
+      "attention_session_secret": "SESSION_SECRET 未设置或正在使用默认值。会话不安全。",
+      "attention_admin_password": "ADMIN_PASSWORD 仍在环境变量中设置。哈希已安全存储，请将其删除。",
+      "licence_attention": "许可证:{parts}。不会关闭任何功能。",
+      "licence_expired": "已过期",
+      "licence_ends_in": "{count, plural, other {# 天后到期}}",
+      "licence_over": "{count, plural, other {超出许可 # 位用户}}",
+      "licence_sync_failed": "上次同步失败"
+    },
+    "common": {
+      "revert": "恢复默认值",
+      "source_env": "在环境中设置",
+      "source_admin": "在此面板中设置",
+      "on": "开",
+      "off": "关",
+      "unsaved_changes": "未保存的更改",
+      "discard": "放弃",
+      "save_changes": "保存更改"
+    },
+    "org": {
+      "applies_to": "适用于",
+      "everyone": "所有人",
+      "manage_scopes": "管理域名与群组",
+      "scope_note": "此处的更改仅适用于 {scope}。此范围未更改的设置来自“所有人”。",
+      "matches_nobody": "尚未匹配任何人",
+      "everyone_value": "所有人：",
+      "inherited_value": "来自“所有人”：",
+      "use_everyone": "使用“所有人”的值",
+      "lock": "锁定",
+      "hide": "隐藏",
+      "restriction_hidden": "已隐藏",
+      "restriction_locked": "已锁定",
+      "restriction_limited": "仅限 {values}",
+      "restriction_free": "由用户选择",
+      "loading": "正在加载",
+      "save": "保存",
+      "save_note": "用户将在 15 分钟内收到更改"
+    }
+  },
+  "shared_account_icon": {
+    "title": "更改图标或图片",
+    "preview_sidebar": "侧边栏预览",
+    "tab_icon": "图标",
+    "tab_image": "图片",
+    "background_color": "背景颜色",
+    "custom_color": "自定义颜色",
+    "choose_image": "选择图片",
+    "replace_image": "更换图片",
+    "image_hint": "PNG、JPEG、WebP、GIF 或 SVG（最大 10 MB）",
+    "image_invalid": "无法读取该图片。请选择 PNG、JPEG、WebP、GIF 或 SVG 文件。",
+    "image_too_large": "图片过大。请选择小于 10 MB 的文件。",
+    "loading_books": "正在加载通讯录…",
+    "no_email_address": "未找到此共享账户的电子邮件地址，因此无法保存为联系人。",
+    "no_writable_book": "没有可用于保存此联系人的可写通讯录。",
+    "personal_fallback_notice": "未找到可写的共享通讯录。此图标将保存到您的个人通讯录中，因此只有您自己可见。",
+    "saved_in_book": "将作为联系人保存在 {book} 中",
+    "save_in_label": "保存到通讯录",
+    "reset_to_initials": "重置为首字母",
+    "cancel": "取消",
+    "save": "保存",
+    "saving": "正在保存…",
+    "save_failed": "保存图标失败",
+    "remove_failed": "重置图标失败",
+    "toast_saved": "已保存共享账户图标",
+    "toast_removed": "已将共享账户图标重置为首字母"
   }
 }

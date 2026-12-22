@@ -7,10 +7,16 @@ import type { Editor } from "@tiptap/react";
 
 import { addParagraphSpacing, addTrailingParagraphBreaks } from "@/components/email/paragraph-breaks";
 import { buildSignatureBlock } from "@/components/email/signature-markers";
-import { parkRemoteResources, restoreRemoteResources, sanitizeComposerIslandHtml } from "@/lib/email-sanitization";
+import { sanitizeComposerIslandHtml } from "@/lib/email-sanitization";
+import { PARKED_PICTURE_CSS, parkRemoteResources, restoreRemoteResources } from "@/lib/email-external-resources";
 import { useSettingsStore } from "@/stores/settings-store";
 import { remoteContentHeldBackAnywhere } from "@/hooks/use-third-party-mode";
 import { remoteContentProxyBaseNow } from "@/hooks/use-remote-content-proxy";
+import { getStrictestDevices } from "@/lib/device-policy";
+import { usePolicyStore } from "@/stores/policy-store";
+import { useAuthStore } from "@/stores/auth-store";
+import { useAccountSubjects } from "@/lib/org/account-subjects";
+import { NO_SAVE_MEDIA_IMPORTANT_CSS } from "@/lib/device-frame";
 
 // Marker attribute that identifies the quoted-original wrapper in serialized
 // HTML, so parseHTML can recognise it on the way back in.
@@ -203,7 +209,30 @@ export const QuotedHtml = TiptapNode.create({
       };
       const readBack = () => (parks ? restoreRemoteResources(inner.innerHTML) : inner.innerHTML);
       render(node.attrs.html || "");
+      // "No downloads": the quote's pictures go out with the reply, but
+      // can't be saved or dragged out of the composer. The context menu and
+      // dragging are refused page-wide (DevicePolicyHost sees events from
+      // this shadow root); the page's CSS doesn't reach in here, so the
+      // drag and long-press rules go in with the quote. Like remote
+      // content, it follows the strictest account signed in: the draft
+      // doesn't say which account it quotes. Read again whenever the policy
+      // or the signed-in accounts change (a draft restored before the policy
+      // loaded), by this node view itself: no React render is involved.
+      const noSave = document.createElement("style");
+      const applyNoSave = () => {
+        const css = getStrictestDevices().noDownloads ? NO_SAVE_MEDIA_IMPORTANT_CSS : "";
+        if (noSave.textContent !== css) noSave.textContent = css;
+      };
+      applyNoSave();
+      const stopWatchingPolicy = [usePolicyStore, useAuthStore, useAccountSubjects].map((store) => store.subscribe(applyNoSave));
       shadow.appendChild(inner);
+      shadow.appendChild(noSave);
+      // Parked pictures are hidden, as the viewer hides blocked ones.
+      if (parks) {
+        const parkedPictures = document.createElement("style");
+        parkedPictures.textContent = PARKED_PICTURE_CSS;
+        shadow.appendChild(parkedPictures);
+      }
 
       // Track focus via focusin/focusout: inside a shadow root,
       // document.activeElement is retargeted to the host, so we can't rely on
@@ -265,6 +294,7 @@ export const QuotedHtml = TiptapNode.create({
         destroy: () => {
           cancelAnimationFrame(frame);
           inner.removeEventListener("input", syncBack);
+          for (const stop of stopWatchingPolicy) stop();
         },
       };
     };

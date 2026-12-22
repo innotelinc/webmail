@@ -1,4 +1,141 @@
 {
+  "policy_impact": {
+    "title": "Stima il numero di account interessati",
+    "description": "Inserisci un account per riga, seguito dagli indirizzi dei suoi gruppi. Separa gli indirizzi con spazi o virgole. Sono consentiti fino a 5.000 righe e 512 KiB di testo. Loomix analizza solo questo campione nel browser. Quando chiudi questa sezione, il campione viene cancellato.",
+    "sample": "Indirizzi degli account e dei gruppi",
+    "estimate": "Stima l’impatto",
+    "clear": "Cancella campione",
+    "cancel": "Annulla",
+    "failed": "Impossibile calcolare l’impatto. Controlla il campione e riprova.",
+    "limit": "Usa al massimo 5.000 righe e 512 KiB di testo.",
+    "duplicate": "Account duplicato alla riga {line}. Riunisci i suoi gruppi su una sola riga.",
+    "invalid": "Controlla gli indirizzi alla riga {line}. Ogni riga deve includere l’indirizzo di un account e può contenere fino a 4.096 caratteri.",
+    "empty": "Inserisci almeno un account.",
+    "result": "Le impostazioni effettive cambierebbero per {affected} dei {total} account del campione."
+  },
+  "guest_schedule": {
+    "loading": "Caricamento…",
+    "duration": "{minutes} min. Gli orari sono indicati nel fuso orario {zone}.",
+    "poll": "Sondaggio per fissare una riunione",
+    "closed": "Le votazioni sono chiuse.",
+    "unavailable": "Sondaggio non disponibile. Controlla l’invito o riprova più tardi.",
+    "deadline": "Termine per votare: {date}",
+    "saved": "Voto salvato. Puoi modificarlo fino alla chiusura delle votazioni.",
+    "failed": "Impossibile salvare il voto. Controlla se il sondaggio è ancora aperto.",
+    "yes": "Disponibile",
+    "prefer": "Preferito",
+    "no": "Non disponibile",
+    "save": "Salva voto",
+    "booking": "Richiesta di appuntamento",
+    "inactive": "Questa richiesta non è più attiva. Usa il link originale o contatta l’organizzatore.",
+    "limit": "Limite di richieste raggiunto. Riprova più tardi.",
+    "conflict": "L’orario o la richiesta sono cambiati. Aggiorna la pagina per vedere le opzioni attuali.",
+    "invalid": "Controlla l’indirizzo email e l’orario.",
+    "paused": "Pagina o richiesta non disponibile. Conserva questo link e chiedi all’organizzatore di aggiornare le sue pagine di prenotazione.",
+    "withdrawn": "Richiesta ritirata.",
+    "offline": "Impossibile caricare la richiesta. Controlla il link e riprova.",
+    "approved": "Approvata dall’organizzatore",
+    "pending": "In attesa di approvazione",
+    "receipt": "Salva l’indirizzo di questa pagina privata per controllare la richiesta. Chiunque abbia il link può gestire una richiesta in sospeso.",
+    "wait": "Attendi l’invito del calendario. Per modificare o annullare l’appuntamento, rispondi all’invito.",
+    "another": "Scegli un altro orario",
+    "choose": "Scegli l’orario da richiedere",
+    "email": "Indirizzo email per ricevere l’invito",
+    "approval": "L’organizzatore deve approvare la richiesta prima di inviarti un invito.",
+    "change": "Modifica richiesta",
+    "request": "Richiedi appuntamento",
+    "empty": "Nessun altro orario disponibile.",
+    "confirm": "Conferma il ritiro",
+    "withdraw": "Ritira richiesta",
+    "refresh": "Aggiorna"
+  },
+  "booking_pages": {
+    "title": "Pagine di prenotazione",
+    "turn_on": "Attiva le pagine di prenotazione",
+    "error_times": "Controlla gli orari. Ognuno deve essere unico, dopo il preavviso minimo ed entro un anno.",
+    "error_changed": "Questa richiesta o pagina è cambiata. Aggiorna prima di continuare.",
+    "error_unavailable": "Pagine di prenotazione non disponibili. Controlla l’account e la connessione.",
+    "error_failed": "Impossibile salvare o caricare le pagine di prenotazione. Riprova.",
+    "busy": "Il tuo calendario è occupato in questo orario. Risolvi il conflitto prima di approvare.",
+    "no_conflict": "Nessun conflitto segnalato. L’approvazione aggiorna la pagina dell’ospite. Crea l’invito separatamente.",
+    "availability_unknown": "Disponibilità non accessibile. Controlla il calendario manualmente prima di confermare l’approvazione.",
+    "appointment_type": "Tipo di appuntamento",
+    "location": "Luogo pubblico",
+    "time_zone": "Fuso orario",
+    "duration": "Durata in minuti",
+    "buffer": "Margine in minuti per lato (entrambi gli appuntamenti aggiungono il proprio margine)",
+    "notice": "Preavviso minimo in minuti",
+    "advance": "Giorni di anticipo offerti",
+    "start": "Inizio {number}",
+    "add_time": "Aggiungi orario",
+    "remove_time": "Rimuovi l’ultimo orario",
+    "publish_note": "Chiunque abbia il link vede tipo di appuntamento, luogo e orari offerti e può inviare un indirizzo email non verificato. Le richieste richiedono la tua approvazione. La pubblicazione non controlla né riserva nulla nel calendario.",
+    "back": "Indietro",
+    "publish": "Pubblica pagina",
+    "new": "Nuova pagina di prenotazione",
+    "refresh": "Aggiorna",
+    "refresh_note": "Aggiorna le pagine almeno ogni 30 giorni per continuare ad accettare richieste. Anche le modifiche alle regole di accesso al calendario possono sospendere i link degli ospiti fino all’aggiornamento.",
+    "empty": "Ancora nessuna pagina. Pubblica orari precisi che gli ospiti possono richiedere.",
+    "limit": "Elimina una pagina sospesa per crearne un’altra. Il limite è di dieci pagine.",
+    "page_paused": "{title} (sospesa)",
+    "page_published": "{title} (pubblicata)",
+    "page_details": "{minutes} min, {zone}. Richieste: {count}",
+    "public_link": "Link pubblico",
+    "resume": "Riprendi",
+    "pause": "Sospendi le richieste",
+    "confirm_delete": "Conferma eliminazione",
+    "delete": "Elimina pagina",
+    "request_pending": "{email} (in attesa di approvazione)",
+    "request_approved": "{email} (approvata)",
+    "past": "Appuntamento passato",
+    "confirm_approval": "Conferma approvazione",
+    "approve": "Controlla e approva",
+    "create_invitation": "Crea invito",
+    "confirm_removal": "Conferma rimozione",
+    "remove": "Rimuovi richiesta",
+    "remove_note": "L’orario potrebbe tornare disponibile. Avvisa l’ospite e annulla separatamente ogni invito di calendario.",
+    "loading": "Caricamento…"
+  },
+  "meeting_polls": {
+    "title": "Sondaggi per riunioni",
+    "turn_on": "Attiva i sondaggi per riunioni",
+    "error_search": "Inserisci ospiti, durata e una scadenza di voto futura prima di cercare.",
+    "rate_limited": "Limite di verifiche della disponibilità raggiunto. Riprova più tardi.",
+    "availability_unavailable": "Disponibilità non accessibile.",
+    "no_times": "Nessun orario trovato nei prossimi dieci giorni lavorativi.",
+    "not_checked": "Disponibilità sconosciuta per {emails}",
+    "check_again": "Ricontrolla la disponibilità prima di inviare gli inviti.",
+    "check_failed": "Impossibile verificare la disponibilità. Inserisci gli orari a mano.",
+    "error_invalid": "Scegli orari futuri distinti entro un anno, una scadenza prima della prima opzione e fino a 50 indirizzi diversi.",
+    "error_conflict": "Controlla lo stato del sondaggio e il limite di 25 sondaggi. Aggiorna per vedere le modifiche.",
+    "error_unavailable": "Sondaggi non disponibili. Controlla l’account e la connessione.",
+    "error_failed": "Sondaggi non disponibili. Riprova.",
+    "meeting_title": "Titolo della riunione",
+    "guests": "Indirizzi email degli ospiti, separati da virgole",
+    "deadline": "Scadenza del voto",
+    "suggest": "Suggerisci orari dopo la scadenza",
+    "option": "Opzione {number}",
+    "create_note": "Dopo la creazione condividi in privato il link di voto di ogni ospite. Chiunque abbia quel link può cambiarne il voto. Nel calendario non viene riservato nulla.",
+    "create": "Crea sondaggio",
+    "new": "Nuovo sondaggio",
+    "limit": "Elimina un sondaggio chiuso o annullato per crearne un altro. Il limite è di 25 sondaggi.",
+    "refresh_note": "Aggiorna i sondaggi almeno ogni 30 giorni per tenere aperto il voto. Anche le modifiche alle regole di accesso al calendario possono sospendere i link degli ospiti fino all’aggiornamento.",
+    "empty": "Ancora nessun sondaggio. Chiedi agli ospiti quali orari vanno bene.",
+    "poll_open": "{title} (aperto)",
+    "poll_expired": "{title} (scaduto)",
+    "poll_closed": "{title} (chiuso)",
+    "poll_cancelled": "{title} (annullato)",
+    "details": "{minutes} min, {zone}. Scadenza {deadline}. Voti: {voted} su {total}",
+    "option_counts": "Disponibili: {available}, preferiti: {preferred}",
+    "create_event_for": "Crea evento il {time}",
+    "create_event": "Crea evento",
+    "link_note": "Invia ogni link solo al suo ospite. Chiunque lo abbia può votare al suo posto.",
+    "close": "Chiudi il voto",
+    "cancel": "Annulla sondaggio",
+    "delete": "Elimina sondaggio",
+    "confirm_close": "Conferma chiusura",
+    "confirm_cancel": "Conferma annullamento"
+  },
   "meta_description": "Webmail self-hosted per posta, calendario, contatti e file, basato su JMAP",
   "login": {
     "title": "Webmail",
@@ -26,7 +163,8 @@
       "oauth_issuer_mismatch": "L'accesso con questo provider non è configurato correttamente. L'amministratore deve impostarne l'indirizzo dell'emittente (issuer).",
       "token_exchange_failed": "Password e codice sono stati accettati, ma il server di posta ha rifiutato di avviare una sessione per questa app. Chiedi all'amministratore di controllare le impostazioni del client OAuth.",
       "login_refused": "Il server di posta ha rifiutato questo accesso prima di controllare il codice. Chiedi all'amministratore di controllare le impostazioni del client OAuth.",
-      "primary_sign_in_required": "Accedi prima al tuo account principale. Questo server si può aggiungere solo come account aggiuntivo."
+      "primary_sign_in_required": "Accedi prima al tuo account principale. Questo server si può aggiungere solo come account aggiuntivo.",
+      "server_too_old": "Loomix richiede Stalwart 1.0.3 o successivo. Aggiorna Stalwart, oppure usa Loomix 1.22 fino ad allora."
     },
     "show_password": "Mostra password",
     "hide_password": "Nascondi password",
@@ -50,19 +188,7 @@
     "or": "o",
     "sign_in_sso": "Accedi con SSO",
     "add_account_title": "Aggiungi account",
-    "add_account_subtitle": "Accedi con un altro account",
     "subtitle": "Accedi al tuo account",
-    "version": {
-      "details": "Dettagli versione",
-      "version_line": "Versione: {value}",
-      "build_line": "Build: {value}",
-      "latest_line": "Ultima: {value}",
-      "copy": "Copia informazioni sulla versione",
-      "security_update": "Aggiornamento di sicurezza disponibile",
-      "unsupported": "Versione non più supportata",
-      "new_version": "Nuova versione disponibile",
-      "release_notes": "Note di rilascio"
-    },
     "cancel": "Annulla",
     "website": "Sito web",
     "imprint": "Note legali",
@@ -118,13 +244,6 @@
     "reason_max": "Sei stato disconnesso perché la sessione ha raggiunto la durata massima di {hours, plural, one {# ora} other {# ore}}.",
     "drafts_not_saved": "Non è stato possibile salvare come bozze uno o più messaggi aperti.",
     "seconds_left": "{seconds, plural, one {Manca # secondo} other {Mancano # secondi}}"
-  },
-  "totp_reauth": {
-    "title": "Sessione scaduta",
-    "description": "Il codice a due fattori è cambiato. Inserisci un nuovo codice dall'app di autenticazione per continuare.",
-    "oauth_hint": "Per non ricevere più questa richiesta, chiedi all'amministratore di attivare l'accesso con OAuth (l'OAuth integrato di Stalwart o un provider di identità esterno).",
-    "code_label": "Codice di autenticazione",
-    "verify": "Verifica"
   },
   "ux_p3_words": {
     "appearance_description": "Cambia l'aspetto di {appName}.",
@@ -236,6 +355,8 @@
     "mail": "Posta",
     "nav_label": "Navigazione",
     "add_app": "App",
+    "more_apps": "Altro",
+    "more_apps_marked": "Altro, con nuovi elementi",
     "shared": "Condiviso",
     "shared_account_hidden": "Nascosto dalla barra laterale. Puoi mostrarlo di nuovo in Impostazioni › Layout.",
     "notifications_muted": "Notifiche disattivate",
@@ -355,8 +476,6 @@
     "show_popular": "Popolari",
     "show_all": "Tutte",
     "no_icons_found": "Nessuna icona trovata",
-    "inline_badge": "Integrato",
-    "tab_badge": "Scheda",
     "show_on_mobile": "Mostra su mobile"
   },
   "email_list": {
@@ -409,7 +528,6 @@
     "conversations_count_simple": "{count} conversazioni",
     "no_conversations": "Nessuna conversazione",
     "loading_more": "Caricamento altri messaggi...",
-    "no_more_emails": "Nessun altro messaggio da caricare",
     "batch_actions": {
       "select": "Seleziona e-mail",
       "select_row": "Seleziona {sender}: {subject}",
@@ -418,8 +536,6 @@
       "mark_read": "Segna come letto",
       "mark_unread": "Segna come non letto",
       "delete": "Elimina",
-      "delete_confirm_title": "Eliminare queste e-mail?",
-      "delete_confirm_message": "Sei sicuro di voler eliminare {count, plural, one {1 e-mail} other {# e-mail}}?",
       "clear_selection": "Cancella selezione",
       "more": "Altre azioni per la selezione"
     },
@@ -458,14 +574,6 @@
     "reschedule_send": "Riprogramma",
     "cancel_and_edit": "Annulla e modifica",
     "cancel_and_compose_again": "Annulla e componi di nuovo",
-    "confirm_remove": {
-      "delete_title": "{count, plural, one {Eliminare questa email?} other {Eliminare # email?}}",
-      "delete_message": "{count, plural, one {Verrà spostata nel cestino.} other {Verranno spostate nel cestino.}}",
-      "archive_title": "{count, plural, one {Archiviare questa email?} other {Archiviare # email?}}",
-      "archive_message": "{count, plural, one {Verrà spostata nel tuo archivio.} other {Verranno spostate nel tuo archivio.}}",
-      "delete": "Elimina",
-      "archive": "Archivia"
-    },
     "status": {
       "folder_loaded": "{folder}: {count, plural, =0 {nessun messaggio} one {# messaggio} other {# messaggi}}",
       "search_results": "{count, plural, =0 {Nessun risultato} one {# risultato} other {# risultati}}"
@@ -479,6 +587,10 @@
       "next": "Pagina successiva",
       "position": "{more, select, yes {Pagina {page} di {pages} o più} other {Pagina {page} di {pages}}}"
     }
+  },
+  "category_tab_strip": {
+    "earlier": "Categorie precedenti",
+    "later": "Altre categorie"
   },
   "mail_list_extra": {
     "selected_conversations": "{count, plural, one {# conversazione selezionata} other {# conversazioni selezionate}}",
@@ -532,10 +644,13 @@
     "save_pending": "Non ancora salvato. Loomix riproverà quando il server risponde."
   },
   "email_viewer": {
+    "copy_link_address": "Copia indirizzo link",
     "read_receipt": {
       "prompt": "Il mittente richiede una conferma di lettura:",
+      "label": "Conferma di lettura",
       "send": "Invia conferma",
       "ignore": "Ignora",
+      "requested_by": "Richiesta da {address}",
       "sent": "Conferma di lettura inviata.",
       "send_failed": "Impossibile inviare la conferma di lettura",
       "mdn_subject": "Letto: {subject}",
@@ -568,6 +683,7 @@
     "read": "Letto",
     "move": "Sposta",
     "print": "Stampa",
+    "print_all": "Stampa tutto",
     "view_source": "Visualizza sorgente",
     "fullscreen": "Schermo intero",
     "exit_fullscreen": "Esci da schermo intero",
@@ -578,6 +694,28 @@
     "keyboard_shortcuts": "Scorciatoie da tastiera",
     "email_source": "Sorgente del messaggio",
     "draft_banner": "Questo messaggio è una bozza",
+    "own_response": {
+      "replied_on": "Hai risposto a questo messaggio il {date}.",
+      "replied": "Hai risposto a questo messaggio.",
+      "forwarded_on": "Hai inoltrato questo messaggio il {date}.",
+      "forwarded": "Hai inoltrato questo messaggio."
+    },
+    "license_activation": {
+      "label": "Licenza Loomix",
+      "prompt": "File di licenza Loomix allegato.",
+      "details": "{customer} · {plan}",
+      "replaces_current": "Sostituisce la licenza attualmente installata su questo server.",
+      "activate": "Attiva licenza",
+      "replace": "Sostituisci licenza",
+      "activated": "Licenza Loomix attivata su questo server.",
+      "already_active": "Questa licenza Loomix è attiva su questo server.",
+      "newer_active": "Su questo server è già attiva una versione più recente di questa licenza Loomix.",
+      "sign_in_prompt": "File di licenza Loomix allegato. Accedi al pannello di amministrazione per attivarla su questo server.",
+      "open_admin": "Apri impostazioni licenza",
+      "sign_in_admin": "Accedi ad Amministrazione",
+      "read_failed": "Impossibile leggere il file di licenza.",
+      "activate_failed": "Impossibile attivare la licenza."
+    },
     "edit_draft": "Modifica",
     "copy_source": "Copia negli appunti",
     "source_loading": "Caricamento del sorgente",
@@ -593,6 +731,7 @@
     "download": "Scarica",
     "download_all": "Scarica tutto",
     "download_all_partial": "{count, plural, one {# allegato è stato omesso dallo ZIP.} other {# allegati sono stati omessi dallo ZIP.}}",
+    "downloading": "Download in corso...",
     "from": "Da",
     "to": "A",
     "cc": "CC",
@@ -602,6 +741,7 @@
     "show_details": "Mostra dettagli",
     "hide_details": "Nascondi dettagli",
     "external_content_warning": "Le immagini e i contenuti esterni sono stati bloccati",
+    "external_content_label": "Contenuti esterni",
     "load_external_content": "Carica immagini",
     "trust_sender": "Considera sempre attendibile questo mittente",
     "sender_check": {
@@ -960,6 +1100,8 @@
     "plugin_panel_hide": "Nascondi il pannello del plugin",
     "plugin_panel": "Pannello del plugin",
     "copy": "Copia",
+    "quick_reply_saved_to_drafts": "Non inviato. Salvato nelle bozze.",
+    "quick_reply_copy_in_drafts": "Una copia è nelle bozze.",
     "contact_added": "Contatto aggiunto",
     "save_to_files": {
       "title": "Salva in File",
@@ -1036,11 +1178,39 @@
     "show": "Mostra"
   },
   "mail_p3_actions": {
-    "move_to_inbox": "Sposta in Posta in arrivo",
+    "move_to_inbox": "Sposta in Posta in arrivo"
+  },
+  "remove_questions": {
+    "delete_title": "{count, plural, one {Eliminare questa email?} other {Eliminare # email?}}",
+    "delete_message": "{count, plural, one {Verrà spostata nel cestino.} other {Verranno spostate nel cestino.}}",
+    "delete_conversation_title": "Eliminare questa conversazione?",
+    "delete_conversation_message": "I suoi messaggi verranno spostati nel cestino.",
+    "includes_sent": "{count, plural, one {Comprende un messaggio che hai inviato.} other {Comprende # messaggi che hai inviato.}}",
+    "archive_title": "{count, plural, one {Archiviare questa email?} other {Archiviare # email?}}",
+    "archive_message": "{count, plural, one {Verrà spostata nel tuo archivio.} other {Verranno spostate nel tuo archivio.}}",
+    "archive_conversation_title": "Archiviare questa conversazione?",
+    "archive_conversation_message": "I suoi messaggi verranno spostati nel tuo archivio.",
+    "delete": "Elimina",
+    "archive": "Archivia",
+    "delete_confirm_title": "Eliminare queste e-mail?",
+    "delete_confirm_message": "Sei sicuro di voler eliminare {count, plural, one {1 e-mail} other {# e-mail}}?",
     "delete_forever_title": "Eliminare per sempre questo messaggio?",
     "delete_forever_batch_title": "{count, plural, one {Eliminare per sempre questo messaggio?} other {Eliminare per sempre questi # messaggi?}}",
     "delete_forever_message": "Non potrai recuperarlo.",
-    "delete_forever_batch_message": "{count, plural, one {Non potrai recuperarlo.} other {Non potrai recuperarli.}}"
+    "delete_forever_batch_message": "{count, plural, one {Non potrai recuperarlo.} other {Non potrai recuperarli.}}",
+    "delete_conversation_forever_title": "Eliminare definitivamente questa conversazione?",
+    "delete_conversation_forever_message": "{count, plural, one {Non potrai recuperarne il messaggio.} other {Non potrai recuperarne i # messaggi.}}",
+    "delete_mixed_message": "{forever, plural, one {# messaggio verrà eliminato definitivamente} other {# messaggi verranno eliminati definitivamente}}, {trash, plural, one {# verrà spostato nel cestino} other {# verranno spostati nel cestino}}.",
+    "leave_line": "{count, plural, one {Esce da {folder} e resta nella sua altra cartella.} other {# messaggi escono da {folder} e restano nelle loro altre cartelle.}}",
+    "leave_title": "Rimuovere da {folder}?",
+    "remove": "Rimuovi",
+    "delete_conversations_title": "{count, plural, one {Eliminare questa conversazione?} other {Eliminare # conversazioni?}}",
+    "delete_conversations_message": "{count, plural, one {I suoi messaggi verranno spostati nel cestino.} other {I loro messaggi verranno spostati nel cestino.}}",
+    "delete_conversations_confirm_message": "Vuoi davvero eliminare {count, plural, one {1 conversazione} other {# conversazioni}}?",
+    "delete_conversations_forever_title": "{count, plural, one {Eliminare definitivamente questa conversazione?} other {Eliminare definitivamente queste # conversazioni?}}",
+    "delete_mixed_forever_leave": "{forever, plural, one {# messaggio verrà eliminato definitivamente} other {# messaggi verranno eliminati definitivamente}}, {leave, plural, one {# lascia {folder} e rimane nella sua altra cartella} other {# lasciano {folder} e rimangono nelle altre cartelle}}.",
+    "delete_mixed_trash_leave": "{trash, plural, one {# messaggio verrà spostato nel cestino} other {# messaggi verranno spostati nel cestino}}, {leave, plural, one {# lascia {folder} e rimane nella sua altra cartella} other {# lasciano {folder} e rimangono nelle altre cartelle}}.",
+    "delete_mixed_all": "{forever, plural, one {# messaggio verrà eliminato definitivamente} other {# messaggi verranno eliminati definitivamente}}, {trash, plural, one {# spostato nel cestino} other {# spostati nel cestino}}, {leave, plural, one {# lascia {folder} e rimane nella sua altra cartella} other {# lasciano {folder} e rimangono nelle altre cartelle}}."
   },
   "external_mail": {
     "sender_label": "Esterno",
@@ -1079,6 +1249,7 @@
     "pick_required": "Scegli una classificazione",
     "required_hint": "La tua organizzazione richiede una classificazione.",
     "required_toast": "Scegli una classificazione prima di inviare.",
+    "encryption_required": "Questa etichetta richiede la cifratura. Attiva la cifratura S/MIME o OpenPGP durante la composizione.",
     "quick_reply_needs_label": "Questa risposta richiede una classificazione. Sceglila qui, poi invia.",
     "forward_needs_label": "È richiesta una classificazione. Inoltra il messaggio dall'editor.",
     "received_hint": "Impostata dal programma di posta del mittente. Chiunque può impostare una classificazione, quindi non prova nulla."
@@ -1125,6 +1296,7 @@
     "to_placeholder": "Indirizzi email dei destinatari",
     "cc_placeholder": "Destinatari in copia",
     "bcc_placeholder": "Destinatari in copia nascosta",
+    "domain_typo_hint": "Forse intendevi {address}?",
     "subject_placeholder": "Oggetto",
     "cc_label": "Cc:",
     "bcc_label": "Ccn:",
@@ -1160,6 +1332,8 @@
     "attach_from_device": "Carica da questo dispositivo",
     "templates_menu": "Modelli",
     "insert_template": "Inserisci modello…",
+    "signature": "Firma",
+    "insert_signature": "Inserisci firma",
     "options": "Opzioni",
     "tags": "Etichette",
     "option_plain_text": "Testo semplice",
@@ -1193,6 +1367,7 @@
     "attachment_too_large": "\"{name}\" supera la dimensione consentita dal server ({max} per file)",
     "attachments_total_too_large": "Gli allegati supererebbero il limite del server di {max} per messaggio",
     "send_failed": "Invio dell'e-mail non riuscito",
+    "send_changed_while_sending": "Il messaggio è cambiato durante l'invio. Controllalo e invialo di nuovo.",
     "smime_sign_on": "Firma S/MIME attivata",
     "smime_sign_off": "Firma S/MIME disattivata",
     "smime_encrypt_on": "Cifratura S/MIME attivata",
@@ -1241,7 +1416,19 @@
       "back": "Torna alla modifica"
     },
     "placeholder_words": {
-      "before": ["il tuo", "la tua", "i tuoi", "le tue", "il suo", "la sua", "inserisci", "inserire", "aggiungi", "aggiungere", "indica"],
+      "before": [
+        "il tuo",
+        "la tua",
+        "i tuoi",
+        "le tue",
+        "il suo",
+        "la sua",
+        "inserisci",
+        "inserire",
+        "aggiungi",
+        "aggiungere",
+        "indica"
+      ],
       "after": [],
       "unfinished": []
     },
@@ -1302,6 +1489,7 @@
       "link_address": "Indirizzo del link",
       "link_text": "Testo",
       "link_invalid": "L'indirizzo non può contenere spazi",
+      "link_unsupported": "Questo indirizzo non può essere un link. Per un file o una cartella di rete, scrivi il percorso come testo.",
       "table": "Tabella",
       "format_painter": "Copia formattazione",
       "clear_formatting": "Cancella formattazione",
@@ -1404,7 +1592,6 @@
   "compose_dock": {
     "open_draft": "Apri",
     "reply_type": "Tipo di risposta: {kind}",
-    "resize_reply": "Ridimensiona la risposta",
     "fields_menu": "Altri campi"
   },
   "confirm_dialog": {
@@ -1458,6 +1645,16 @@
     "source_copied": "Sorgente copiata negli appunti",
     "error_sending": "Impossibile inviare il messaggio",
     "error_deleting": "Impossibile eliminare il messaggio",
+    "some_not_deleted": "{count, plural, one {Non è stato possibile eliminare # messaggio} other {Non è stato possibile eliminare # messaggi}}",
+    "deleted_mixed": "{forever, plural, one {# messaggio eliminato definitivamente} other {# messaggi eliminati definitivamente}}, {trash, plural, one {# spostato nel cestino} other {# spostati nel cestino}}",
+    "server_said": "Il server ha risposto: {reason}",
+    "delete_refused": "Il server ha rifiutato di eliminarli senza indicare il motivo.",
+    "delete_trash_missing": "Uno degli account non ha una cartella Cestino.",
+    "spam_own_copies": "{count, plural, one {Non segnalato come spam: questo messaggio l'hai inviato tu.} other {Non segnalati come spam: questi messaggi li hai inviati tu.}}",
+    "row_only_drafts": "{count, plural, one {Nessuna modifica: è una bozza. Apri Bozze per modificarla.} other {Nessuna modifica: sono bozze. Apri Bozze per modificarle.}}",
+    "archive_own_copies": "{count, plural, one {Non archiviato: questo messaggio l'hai inviato tu e resta in Inviati.} other {Non archiviati: questi messaggi li hai inviati tu e restano in Inviati.}}",
+    "left_folder": "{count, plural, one {Rimosso da {folder}. Resta nella sua altra cartella.} other {# rimossi da {folder}. Restano nelle loro altre cartelle.}}",
+    "plugin_stopped_action": "Un plugin ha interrotto questa azione.",
     "error_loading": "Impossibile caricare i messaggi",
     "new_email": "Nuovo messaggio",
     "new_email_from": "Da {sender}",
@@ -1479,15 +1676,6 @@
     "email_tagged": "Email etichettata",
     "emails_tagged": "{count} email etichettate",
     "tag_failed": "Etichettatura fallita",
-    "identity_created": "Identità creata",
-    "identity_updated": "Identità aggiornata",
-    "identity_deleted": "Identità eliminata",
-    "identity_set_primary": "Identità principale aggiornata",
-    "identity_create_failed": "Impossibile creare l'identità: {error}",
-    "identity_update_failed": "Impossibile aggiornare l'identità: {error}",
-    "identity_delete_failed": "Impossibile eliminare l'identità: {error}",
-    "identity_unauthorized": "Non sei autorizzato a inviare da questo indirizzo email",
-    "identity_not_found": "Identità non trovata",
     "vacation_saved": "Impostazioni di assenza salvate",
     "vacation_save_failed": "Impossibile salvare le impostazioni di assenza",
     "filters_saved": "Filtri salvati",
@@ -1518,7 +1706,10 @@
     "emails_marked_unread": "{count, plural, one {# email segnata come non letta} other {# email segnate come non lette}}",
     "tag_removed": "Etichetta rimossa",
     "tag_removed_count": "{count, plural, one {Etichetta rimossa da # email} other {Etichetta rimossa da # email}}",
-    "new_mail_count": "{count, plural, one {# nuovo messaggio} other {# nuovi messaggi}}"
+    "new_mail_count": "{count, plural, one {# nuovo messaggio} other {# nuovi messaggi}}",
+    "deleted_mixed_forever_leave": "{forever, plural, one {# messaggio eliminato definitivamente} other {# messaggi eliminati definitivamente}}, {leave, plural, one {# rimosso da {folder}} other {# rimossi da {folder}}}",
+    "deleted_mixed_trash_leave": "{trash, plural, one {# messaggio spostato nel cestino} other {# messaggi spostati nel cestino}}, {leave, plural, one {# rimosso da {folder}} other {# rimossi da {folder}}}",
+    "deleted_mixed_all": "{forever, plural, one {# messaggio eliminato definitivamente} other {# messaggi eliminati definitivamente}}, {trash, plural, one {# spostato nel cestino} other {# spostati nel cestino}}, {leave, plural, one {# rimosso da {folder}} other {# rimossi da {folder}}}"
   },
   "org_notice": {
     "label": "Avviso",
@@ -1564,8 +1755,7 @@
     "edit_as_html": "Modifica come HTML",
     "edit_formatted": "Torna all'editor con formattazione",
     "html_source_label": "Firma in HTML",
-    "signature_size": "{bytes} di {max} byte usati",
-    "signature_too_long": "Troppo lunga per il server ({bytes} di {max} byte). Accorciala."
+    "signature_refused": "Il server non ha accettato una firma così lunga ({bytes} byte). Accorciala."
   },
   "retention_notice": {
     "line": "I messaggi qui vengono eliminati {count, plural, one {# giorno} other {# giorni}} dopo essere stati spostati qui."
@@ -1810,15 +2000,7 @@
         "description": "Nascondi il selettore account nella parte superiore della barra laterale delle cartelle. Puoi comunque cambiare account dalla barra di navigazione inferiore."
       },
       "sidebar_account_switcher": {
-        "label": "Selettore account in cima alla barra laterale",
-        "description": "Mostra il selettore account sopra le cartelle e il pulsante rotondo Scrivi sull'elenco dei messaggi. Disattivalo per mettere invece Scrivi sopra le cartelle."
-      },
-      "compose_placement": {
-        "label": "Pulsante Scrivi",
-        "description": "Dove si trova il pulsante Scrivi su un computer. Sul telefono è sempre sopra l'elenco dei messaggi.",
-        "floating": "Sopra l'elenco dei messaggi",
-        "sidebar": "In cima alla barra delle cartelle",
-        "rail": "In cima alla barra di navigazione"
+        "label": "Selettore account in cima alla barra laterale"
       },
       "show_rail_account_list": {
         "label": "Mostra avatar account nella barra di navigazione",
@@ -1973,17 +2155,17 @@
         "relax": "Rilassante"
       },
       "push_all": {
-          "title": "Tutti gli account",
-          "description": "Attiva o disattiva le notifiche per più account in una volta sola. Una sola iscrizione del browser li serve tutti.",
-          "select_all": "Seleziona tutti gli account collegati",
-          "state_on": "notifiche attive",
-          "state_off": "notifiche non attive",
-          "enable_selected": "Attiva per i selezionati",
-          "disable_selected": "Disattiva per i selezionati",
-          "result_enabled": "Notifiche attivate per {count} account.",
-          "result_partial": "Attivate per {enabled} account; {failed} non è stato possibile attivarle.",
-          "result_disabled": "Notifiche disattivate per {count} account."
-        },
+        "title": "Tutti gli account",
+        "description": "Attiva o disattiva le notifiche per più account in una volta sola. Una sola iscrizione del browser li serve tutti.",
+        "select_all": "Seleziona tutti gli account collegati",
+        "state_on": "notifiche attive",
+        "state_off": "notifiche non attive",
+        "enable_selected": "Attiva per i selezionati",
+        "disable_selected": "Disattiva per i selezionati",
+        "result_enabled": "Notifiche attivate per {count} account.",
+        "result_partial": "Attivate per {enabled} account; {failed} non è stato possibile attivarle.",
+        "result_disabled": "Notifiche disattivate per {count} account."
+      },
       "sound_selection": {
         "title": "Suono",
         "description": "Scegli quale suono riprodurre per le notifiche",
@@ -2051,6 +2233,7 @@
         "error_not_granted": "Le notifiche non sono state consentite, quindi le notifiche push restano disattivate.",
         "error_verification_timeout": "Il server di posta non ha confermato questo dispositivo in tempo, quindi le notifiche push restano disattivate. Riprova tra un minuto.",
         "error_relay": "Il relay delle notifiche non è raggiungibile in questo momento, quindi le notifiche push restano disattivate. Riprova più tardi.",
+        "error_push_service": "Questo browser non è riuscito a raggiungere il proprio servizio push, quindi il push resta disattivato. In Brave, attiva \"Use Google services for push messaging\" in Privacy e sicurezza, poi riavvia il browser. Altrimenti, verifica che una VPN, un firewall o un blocco contenuti non lo stia bloccando, oppure usa un altro browser.",
         "error_teardown": "Le notifiche push sono disattivate in questo browser, ma il server di posta o il relay non erano raggiungibili. Potrebbero arrivare notifiche ancora per qualche giorno. Per fermarle prima, quando torni online attiva le impostazioni avanzate e revoca questo dispositivo in Dispositivi registrati."
       }
     },
@@ -2108,14 +2291,14 @@
         "unread_first": "Prima i non letti"
       },
       "unread_section_size": {
-        "label": "Messaggi non letti mostrati",
-        "description": "Quanti dei messaggi non letti più recenti mostra la sezione \"Prima i non letti\"",
         "5": "5 messaggi",
         "10": "10 messaggi",
         "15": "15 messaggi",
         "20": "20 messaggi",
         "25": "25 messaggi",
-        "50": "50 messaggi"
+        "50": "50 messaggi",
+        "label": "Messaggi non letti mostrati",
+        "description": "Quanti dei messaggi non letti più recenti mostra la sezione \"Prima i non letti\""
       },
       "clear_search_on_folder_change": {
         "label": "Cancella la ricerca quando cambi cartella",
@@ -2211,7 +2394,7 @@
       },
       "reply_under_message": {
         "label": "Risposte sotto il messaggio",
-        "description": "Una risposta o un inoltro si apre sotto il suo messaggio, che resta leggibile sopra. Se disattivato, occupa l'intero pannello di lettura, come un nuovo messaggio."
+        "description": "Una risposta o un inoltro si apre sotto il suo messaggio, che si riduce a una riga sopra. Se disattivato, occupa l'intero pannello di lettura, come un nuovo messaggio."
       },
       "quick_reply": {
         "label": "Risposta rapida",
@@ -2251,6 +2434,7 @@
         "label": "Delimitatore firma",
         "description": "Anteporre alla firma la riga di delimitazione standard \"-- \" (RFC 3676). Disattiva se preferisci passare direttamente dal messaggio alla firma."
       },
+      "allow_sub_addressing": "Consenti di aggiungere un tag come +tag all’indirizzo del mittente durante la composizione.",
       "sub_address_delimiter": {
         "label": "Delimitatore sub-indirizzo",
         "description": "Carattere che separa il tuo nome utente dall'etichetta del sub-indirizzo. Usa il delimitatore configurato sul tuo server di posta (es. utente{delimiter}tag@dominio.com).",
@@ -2292,6 +2476,14 @@
       "always_light_mode": {
         "label": "Mostra sempre le email in modalità chiara",
         "description": "Mostra le email, e il testo che scrivi, su sfondo chiaro anche quando l'app è in modalità scura"
+      },
+      "always_collapse_quotes": {
+        "label": "Comprimi sempre il testo citato",
+        "description": "Nasconde il testo citato dietro •••, anche quando è seguito da una risposta o da una firma. Se disattivato, viene compressa solo una citazione alla fine del messaggio."
+      },
+      "show_conversation": {
+        "label": "Mostra tutta la conversazione",
+        "description": "Apre un messaggio insieme agli altri messaggi della conversazione. Se disattivato, viene mostrato solo il messaggio aperto."
       },
       "external_content": {
         "label": "Contenuti esterni",
@@ -2387,9 +2579,21 @@
         "label": "Suggerisci destinatari dalle caselle condivise",
         "description": "Quando invii dall'indirizzo di una casella condivisa, vengono proposte anche le persone a cui quella casella ha scritto. All'accesso vengono letti i messaggi recenti nella cartella Inviati di ogni casella condivisa."
       },
+      "collect_recipient_addresses": {
+        "label": "Raccogli gli indirizzi a cui scrivi",
+        "description": "Le persone a cui invii posta e che non sono in nessuna delle tue rubriche vengono conservate nella rubrica \"Collected Addresses\" sul server e proposte durante la scrittura. Se lo disattivi non viene raccolto nulla di nuovo; puoi eliminare ciò che contiene in Contatti."
+      },
       "hide_inline_image_attachments": {
         "label": "Nascondi le immagini inline dagli allegati",
         "description": "Le immagini incorporate nel corpo del messaggio non vengono elencate come allegati separati"
+      },
+      "attachment_actions": {
+        "label": "Pulsanti degli allegati",
+        "description": "Scegli quali pulsanti mostra un allegato sopra il messaggio. Un clic sull'allegato lo apre comunque",
+        "download": "Scarica",
+        "save_to_files": "Salva in File",
+        "rename": "Rinomina",
+        "copy_as_file": "Copia come file"
       },
       "attachment_image_previews": {
         "label": "Mostra anteprime delle immagini negli allegati",
@@ -2534,9 +2738,6 @@
         "title": "Condivisi con me",
         "description": "Account di gruppo e condivisi che puoi gestire. Selezionane uno per modificarne filtri, risponditore automatico, calendari e contatti.",
         "shared_label": "Account condiviso"
-      },
-      "sections": {
-        "addresses": "Indirizzi email"
       }
     },
     "security": {
@@ -2687,7 +2888,6 @@
         "enabled": "Crittografia a riposo abilitata",
         "disabled_success": "Crittografia a riposo disabilitata",
         "error": "Impossibile aggiornare le impostazioni di crittografia",
-        "algorithm_label": "Algoritmo di crittografia",
         "encrypt_on_append": "Cripta le nuove e-mail al caricamento",
         "allow_spam_training": "Consenti l'addestramento antispam prima di crittografare le e-mail",
         "enable_encryption": "Abilita la crittografia",
@@ -2765,19 +2965,9 @@
       }
     },
     "identities": {
-      "description": "Gestisci gli indirizzi email da cui puoi inviare",
-      "identities_count": {
-        "label": "Le tue identità",
-        "description": "Indirizzi email configurati per l'invio",
-        "count_zero": "Nessuna identità",
-        "count_one": "1 identità",
-        "count_other": "{count} identità"
-      },
-      "manage": "Gestisci identità",
       "sub_addressing": {
         "label": "Sotto-indirizzamento",
-        "description": "Usa tag come utente+tag@dominio.com per organizzare la posta in arrivo",
-        "learn_more": "Scopri di più"
+        "description": "Usa tag come utente+tag@dominio.com per organizzare la posta in arrivo"
       }
     },
     "vacation": {
@@ -2790,6 +2980,8 @@
         "label": "Rispondi automaticamente",
         "description": "Invia una risposta automatica a chi ti scrive",
         "active": "Attivo",
+        "scheduled": "Programmato",
+        "expired": "Scaduto",
         "inactive": "Inattivo"
       },
       "date_range": {
@@ -3184,7 +3376,6 @@
         "stop": "Non applicare le regole successive"
       },
       "move_to_folder": "Seleziona cartella",
-      "copy_to_folder": "Seleziona cartella",
       "forward_to": "Inoltra a indirizzo email",
       "forward_placeholder": "email@esempio.com",
       "forward_keep_copy": "Conserva una copia",
@@ -3192,23 +3383,15 @@
       "forward_unavailable": "Questo server non consente l'inoltro. Le azioni di inoltro nelle regole dei filtri non hanno effetto.",
       "reject_message": "Messaggio di rifiuto",
       "reject_placeholder": "La tua email è stata rifiutata",
-      "label_name": "Nome dell'etichetta",
       "label_placeholder": "Seleziona etichetta",
       "header_name": "Nome dell'intestazione",
       "condition_value": "Valore della condizione",
       "header_placeholder": "es. X-Mailing-List",
       "size_bytes": "Dimensione in byte",
-      "system_managed": "Regola gestita dal sistema",
       "opaque_warning": "Questo script è stato modificato al di fuori del costruttore visuale. È disponibile solo la modifica Sieve grezza.",
       "open_sieve_editor": "Apri editor Sieve",
       "fetch_error": "Impossibile caricare i filtri",
-      "expanded_view": "Vista espansa",
-      "show_rule_details": "Mostra condizioni e azioni di ogni regola",
-      "expanded_view_description": "Mostra le regole dei filtri con blocchi dettagliati di condizioni e azioni",
-      "if": "Se",
       "then": "Allora",
-      "match_all_conditions": "tutte corrispondono",
-      "match_any_condition": "una corrisponde",
       "and": "e",
       "or": "o",
       "cancel": "Annulla",
@@ -3228,11 +3411,6 @@
       "validation_action_reject": "Inserisci il messaggio di rifiuto",
       "validation_header_name": "I nomi delle intestazioni possono contenere solo le lettere A-Z, cifre, trattini e trattini bassi",
       "validation_regex": "Questa espressione regolare non è valida",
-      "templates_section": "Parti da un modello",
-      "template_newsletters": "Sposta newsletter in cartella",
-      "template_receipts": "Archivia ricevute automaticamente",
-      "template_important": "Contrassegna email importanti",
-      "template_notifications": "Filtra notifiche",
       "sieve_editor": {
         "title": "Editor script Sieve",
         "warning": "La modifica dello script Sieve può interrompere la modifica visuale delle regole. Le modifiche effettuate qui sovrascrivono il costruttore visuale.",
@@ -3247,11 +3425,11 @@
         "overwrite_message": "Questo script non contiene più le regole create nell'editor visivo. Salvandolo le sostituisci, e non si può annullare.",
         "validation_failed": "Richiesta di validazione non riuscita"
       },
-      "rule_summary": {
-        "conditions_count": "{count, plural, one {# condizione} other {# condizioni}}",
-        "actions_count": "{count, plural, one {# azione} other {# azioni}}"
-      },
-      "origin_external": "Esterno",
+      "and_more": "e altri {count}",
+      "script_rule": "Scritta come script",
+      "made_elsewhere": "Creata in un'altra app",
+      "show_script": "Mostra script",
+      "script_mode_title": "I tuoi filtri sono uno script",
       "managed_by_tooltip": "Gestito da {source}. Modificalo in quell'app o usa l'editor Sieve grezzo.",
       "server_rules": "Regole del server",
       "server_rules_description": "Le ha aggiunte il tuo provider di posta. Vengono eseguite prima dei tuoi filtri e qui non si possono modificare.",
@@ -3272,7 +3450,6 @@
       "suggest_cc": "Cc {address}",
       "suggest_list": "List-Id",
       "suggest_domain": "@{domain}",
-      "period_title": "Periodo",
       "period_start": "Data di inizio",
       "period_end": "Data di fine",
       "validation_period_order": "La data di fine deve essere successiva alla data di inizio",
@@ -3318,7 +3495,28 @@
         "trash_confirm": "{count, plural, one {Così # messaggio esistente viene spostato nel cestino.} other {Così # messaggi esistenti vengono spostati nel cestino.}}",
         "trash_confirm_partial": "{count, plural, =0 {Così ogni messaggio esistente che corrisponde alla regola viene spostato nel cestino.} other {Così #+ messaggi esistenti vengono spostati nel cestino.}}",
         "trash_button": "Salva e sposta nel cestino",
-        "delivered_to_new_only": "Questa regola vale solo per la posta nuova. La posta consegnata non conserva l'indirizzo a cui è stata consegnata."
+        "delivered_to_new_only": "Questa regola vale solo per la posta nuova. La posta consegnata non conserva l'indirizzo a cui è stata consegnata.",
+        "pick_question": "Cosa deve succedere a una parte della tua nuova posta?",
+        "intent_move": "Sposta la posta in una cartella",
+        "intent_move_hint": "Come le newsletter in Newsletter",
+        "intent_tag": "Etichetta la posta su un argomento",
+        "intent_tag_hint": "In base alle parole dell'oggetto",
+        "intent_star": "Aggiungi una stella alla posta di una persona importante",
+        "intent_star_hint": "Così risalta nell'elenco",
+        "intent_read": "Segna la posta come letta",
+        "intent_read_hint": "Arriva senza contare come nuova",
+        "intent_forward": "Inoltra la posta a un altro indirizzo",
+        "intent_forward_hint": "Con o senza tenerne una copia",
+        "intent_delete": "Elimina la posta di un mittente",
+        "intent_delete_hint": "Va nel cestino, non nella posta in arrivo",
+        "intent_other": "Altro",
+        "intent_other_hint": "Combina condizioni e azioni a tuo piacere",
+        "what_happens": "Cosa succede",
+        "which_mail": "Quale posta",
+        "add_action": "Aggiungi un'azione",
+        "remove_action": "Rimuovi {action}",
+        "more_options": "Altre opzioni",
+        "back": "Indietro"
       }
     },
     "templates": {
@@ -3337,6 +3535,10 @@
       "recipients_placeholder": "email@example.com",
       "identity": "Invia come",
       "default_identity": "Identità predefinita",
+      "sender_member": "L'identità di ciascun membro",
+      "sender_mailbox": "Questa casella ({email})",
+      "sender_static": "Un indirizzo fisso",
+      "sender_address": "Indirizzo mittente",
       "favorite": "Preferito",
       "cancel": "Annulla",
       "create": "Crea",
@@ -3351,7 +3553,8 @@
       "import": "Importa",
       "validation": {
         "empty": "Il nome del modello è obbligatorio",
-        "too_long": "Il nome del modello non deve superare i 200 caratteri"
+        "too_long": "Il nome del modello non deve superare i 200 caratteri",
+        "invalid_sender": "Inserisci un indirizzo email valido"
       }
     },
     "files": {
@@ -3882,7 +4085,6 @@
   },
   "setup": {
     "title": "Configurazione di Loomix Mail",
-    "subtitle": "Configura la tua istanza webmail dal browser.",
     "loading": "Caricamento…",
     "back": "Indietro",
     "next": "Avanti",
@@ -3890,18 +4092,24 @@
     "show": "Mostra",
     "hide": "Nascondi",
     "remove": "Rimuovi",
-    "on": "Attivo",
-    "off": "Disattivo",
     "dismiss": "Chiudi",
     "unknown_error": "Errore sconosciuto",
     "steps": {
-      "welcome": "Benvenuto",
-      "server": "Server",
+      "server": "Server di posta",
       "auth": "Accesso",
-      "security": "Sicurezza",
-      "logging": "Log",
-      "branding": "Personalizzazione",
-      "review": "Riepilogo"
+      "password": "Password amministratore"
+    },
+    "more": {
+      "title": "Altre impostazioni",
+      "secret_own": "Segreto di sessione personale",
+      "logs": "log in {format} a livello {level}",
+      "branding_default": "branding Loomix",
+      "branding_custom": "il tuo branding",
+      "sync_off": "sincronizzazione impostazioni disattivata",
+      "telemetry_on": "statistiche d'uso attive",
+      "locked": "configurazione bloccata",
+      "save_failed": "Impossibile salvare {section}: {reason}",
+      "secret_too_short": "Il segreto di sessione deve avere almeno {count} caratteri. Rigeneralo o incollane uno più lungo."
     },
     "read_only": {
       "title": "La configurazione è di sola lettura",
@@ -3911,8 +4119,8 @@
       "title": "Tutto pronto",
       "body": "{appName} è configurato e pronto all’uso.",
       "admin_sign_in": "Accedi alla dashboard di amministrazione",
-      "webmail_login": "Apri l’accesso alla webmail",
-      "redirecting": "Ti stiamo portando alla dashboard di amministrazione…"
+      "open_admin": "Apri la dashboard di amministrazione",
+      "webmail_login": "Apri l’accesso alla webmail"
     },
     "already": {
       "title": "La configurazione è già completa",
@@ -3925,7 +4133,7 @@
       "continue_http": "Continua su HTTP"
     },
     "errors": {
-      "token_expired": "Questo token di configurazione non è più valido. Riavvia il container per ottenerne uno nuovo dai log.",
+      "token_expired": "Questo token non corrisponde. Copialo di nuovo dai log del container, dalla riga che inizia con \"Token:\". Un token dura un'ora; dopo, riavvia il container per averne uno nuovo.",
       "session_expired": "La sessione di configurazione è scaduta. Incolla di nuovo il token di configurazione per continuare.",
       "token_required": "Incolla il token di configurazione mostrato nei log del container per continuare.",
       "already_finished": "La configurazione è già terminata. Ricarica per accedere.",
@@ -3943,7 +4151,6 @@
       "continue": "Continua"
     },
     "server": {
-      "title": "Server",
       "subtitle": "Dove si trova la tua posta.",
       "app_name": "Nome dell’applicazione",
       "url_label": "URL del server JMAP",
@@ -3954,6 +4161,13 @@
       "probe_not_jmap": "Il server risponde, ma non sembra un endpoint JMAP.",
       "probe_invalid": "Questo URL non è valido. Deve iniziare con http:// o https://.",
       "probe_unreachable": "Impossibile collegarsi a questo indirizzo. Controlla l’URL e che il server sia online.",
+      "unreachable_dns": "{host} non è stato trovato. Controlla l'ortografia e che il record DNS esista.",
+      "unreachable_refused": "{host} ha rifiutato la connessione. Controlla la porta e che il server di posta sia in esecuzione.",
+      "unreachable_refused_local": "Nessuna risposta da {host}. In Docker, localhost è il container di Loomix stesso: usa il nome host o il nome del servizio del server di posta.",
+      "unreachable_timeout": "{host} non ha risposto entro 5 secondi. Controlla l'indirizzo e che nessun firewall blocchi questo server.",
+      "unreachable_tls": "Il certificato TLS di {host} non è attendibile. Usa un certificato di una CA pubblica o aggiungi la tua CA con NODE_EXTRA_CA_CERTS.",
+      "unreachable_port": "{host} è una porta di un altro protocollo, come IMAP o SMTP. JMAP funziona su HTTPS, di solito sulla porta 443.",
+      "unreachable_redirect": "{host} reindirizza a un altro host. Inserisci l'indirizzo a cui reindirizza.",
       "not_jmap_hint": "Può succedere quando un reverse proxy instrada JMAP separatamente sullo stesso dominio. Altrimenti di solito l’URL è sbagliato.",
       "not_jmap_confirm": "Sono sicuro che l’URL sia giusto, continua comunque.",
       "http_title": "Questo URL usa HTTP non cifrato.",
@@ -3984,7 +4198,6 @@
       "stalwart_hint": "Aggiunge la pagina Sicurezza (password, autenticazione a due fattori e password per le app) e il recupero degli elementi eliminati. Si può attivare senza rischi anche su altri server."
     },
     "auth": {
-      "title": "Autenticazione",
       "subtitle": "L’accesso con password è sempre disponibile. OAuth/OIDC è facoltativo.",
       "oauth": "Attiva OAuth2 / OpenID Connect",
       "oauth_only": "Solo OAuth (nascondi il modulo della password)",
@@ -3993,7 +4206,14 @@
       "client_secret_hint": "Lascia vuoto per i client pubblici che usano solo PKCE.",
       "client_secret_placeholder": "Incolla il segreto",
       "issuer": "URL dell’emittente OAuth",
-      "issuer_hint": "Per provider di identità esterni (Keycloak, Authentik, Entra ID ecc.)."
+      "issuer_hint": "Per provider di identità esterni (Keycloak, Authentik, Entra ID ecc.).",
+      "redirect_uris": "URI di reindirizzamento",
+      "redirect_uris_hint": "Registrale presso il tuo provider di identità. L’accesso usa quella della lingua dell’utente.",
+      "redirect_uris_show_all": "Mostra tutte e {count}",
+      "copy": "Copia",
+      "copy_uri": "Copia {uri}",
+      "copied": "Copiato",
+      "copy_failed": "Il browser non consente di copiare qui. L’indirizzo è selezionato: premi Ctrl+C."
     },
     "security": {
       "title": "Sicurezza e sessioni",
@@ -4044,39 +4264,6 @@
       "url_placeholder": "https://… o /branding/file.svg"
     },
     "review": {
-      "title": "Quasi fatto",
-      "subtitle": "Controlla le impostazioni, scegli una password di amministratore e applica.",
-      "server": "Server",
-      "app_name": "Nome dell’app",
-      "jmap_server": "Server JMAP",
-      "additional": "Server aggiuntivi",
-      "additional_count": "{count} configurati",
-      "additional_auto_pick": "{count} configurati · scelti per dominio",
-      "stalwart": "Funzioni di Stalwart",
-      "auth": "Autenticazione",
-      "method": "Metodo",
-      "oauth_only": "Solo OAuth",
-      "password_oauth": "Password + OAuth",
-      "password_only": "Solo password",
-      "client_id": "ID client OAuth",
-      "security": "Sicurezza",
-      "secret": "Segreto di sessione",
-      "configured": "Configurato",
-      "not_set": "Non impostato",
-      "remember_me": "Ricordami",
-      "available": "Disponibile",
-      "disabled": "Disattivato",
-      "sync": "Sincronizzazione impostazioni",
-      "needs_secret": "Richiede un segreto di sessione",
-      "telemetry": "Telemetria anonima",
-      "logging": "Log",
-      "format": "Formato",
-      "level": "Livello",
-      "branding": "Personalizzazione",
-      "customizations": "Personalizzazioni",
-      "custom_assets": "File personalizzati configurati",
-      "defaults": "Valori predefiniti",
-      "company": "Nome dell’azienda",
       "password_title": "Scegli una password di amministratore",
       "password_hint": "La userai per accedere a <code>{path}</code>. Almeno 8 caratteri.",
       "new_password": "Nuova password",
@@ -4132,6 +4319,7 @@
     "delete": "Elimina",
     "delete_conversation": "Elimina conversazione",
     "delete_conversation_forever": "Elimina definitivamente la conversazione",
+    "move_conversation": "Sposta conversazione in…",
     "mark_as_spam": "Segnala come spam",
     "not_spam": "Non spam",
     "tag": "Etichetta",
@@ -4159,7 +4347,7 @@
       "manage": "Gestisci regole",
       "senders_count": "{count, plural, one {# mittente} other {# mittenti}}",
       "cross_account": "Seleziona messaggi di un solo account",
-      "opaque_hint": "I tuoi filtri sono stati modificati a mano. Apri le impostazioni dei filtri",
+      "opaque_hint": "I tuoi filtri sono stati modificati a mano. Apri le impostazioni dei filtri",
       "loading": "Caricamento delle regole…",
       "load_failed": "Impossibile caricare le regole",
       "none": "Nessuna regola",
@@ -4225,6 +4413,9 @@
     "move_shared_account_down": "Sposta giù",
     "add_to_favorites": "Aggiungi ai preferiti",
     "remove_from_favorites": "Rimuovi dai preferiti",
+    "rename_favorite": "Rinomina preferito…",
+    "prompt_rename_favorite": "Nome mostrato nei Preferiti. La cartella mantiene il proprio nome.",
+    "reset_favorite_name": "Ripristina il nome della cartella",
     "mute_notifications": "Disattiva notifiche",
     "unmute_notifications": "Riattiva notifiche",
     "mute_account_notifications": "Disattiva notifiche per questo account",
@@ -4265,7 +4456,8 @@
     "placeholder_folder_name": "Nome cartella",
     "create": "Crea",
     "rename_confirm": "Rinomina",
-    "hide_folder": "Nascondi dalla barra laterale"
+    "hide_folder": "Nascondi dalla barra laterale",
+    "change_shared_account_icon": "Cambia icona o immagine…"
   },
   "mail_p2_folders": {
     "all_folders": "Tutte le cartelle",
@@ -4333,7 +4525,8 @@
       "global_search": "Cerca ovunque",
       "extend_selection": "Estendi la selezione in basso / in alto",
       "accessibility_panel": "Apri le opzioni di accessibilità",
-      "focus_notification": "Vai all'ultima notifica"
+      "focus_notification": "Vai all'ultima notifica",
+      "switch_account": "Passa all'account da 1 a 9 dell'elenco account"
     },
     "threads": {
       "expand_collapse": "Espandi/comprimi conversazione",
@@ -4375,45 +4568,13 @@
     "back_to_reply": "Torna alla risposta"
   },
   "identities": {
-    "modal_title": "Gestisci identità di invio",
-    "create_new": "Crea nuova identità",
-    "edit_identity": "Modifica identità",
-    "delete_confirm": "Eliminare questa identità? Questa azione non può essere annullata.",
-    "cannot_delete": "Questa identità non può essere eliminata",
-    "primary_identity": "Principale",
-    "set_as_primary": "Imposta come principale",
-    "no_identities": "Nessuna identità trovata",
-    "display": {
-      "reply_to": "Rispondi a:",
-      "bcc": "CCN:",
-      "signature": "Firma:",
-      "preview": "Anteprima:"
-    },
     "validation_errors": {
-      "invalid_emails": "Email non valide: {emails}",
-      "unknown_error": "Errore sconosciuto"
+      "invalid_emails": "Email non valide: {emails}"
     },
     "form": {
-      "name_label": "Nome visualizzato",
-      "name_placeholder": "es. Email lavoro, Personale",
-      "name_required": "Il nome è obbligatorio",
       "email_label": "Indirizzo email",
       "email_placeholder": "tua.email@esempio.com",
-      "email_required": "L'email è obbligatoria",
-      "email_invalid": "Inserisci un indirizzo email valido",
-      "email_immutable": "L'indirizzo email non può essere modificato dopo la creazione",
-      "reply_to_label": "Rispondi a (facoltativo)",
-      "reply_to_placeholder": "diversa@example.com",
-      "bcc_label": "CCN automatica (facoltativo)",
-      "bcc_placeholder": "archivio@example.com",
-      "text_signature_label": "Firma di testo",
-      "html_signature_label": "Firma HTML",
-      "signature_byte_counter": "{bytes} / {max} byte",
-      "signature_byte_limit_reached": "Limite del server raggiunto",
-      "save": "Salva identità",
-      "cancel": "Annulla",
-      "creating": "Creazione...",
-      "updating": "Aggiornamento..."
+      "cancel": "Annulla"
     },
     "sub_address": {
       "button_tooltip": "Usa sotto-indirizzo",
@@ -4438,9 +4599,7 @@
       "identity_name": "Inviato usando identità: {name}",
       "identity_short": "tramite {name}",
       "subaddress_tag": "+{tag}"
-    },
-    "delete_button": "Elimina",
-    "delete_confirm_title": "Elimina identità"
+    }
   },
   "org_signature": {
     "disclaimer_added_on_send": "Aggiunto all'invio",
@@ -4452,6 +4611,8 @@
       "description": "La firma della tua organizzazione mostra questi dati. Compilali una volta; ogni indirizzo da cui invii li usa.",
       "preview": "La tua firma",
       "fields": {
+        "name_prefix": "Titolo prima del nome",
+        "name_suffix": "Titolo dopo il nome",
         "title": "Ruolo",
         "department": "Reparto",
         "phone": "Telefono",
@@ -4766,13 +4927,10 @@
     "form": {
       "create_title": "Nuovo contatto",
       "edit_title": "Modifica contatto",
-      "section_address_book": "Rubrica",
       "select_address_book": "Rubrica",
-      "section_identity": "Nome e identità",
       "contact_type": "Tipo di contatto",
       "type_person": "Persona",
       "type_organization": "Organizzazione",
-      "section_work": "Lavoro e organizzazione",
       "prefix": "Prefisso",
       "prefix_placeholder": "Dott., Sig., Sig.ra",
       "given_name": "Nome",
@@ -4804,8 +4962,9 @@
       "job_title_placeholder": "es., Ingegnere del software",
       "role": "Ruolo",
       "role_placeholder": "es., Responsabile del team",
-      "addresses": "Indirizzi",
       "add_address": "Aggiungi indirizzo",
+      "address": "Indirizzo",
+      "save_to": "Salva in",
       "street": "Via",
       "city": "Città",
       "region": "Stato / Regione",
@@ -4838,7 +4997,6 @@
       "category_add": "Aggiungi",
       "note": "Note",
       "note_placeholder": "Aggiungi una nota...",
-      "gender": "Genere",
       "gender_sex": "Sesso",
       "gender_male": "Maschile",
       "gender_female": "Femminile",
@@ -4847,7 +5005,6 @@
       "gender_unknown": "Sconosciuto",
       "gender_identity": "Identità di genere",
       "gender_identity_placeholder": "Identità di genere...",
-      "calendar": "Calendario",
       "calendar_uri": "URL del calendario",
       "scheduling_uri": "URL di pianificazione",
       "freebusy_uri": "URL di disponibilità",
@@ -4873,7 +5030,6 @@
       "delete": "Elimina",
       "upload_photo": "Carica foto",
       "remove_photo": "Rimuovi foto",
-      "photo_hint": "JPG o PNG, fino a 10 MB. Verrà ridimensionata.",
       "photo_too_large": "L'immagine è troppo grande (max 10 MB)",
       "photo_invalid": "File immagine non valido",
       "change_photo": "Cambia",
@@ -4895,6 +5051,8 @@
       "name_placeholder": "es. Team, Famiglia",
       "name_required": "Il nome del gruppo è obbligatorio",
       "save_failed": "Impossibile salvare il gruppo",
+      "created": "Gruppo creato",
+      "updated": "Gruppo aggiornato",
       "members_label": "Membri",
       "search_members": "Cerca contatti da aggiungere...",
       "no_members": "Nessun membro in questo gruppo",
@@ -4931,7 +5089,6 @@
     "bulk": {
       "selected": "{count, plural, one {1 selezionato} other {# selezionati}}",
       "select_all": "Seleziona tutto",
-      "delete": "Elimina",
       "delete_confirm": "Eliminare {count, plural, one {1 contatto} other {# contatti}}?",
       "deleted": "{count, plural, one {1 contatto eliminato} other {# contatti eliminati}}",
       "add_to_group": "Aggiungi al gruppo",
@@ -4940,7 +5097,6 @@
       "adding_contacts": "Aggiunta di {count, plural, one {1 contatto} other {# contatti}}",
       "moving_contacts": "Spostamento di {count, plural, one {1 contatto} other {# contatti}}",
       "added_to_group": "Contatti aggiunti al gruppo",
-      "export": "Esporta",
       "clear": "Cancella selezione"
     },
     "toast": {
@@ -5063,6 +5219,8 @@
       "week_hint": "Settimana (w)",
       "day_hint": "Giorno (d)",
       "agenda_hint": "Agenda (a)",
+      "team_week": "Settimana del team",
+      "team_month": "Mese del team",
       "tasks": "Attività",
       "tasks_hint": "Attività (k)"
     },
@@ -5113,11 +5271,12 @@
       "description": "Descrizione",
       "location": "Luogo",
       "meeting_link": "Link riunione",
+      "title_example": "Pranzo di squadra",
+      "location_example": "Sede centrale, sala 2",
       "start_date": "Data di inizio",
       "end_date": "Data di fine",
       "start_time": "Ora di inizio",
       "end_time": "Ora di fine",
-      "all_day_event": "Evento giornata intera",
       "calendar_select": "Calendario",
       "show_as": "Mostra come",
       "show_as_busy": "Occupato",
@@ -5143,11 +5302,12 @@
       "cancel": "Annulla",
       "color": "Colore",
       "expand": "Espandi",
-      "restore_size": "Ripristina dimensioni"
+      "restore_size": "Ripristina dimensioni",
+      "find_a_time": "Trova un orario",
+      "description_example": "Ordine del giorno, link, note"
     },
     "participants": {
       "availability": {
-        "title": "Disponibilità",
         "free": "Disponibile",
         "busy": "Occupato",
         "tentative": "Provvisorio",
@@ -5155,7 +5315,9 @@
         "unknown": "Non è un utente di questo server",
         "error": "Impossibile verificare",
         "checking": "Verifica in corso…",
-        "unavailable_on_server": "Le informazioni libero/occupato non sono disponibili su questo server"
+        "unavailable_on_server": "Le informazioni libero/occupato non sono disponibili su questo server",
+        "busy_at": "Occupato {time}",
+        "tentative_at": "Provvisorio {time}"
       },
       "title": "Partecipanti",
       "add": "Aggiungi partecipante",
@@ -5171,11 +5333,11 @@
       "needs_action": "In attesa di risposta",
       "remove": "Rimuovi",
       "edit": "Modifica",
-      "email_placeholder": "Aggiungi indirizzo email o cerca contatti",
+      "email_placeholder": "Nome o indirizzo email",
+      "past_event": "Questo evento è già passato. I partecipanti non riceveranno notifiche.",
       "send_invitations": "Invia inviti ai partecipanti",
       "status_summary": "{accepted} accettato/i, {pending} in attesa",
       "invited_by": "Invito da {name}",
-      "respond_below": "Rispondi con i pulsanti qui sotto",
       "rsvp_label": "La tua risposta",
       "cancel_notification": "I partecipanti saranno avvisati della cancellazione",
       "you_organizer": "Sei l'organizzatore",
@@ -5240,6 +5402,12 @@
       "this_event": "Solo questo evento",
       "this_and_future": "Questo evento e i seguenti",
       "all_events": "Tutti gli eventi",
+      "edit_task_title": "Modifica attività ricorrente",
+      "delete_task_question": "Eliminare l'attività ricorrente?",
+      "task_description": "Questa è un'attività ricorrente. Quali attività vuoi modificare?",
+      "this_task": "Solo questa attività",
+      "this_and_future_tasks": "Questa e le attività seguenti",
+      "all_tasks": "Tutte le attività",
       "cancel": "Annulla",
       "save": "Salva",
       "delete": "Elimina",
@@ -5351,6 +5519,8 @@
       "hover_preview_delay_1s": "Ritardo di 1 secondo",
       "hover_preview_delay_2s": "Ritardo di 2 secondi",
       "hover_preview_off": "Disabilitato",
+      "maps_provider": "Servizio di mappe per gli indirizzi",
+      "maps_provider_desc": "Apre l'indirizzo di un evento. Il servizio scelto riceve l'indirizzo.",
       "organizer_identity": "Organizza gli inviti come",
       "organizer_identity_desc": "L'indirizzo del calendario usato come organizzatore quando inviti persone agli eventi.",
       "organizer_identity_failed": "Impossibile cambiare l'indirizzo dell'organizzatore",
@@ -5420,6 +5590,11 @@
       "aria_label": "Creazione rapida evento",
       "add_title": "Aggiungi titolo",
       "more_options": "Altre opzioni"
+    },
+    "resources": {
+      "title": "Sale e risorse",
+      "capacity": "Capienza",
+      "note": "Invia un invito. La prenotazione è confermata quando la risorsa accetta."
     },
     "nav_prev": "Precedente",
     "nav_next": "Successivo",
@@ -5691,7 +5866,7 @@
     "caldav_title": "Indirizzo per altre app (CalDAV)",
     "caldav_hint": "Aggiungi questo indirizzo in Thunderbird, Calendario di Apple o DAVx⁵ per sincronizzare i calendari.",
     "caldav_shared_by": "Condiviso da {name}:",
-    "freebusy_description": "Chi riceve la condivisione vede quando sei occupato, non quali eventi hai. «Suggerisci orari» lo usa."
+    "freebusy_description": "Chi riceve la condivisione vede quando sei occupato, non quali eventi hai. «Trova un orario» lo usa."
   },
   "ux_p2_pim_cal": {
     "task_list_label": "Elenco",
@@ -5986,6 +6161,7 @@
     "migration_title": "Aggiornamento dei tuoi file…",
     "migration_description": "Organizzazione di cartelle e file nella loro struttura corretta. Questo avviene solo una volta.",
     "new": "Nuovo",
+    "upload": "Carica",
     "my_files": "I miei file",
     "folders": "Cartelle",
     "files_heading": "File",
@@ -5997,7 +6173,6 @@
     "sidebar_hint": "Aggiungi cartelle ai preferiti e apri file per ritrovarli qui.",
     "breadcrumbs": "Percorso della cartella",
     "show_path": "Mostra le cartelle nascoste nel percorso",
-    "selection_actions": "Azioni per gli elementi selezionati",
     "selected_count": "{count, plural, one {1 selezionato} other {# selezionati}}",
     "clear_selection": "Annulla selezione",
     "select_all": "Seleziona tutto",
@@ -6427,7 +6602,6 @@
   "calendar_delegate": {
     "answer_for": "Rispondi per {name}",
     "no_write": "Puoi vedere gli inviti di {name} ma non rispondere al suo posto. Chiedi l’accesso in modifica.",
-    "also_invited": "Sei invitato anche tu e questo server non distingue la tua risposta da quella di {name}. Deve rispondere {name}.",
     "answered_by": "Risposto da {who}",
     "organizer_owner": "{name} (inviato da te)",
     "organizer_me": "Tu"
@@ -6463,7 +6637,7 @@
     "error": "Impossibile condividere la tua disponibilità. Riprova.",
     "group_label": "Gruppo",
     "title": "Disponibilità",
-    "description": "I colleghi del gruppo vedono quando sei occupato, non quali eventi hai. «Suggerisci orari» lo usa."
+    "description": "I colleghi del gruppo vedono quando sei occupato, non quali eventi hai. «Trova un orario» lo usa."
   },
   "ux_pim_cimport": {
     "file_hint": "Fai clic per selezionare un file vCard o CSV",
@@ -6548,42 +6722,48 @@
     "undo_failed": "Non è stato possibile annullare del tutto l’unione."
   },
   "find_time": {
-    "suggest": "Suggerisci orari",
     "searching": "Ricerca di orari liberi",
-    "slots_title": "Libero per tutti quelli che Loomix ha potuto controllare",
     "slot": "{day}, dalle {start} alle {end}",
     "none": "Nessun orario libero nei prossimi 10 giorni lavorativi.",
-    "picked": "Evento spostato a {slot}",
     "rate_limited": "Troppe richieste nell’ultimo minuto. Riprova tra un minuto.",
     "unavailable": "La disponibilità non è accessibile su questo server, quindi Loomix non può suggerire orari.",
-    "not_checked": "Non controllati:",
-    "not_checked_item": "{who}: {reason}",
     "reason_external": "esterno alla tua organizzazione",
     "reason_unknown": "orari occupati sconosciuti",
     "reason_not_found": "non trovato su questo server",
     "reason_error": "impossibile controllare",
     "unknown_note": "Loomix vede gli orari occupati solo nei calendari condivisi con te. Per queste persone non può distinguere libero da non condiviso.",
     "directory_off": "Loomix non può cercare persone su questo server. L’amministratore può attivare le query della rubrica in Stalwart.",
-    "not_looked_up": "Impossibile cercare questo indirizzo",
-    "found": "Orari liberi trovati: {count}",
-    "optional_ignored": "Gli orari occupati dei partecipanti facoltativi non contano."
+    "not_looked_up": "Impossibile cercare questo indirizzo"
+  },
+  "team_availability": {
+    "people": "{count, plural, one {# persona} other {# persone}}",
+    "add_people": "Aggiungi persone o un gruppo di contatti",
+    "empty_title": "Aggiungi il tuo team",
+    "empty": "Vedi a colpo d’occhio chi è assente ogni giorno e quando mancano più persone insieme.",
+    "person": "Persona",
+    "free": "Disponibile",
+    "partly": "Occupato in parte",
+    "partly_tentative": "Provvisorio in parte",
+    "away": "Assente",
+    "away_tentative": "Forse assente",
+    "tentative": "Provvisorio",
+    "away_count": "Assenti",
+    "away_rule": "Assente significa occupato dalle {start} alle {end}, le ore del giorno del tuo calendario."
   },
   "scheduling_assistant": {
-    "open": "Disponibilità…",
     "title": "Disponibilità",
-    "description": "Fai clic sulla griglia o trascina l’evento per spostarlo. Trascina la fine per cambiare la durata.",
-    "previous_day": "Giorno precedente",
-    "next_day": "Giorno successivo",
     "you": "Tu",
-    "everyone": "Tutti i partecipanti",
-    "optional": "Facoltativo",
     "event": "Evento: {time}",
     "keyboard_hint": "Le frecce spostano l’evento di 15 minuti. Con Maiusc ne cambiano la durata.",
-    "use_time": "Usa questo orario",
     "loading": "Caricamento degli orari occupati…",
-    "outside_hours": "Fuori orario di lavoro",
-    "everyone_free": "Tutti liberi",
-    "not_checked": "Sconosciuto"
+    "you_busy": "Sei occupato {time}.",
+    "you_maybe": "Forse sei occupato {time}.",
+    "person_busy": "{name} è occupato {time}.",
+    "person_maybe": "{name} forse è occupato {time}.",
+    "all_free": "Sono tutti liberi a quest'ora.",
+    "free_at": "Sono tutti liberi alle <times></times>.",
+    "none_free": "In questo giorno non c'è un orario libero per tutti.",
+    "find_next": "Trova il prossimo orario libero"
   },
   "share_notifications": {
     "someone": "Qualcuno",
@@ -6998,7 +7178,7 @@
   "connector_link": {
     "opening": "Apertura…",
     "unknown_title": "Questo link è più recente di questo {name}",
-    "unknown_body": "Apre qualcosa che la versione {version} non conosce. Aggiornare {name} dovrebbe risolvere.",
+    "unknown_body": "Apre qualcosa che questa versione non conosce. Aggiornare {name} dovrebbe risolvere.",
     "malformed_title": "Questo link non è del tutto corretto",
     "malformed_body": "Richiede {label}, ma il parametro {param} manca o non è valido. Non è stato aperto nulla.",
     "open_app": "Apri {name}"
@@ -7037,6 +7217,8 @@
       "toast_removed": "{name} è stato rimosso",
       "toast_forced": "Il tuo amministratore mantiene attivo {name}",
       "toast_approval_requested": "{name} è in attesa dell'approvazione del tuo amministratore",
+      "toast_approved": "L'amministratore ha approvato {name}. Attivalo per usarlo.",
+      "toast_approved_turn_on": "Attiva",
       "empty_title": "Ancora nessun plugin",
       "empty_admin": "Il tuo amministratore non ha aggiunto alcun plugin.",
       "empty_uploads": "Installa un plugin da un file ZIP per iniziare.",
@@ -7065,6 +7247,10 @@
       "error_approval_denied": "Il tuo amministratore non ha approvato questo plugin.",
       "error_approval_pending": "In attesa che il tuo amministratore approvi questo plugin.",
       "error_auto_disabled": "Disattivato perché continuava a non funzionare. Riattivalo per riprovare.",
+      "error_server_refused": "Il server rifiuta questo plugin, quindi non viene eseguito. Le sue impostazioni e i suoi dati restano. Il tuo amministratore può vedere il motivo.",
+      "error_signature_unchecked": "Impossibile verificare la firma di questo plugin. Tornerà a funzionare al prossimo avvio dell'app, non appena la verifica funzionerà.",
+      "error_signing_key_gone": "Il server non elenca più la chiave con cui è stato firmato questo plugin, quindi non viene eseguito. Il tuo amministratore può rimuoverlo e installarlo di nuovo.",
+      "error_signing_key_changed": "La chiave di firma del server è cambiata. Questo plugin ripartirà non appena il tuo amministratore lo avrà firmato.",
       "accounts_heading": "Account collegati",
       "account_on": "{label} su {host}",
       "account_waiting": "{label} su {host} (accesso non completato)",
@@ -7073,7 +7259,11 @@
       "forward_remove": "Rimuovi",
       "forward_remove_label": "Interrompi l'inoltro a {address}",
       "disconnect": "Disconnetti",
-      "disconnect_failed": "Impossibile disconnettere {label}"
+      "disconnect_failed": "Impossibile disconnettere {label}",
+      "install_needs_version": "Questo plugin richiede Loomix {required} o successivo. Questo è Loomix {current}: chiedi all'amministratore di aggiornarlo oppure installa una versione precedente del plugin.",
+      "install_storage": "Questo browser non è riuscito a salvare il plugin ({details}). Libera spazio o consenti a questo sito di salvare dati, poi riprova.",
+      "toast_updated": "{name} aggiornato alla {version}",
+      "toast_updated_off": "{name} {version} è installato e resta disattivato. Attivalo per consentire ciò che chiede."
     },
     "consent": {
       "title": "Consentire a {name} di fare questo?",
@@ -7081,7 +7271,9 @@
       "high_risk_note": "Le voci contrassegnate danno al plugin accesso al contenuto della tua posta o gli permettono di inviare dati altrove. Consentile solo ai plugin di cui ti fidi.",
       "revoke_hint": "Puoi disattivare o rimuovere il plugin in Impostazioni in qualsiasi momento.",
       "deny": "Non consentire",
-      "allow": "Consenti"
+      "allow": "Consenti",
+      "update_title": "{name} {version} chiede di più",
+      "update_intro": "La nuova versione ha bisogno anche dei permessi qui sotto. Senza resta disattivata finché non la attivi."
     },
     "permissions": {
       "none": "Non richiede autorizzazioni particolari.",
@@ -7233,6 +7425,10 @@
       "http_post": {
         "title": "Usare il server della webmail per te",
         "body": "Chiamare questi endpoint del server con il tuo accesso:"
+      },
+      "translate": {
+        "title": "Tradurre testo tramite questo server",
+        "body": "Inviare il testo dei messaggi che traduci al servizio di traduzione che l'amministratore ha configurato per questo server."
       },
       "http_fetch": {
         "title": "Connettersi ad altri siti web",
@@ -7390,6 +7586,8 @@
     },
     "dialog": {
       "from_plugin": "Dal plugin {name}",
+      "together_title": "Inviare questo messaggio?",
+      "together_send": "Invia",
       "ok": "OK",
       "submit": "Invia",
       "confirm": "Conferma",
@@ -7398,6 +7596,7 @@
       "turn_off": "Disattiva {name}",
       "plugin_menu": "Opzioni di {name}",
       "password_note": "Questo modulo proviene dal plugin {name}, non dalla webmail. Inserisci una password solo se ti fidi di questo plugin.",
+      "validate_failed": "Il plugin non è riuscito a verificarlo. Riprova.",
       "toast_auto_disabled": "{name} è stato disattivato perché continuava a non funzionare."
     },
     "connect": {
@@ -7430,6 +7629,10 @@
       "error_server": "Inserisci l'indirizzo del server, ad esempio https://cloud.example.com",
       "error_save": "Impossibile salvare: {error}"
     }
+  },
+  "plugin_actions": {
+    "section": "Azioni dei plugin",
+    "not_ready": "{name} non è ancora pronto. Riprova tra un momento."
   },
   "send_guards": {
     "not_running": "Non inviato. Un controllo richiesto dalla tua organizzazione non è attivo. Riprova tra un momento.",
@@ -7523,6 +7726,35 @@
     "not_available_description": "Il plugin che l'ha aggiunta è disattivato o non è più installato.",
     "back_to_mail": "Torna alla posta"
   },
+  "plugin_frames": {
+    "could_not_show": "Impossibile mostrare {name}",
+    "retry": "Riprova",
+    "frame_name": "{name}: {what}",
+    "banner": "Banner",
+    "message_banner": "Banner del messaggio",
+    "message_footer": "Sotto il messaggio",
+    "list_banner": "Sopra l’elenco dei messaggi",
+    "empty_list": "Elenco messaggi vuoto",
+    "panel": "Pannello laterale",
+    "page": "Pagina",
+    "dialog": "Finestra di dialogo",
+    "notice": "Avviso",
+    "sidebar": "Barra laterale",
+    "toolbar": "Barra degli strumenti",
+    "composer": "Composizione",
+    "message_details": "Dettagli del messaggio",
+    "menu": "Menu",
+    "event": "Evento",
+    "contact": "Contatto",
+    "tasks": "Attività",
+    "file_preview": "Anteprima file",
+    "settings": "Impostazioni",
+    "admin": "Amministrazione"
+  },
+  "plugin_views": {
+    "back": "Indietro",
+    "selection_actions": "Azioni sulla selezione"
+  },
   "plugin_surfaces": {
     "dropdown_list": "Elenco dal plugin {name}",
     "dropdown_list_labelled": "{label}, elenco dal plugin {name}",
@@ -7531,10 +7763,18 @@
     "banners_fewer": "Meno banner",
     "opened_by_plugin": "Aperto dal plugin {name}"
   },
+  "plugin_data_surfaces": {
+    "dismiss": "Ignora",
+    "copied": "Copiato",
+    "copy_failed": "Impossibile copiare negli appunti. Riprova."
+  },
   "command_palette": {
     "title": "Tavolozza comandi",
     "open": "Apri la tavolozza comandi",
     "placeholder": "Digita un comando",
+    "placeholder_folders": "Digita un comando o una cartella",
+    "group_general": "Generale",
+    "in_place": "in {name}",
     "no_results": "Nessun comando corrispondente",
     "go_to": "Vai a {name}",
     "go_to_settings_page": "Vai alle impostazioni di {name}",
@@ -8060,6 +8300,11 @@
     "failed": "Windows Hello non ha sbloccato l'app. Inserisci il PIN.",
     "gone": "Windows Hello non sblocca più l'app su questo computer. Inserisci il PIN."
   },
+  "appLockSealing": {
+    "classical_notice": "Alcuni elementi sono stati bloccati con una crittografia meno recente perché una parte dell'app non è stata caricata. Ora sono di nuovo aperti.",
+    "pin_change_code_missing": "Il PIN non è stato modificato perché una parte dell'app non è stata caricata. Controlla la connessione e riprova.",
+    "vault_busy": "Un'altra finestra sta usando il blocco dell'app. Riprova tra un momento."
+  },
   "uxs_general": {
     "time_zone_common": "Fusi orari comuni",
     "time_zone_all": "Tutti i fusi orari",
@@ -8084,25 +8329,35 @@
     },
     "addresses": {
       "description": "Gli indirizzi da cui puoi inviare, ognuno con il proprio nome e la propria firma.",
-      "label": "I tuoi indirizzi",
-      "count": "{count, plural, =0 {Ancora nessun indirizzo} one {# indirizzo} other {# indirizzi}}",
-      "manage": "Modifica indirizzi…",
-      "modal_title": "I tuoi indirizzi email",
+      "title": "Indirizzi e firme",
+      "offer_label": "Usa per le nuove email",
+      "offer_hint": "Disattivato: solo per rispondere alle email inviate a questo indirizzo.",
+      "reply_to": "Indirizzo di risposta",
+      "reply_to_placeholder": "Uguale al mittente",
+      "bcc": "Sempre in Ccn a",
+      "bcc_placeholder": "Nessuno",
+      "default_label": "Indirizzo predefinito",
+      "default_is": "Questo è il tuo indirizzo predefinito",
+      "default_set": "Rendi predefinito",
+      "delete": "Elimina indirizzo",
+      "delete_message": "Non potrai più inviare da {address}.",
+      "cannot_delete": "Questo indirizzo è gestito dal server. Non si può eliminare.",
+      "delete_failed": "Impossibile eliminare l'indirizzo. Riprova.",
+      "add_failed": "Impossibile aggiungere l'indirizzo. {reason}",
+      "save_failed": "Impossibile salvare la modifica. Riprova.",
+      "filter": "Filtra indirizzi",
+      "none": "Non c'è ancora un indirizzo da cui inviare.",
       "add": "Aggiungi indirizzo",
-      "edit": "Modifica indirizzo",
       "added": "Indirizzo aggiunto.",
       "saved": "Indirizzo salvato.",
       "deleted": "Indirizzo eliminato.",
-      "delete_title": "Eliminare questo indirizzo?",
-      "offer_new_mail": "Proponi per le nuove email. Disattivato: solo per rispondere alle email inviate a questo indirizzo.",
-      "offer_new_mail_named": "Proponi {address} per le nuove email"
+      "delete_title": "Eliminare questo indirizzo?"
     },
     "signatures": {
       "title": "Firme",
-      "description": "Aggiunta alla fine dei messaggi che scrivi. Ogni indirizzo ha la sua o usa la firma di un altro indirizzo.",
+      "link_description": "Ogni indirizzo ha la sua firma, nella pagina Account.",
       "saved": "Firma salvata.",
       "error": "Non è stato possibile salvare la firma. Riprova.",
-      "no_addresses": "Non c'è ancora un indirizzo da cui inviare.",
       "use_label": "Firma",
       "own": "La sua firma",
       "same_as": "Uguale a {address}",
@@ -8204,10 +8459,12 @@
     "status_available_per_machine": "La versione {version} è disponibile. Loomix è installato per tutti su questo computer, quindi gli aggiornamenti li installa un amministratore.",
     "status_older": "Hai una beta. La versione stabile {version} è precedente, quindi Loomix resta su questa versione finché la stabile non la raggiunge.",
     "status_error": "Impossibile cercare gli aggiornamenti. Loomix riproverà più tardi.",
+    "status_refused": "Un aggiornamento non è stato installato perché non è stato possibile verificarne la firma. Questa versione continua a funzionare e Loomix riproverà al prossimo controllo. Se succede ancora, installa l'ultima versione dalla pagina delle release.",
     "status_off": "La tua organizzazione ha disattivato gli aggiornamenti nell'app.",
     "check": "Cerca ora",
     "restart": "Riavvia per aggiornare",
     "download": "Scarica",
+    "open_releases": "Apri la pagina delle release",
     "install_older": "Installa versione precedente…",
     "channel_label": "Canale di aggiornamento",
     "channel_description": "Le versioni beta arrivano prima e possono avere più problemi.",
@@ -8755,6 +9012,52 @@
     "starred": "Aggiunto a Speciali",
     "unstarred": "Stella rimossa"
   },
+  "plugin_fields": {
+    "error_required": "Compila questo campo. L’impostazione non può essere vuota.",
+    "error_required_list": "Aggiungi almeno una voce.",
+    "error_number_range": "Inserisci un numero da {min} a {max}.",
+    "error_number_min": "Inserisci un numero da {min} in su.",
+    "error_number_max": "Inserisci un numero fino a {max}.",
+    "error_number": "Inserisci un numero.",
+    "error_step": "Inserisci un numero a passi di {step}.",
+    "error_email": "“{entry}” non è un indirizzo email. Scrivilo come nome@example.org.",
+    "error_domain": "“{entry}” non è un dominio. Scrivilo come example.org, senza https:// né percorso.",
+    "error_entry_custom": "“{entry}”: {message}",
+    "error_entry_pattern_example": "“{entry}” non ha la forma prevista. Scrivilo come {example}.",
+    "error_entry_pattern": "“{entry}” non ha la forma prevista. La descrizione dice cosa serve.",
+    "error_pattern_example": "Il valore non ha la forma prevista. Scrivilo come {example}.",
+    "error_pattern": "Il valore non ha la forma prevista. La descrizione dice cosa serve.",
+    "learn_more": "Scopri di più",
+    "help_label": "Altro su “{label}”",
+    "saved": "Salvato",
+    "choose": "Scegli",
+    "remove_entry": "Rimuovi {entry}",
+    "secret_stored": "Salvato. Digita per sostituirlo.",
+    "show_secret": "Mostra",
+    "hide_secret": "Nascondi"
+  },
+  "plugin_page": {
+    "open": "Apri {name}",
+    "details": "Dettagli",
+    "version": "Versione",
+    "made_by": "Di {author}",
+    "source": "Provenienza",
+    "reset": "Ripristina impostazioni",
+    "reset_description": "Riporta ogni impostazione di questa pagina com’era all’installazione del plugin.",
+    "reset_button": "Ripristina",
+    "reset_title": "Ripristinare le impostazioni di {name}?",
+    "reset_message": "Ogni impostazione di questo plugin torna al valore predefinito. Ciò che il plugin ha salvato resta.",
+    "reset_done": "Impostazioni di {name} ripristinate",
+    "remove": "Rimuovi plugin"
+  },
+  "plugin_safety": {
+    "section_title": "Regole di {id}",
+    "section_description": "Aggiunte da un plugin non installato qui. Continuano ad agire sulla tua posta.",
+    "section_remove": "Rimuovi",
+    "section_removed": "Regole di {id} rimosse",
+    "notice_label": "{title}, da {plugin}",
+    "uninstall_starts_once": "{name} è disattivato. Si avvia ancora una volta, con i permessi che gli hai dato, per rimuovere ciò che ha impostato nel tuo account."
+  },
   "impersonation": {
     "return_notice": "Hai aperto {mailbox} tramite impersonificazione.",
     "return_button": "Torna al mio account"
@@ -8762,5 +9065,277 @@
   "admin_access": {
     "label": "I superutenti di questo server possono aprire la dashboard di amministrazione",
     "help": "I superutenti di questo server accedono alla dashboard di amministrazione senza la password di amministratore, come quelli del server JMAP principale. Attivalo solo per un server che gestisci tu."
+  },
+  "admin": {
+    "sessions": {
+      "delegated": "Accesso delegato",
+      "title": "Sessioni di amministrazione",
+      "scope": "Verranno chiuse solo le sessioni selezionate del pannello di Loomix. Le sessioni di posta e del provider di identità resteranno aperte.",
+      "retry": "Aggiorna per verificare le sessioni aperte.",
+      "ended": "Sessioni chiuse",
+      "current": "Questa sessione",
+      "active": "Ultima attività"
+    },
+    "nav": {
+      "groups": {
+        "organisation": "Utenti",
+        "extensions": "Componenti aggiuntivi",
+        "system": "Sistema"
+      },
+      "labels": {
+        "settings": "Server",
+        "auth": "Autenticazione",
+        "branding": "Personalizzazione",
+        "policy": "Funzioni e impostazioni",
+        "organisation": "Domini e gruppi",
+        "org-signatures": "Firme",
+        "org-templates": "Modelli",
+        "org-security": "Sicurezza",
+        "org-sharing": "Condivisione",
+        "org-labels": "Classificazione",
+        "org-proofreading": "Correzione",
+        "org-team-mailboxes": "Caselle di team",
+        "org-calendars": "Calendari",
+        "org-notices": "Avvisi",
+        "org-devices": "Dispositivi",
+        "plugins": "Plugin",
+        "themes": "Temi",
+        "marketplace": "Marketplace",
+        "version": "Aggiornamenti",
+        "license": "Licenza",
+        "telemetry": "Statistiche d'uso",
+        "monitoring": "Monitoraggio",
+        "logs": "Registro attività"
+      },
+      "descriptions": {
+        "settings": "Come si connette questo Loomix e cosa offre la pagina di accesso",
+        "auth": "OAuth, single sign-on, accesso admin e sicurezza delle sessioni",
+        "branding": "Loghi, colori e dati aziendali, per dominio se serve",
+        "policy": "Quali funzioni hanno gli utenti, quali impostazioni possono cambiare e con cosa iniziano, per tutti o per un dominio o gruppo",
+        "organisation": "Dai ad alcuni domini o gruppi impostazioni proprie, vedi cosa vale per un utente e tieni i criteri in un unico file",
+        "org-signatures": "La firma e la nota legale presenti in ogni messaggio",
+        "org-templates": "Modelli che ogni utente può scegliere, e cosa gli utenti possono tenere di propri",
+        "org-security": "Avvisi sulla posta da e verso l'esterno dell'organizzazione, segnalazioni di phishing, tempi di disconnessione e connessioni esterne",
+        "org-sharing": "Etichette nelle caselle condivise, delegati e recupero degli elementi eliminati",
+        "org-labels": "Classificazioni come Interno o Riservato che gli utenti scelgono mentre scrivono e che arrivano con il messaggio",
+        "org-proofreading": "Controllo ortografico e grammaticale durante la scrittura: obbligatorio, disattivato o a scelta dell'utente",
+        "org-team-mailboxes": "Note e assegnazioni nelle caselle condivise da un gruppo",
+        "org-calendars": "Calendari aziendali visibili a tutti gli utenti, condivisione della disponibilità e assenza nel calendario",
+        "org-notices": "Un avviso in tutte le app, e per quanto tempo Cestino e Spam conservano la posta",
+        "org-devices": "Cosa gli utenti possono salvare, stampare o tenere sui propri dispositivi",
+        "plugins": "Plugin installati per tutti gli utenti, e cosa gli utenti possono installare da soli",
+        "themes": "Temi installati per tutti gli utenti, predefiniti e cosa gli utenti possono scegliere",
+        "marketplace": "Plugin e temi dalla directory dei componenti aggiuntivi",
+        "version": "La versione in uso e il controllo orario degli aggiornamenti",
+        "license": "Un abbonamento di supporto per questo Loomix, se ne hai uno",
+        "telemetry": "Il segnale giornaliero anonimo, disattivato finché non lo attivi",
+        "monitoring": "Segnalazioni di errori, metriche, controlli di stato e tracciamento per i tuoi strumenti",
+        "logs": "Chi ha cambiato cosa in questo pannello, e quando"
+      },
+      "sections": {
+        "settings": {
+          "general": "Generale",
+          "login": "Pagina di accesso",
+          "servers": "Server JMAP",
+          "wopi": "Modifica documenti",
+          "bimi": "Loghi dei marchi",
+          "scheduling": "Pianificazione",
+          "sender-check": "Verifica mittente",
+          "logging": "Log",
+          "sync": "Sincronizzazione impostazioni"
+        },
+        "auth": {
+          "oauth": "OAuth / OpenID Connect",
+          "sso": "Single sign-on",
+          "admin-access": "Accesso admin",
+          "session": "Sessione e sicurezza"
+        },
+        "branding": {
+          "scope": "Ambito",
+          "images": "Immagini e loghi",
+          "fonts": "Caratteri",
+          "pwa": "Progressive Web App",
+          "company": "Dati aziendali"
+        },
+        "policy": {
+          "features": "Funzioni",
+          "push-relays": "Relay push",
+          "recipient-directory": "Rubrica destinatari",
+          "sidebar-apps": "App predefinite della barra laterale",
+          "restrictions": "Impostazioni bloccate",
+          "simulation": "Simulazione dei criteri"
+        },
+        "organisation": {
+          "scopes": "Domini e gruppi",
+          "effective": "Criteri effettivi",
+          "policy-file": "File dei criteri"
+        },
+        "org-signatures": {
+          "signature": "Firma",
+          "details": "Dati utente",
+          "disclaimer": "Nota legale"
+        },
+        "org-templates": {
+          "library": "Libreria dell'organizzazione",
+          "user-templates": "Modelli personali e di team",
+          "vacation-templates": "Risposte di assenza"
+        },
+        "org-security": {
+          "external": "Posta esterna",
+          "phishing": "Segnalazioni di phishing",
+          "sessions": "Sessioni",
+          "third-party": "Traffico verso terzi"
+        },
+        "org-sharing": {
+          "shared-tags": "Etichette condivise",
+          "delegates": "Delegati",
+          "recovery": "Recupera elementi eliminati"
+        },
+        "org-labels": {
+          "labels": "Classificazioni"
+        },
+        "org-proofreading": {
+          "proofreading": "Correzione"
+        },
+        "org-team-mailboxes": {
+          "team-mailboxes": "Caselle di team"
+        },
+        "org-calendars": {
+          "company-calendars": "Calendari aziendali",
+          "resources": "Sale e risorse",
+          "free-busy": "Condivisione disponibilità",
+          "out-of-office": "Assenza"
+        },
+        "org-notices": {
+          "announcement": "Avviso",
+          "retention": "Cestino e spam"
+        },
+        "org-devices": {
+          "devices": "Download, stampa e notifiche",
+          "offline": "Modalità offline",
+          "registered": "Dispositivi registrati"
+        },
+        "plugins": {
+          "policy": "Plugin per gli utenti",
+          "approvals": "Richieste di approvazione",
+          "installed": "Plugin installati"
+        },
+        "themes": {
+          "installed": "Temi installati",
+          "policy": "Criteri dei temi",
+          "offered": "Offerti agli utenti"
+        },
+        "version": {
+          "status": "Stato",
+          "schedule": "Pianificazione",
+          "source": "Origine"
+        },
+        "license": {
+          "licence": "Licenza",
+          "users": "Utenti",
+          "sync": "Sincronizzazione giornaliera",
+          "notices": "Avvisi",
+          "support": "Supporto"
+        },
+        "telemetry": {
+          "status": "Stato",
+          "accounts": "Attività degli account",
+          "endpoint": "Endpoint",
+          "payload": "Anteprima dei dati"
+        },
+        "monitoring": {
+          "errors": "Segnalazione errori",
+          "errors-today": "Errori di oggi",
+          "metrics": "Metriche",
+          "health": "Controlli di stato",
+          "tracing": "Tracciamento"
+        }
+      }
+    },
+    "shell": {
+      "change_password": "Cambia password",
+      "sign_out": "Esci dall'amministrazione",
+      "no_results": "Nessun risultato",
+      "read_only_title": "La configurazione è di sola lettura",
+      "read_only_body": "ADMIN_CONFIG_READONLY è impostato, quindi qui puoi vedere le impostazioni ma non salvare modifiche. Modificale invece nei file di configurazione montati o nell'ambiente.",
+      "pending_approvals": "{count, plural, one {# plugin in attesa di approvazione} other {# plugin in attesa di approvazione}}",
+      "loading_panel": "Caricamento del pannello di amministrazione…",
+      "auth_failed": "Autenticazione admin non riuscita",
+      "state_not_set": "Non impostato",
+      "state_password": "Password",
+      "state_none": "Nessuno",
+      "state_servers": "{count, plural, one {# server} other {# server}}",
+      "state_waiting": "{count} in attesa",
+      "state_expired": "Scaduta",
+      "state_days_left": "{count, plural, one {manca # giorno} other {mancano # giorni}}",
+      "state_invalid": "Non valida",
+      "attention_jmap_title": "Nessuno può ancora accedere",
+      "attention_jmap_body": "Inserisci qui sotto l'URL del server JMAP. È l'indirizzo del tuo server Stalwart o di un altro server JMAP.",
+      "state_up_to_date": "Aggiornato",
+      "state_update": "v{version} disponibile",
+      "attention_session_secret": "SESSION_SECRET non è impostato o usa un valore predefinito. Le sessioni non sono sicure.",
+      "attention_admin_password": "ADMIN_PASSWORD è ancora impostata nelle variabili d'ambiente. Rimuovila, ora che l'hash è salvato in modo sicuro.",
+      "licence_attention": "Licenza: {parts}. Non viene disattivato nulla.",
+      "licence_expired": "scaduta",
+      "licence_ends_in": "{count, plural, one {termina tra # giorno} other {termina tra # giorni}}",
+      "licence_over": "{count, plural, one {# utente oltre quelli in licenza} other {# utenti oltre quelli in licenza}}",
+      "licence_sync_failed": "l'ultima sincronizzazione non è riuscita"
+    },
+    "common": {
+      "revert": "Ripristina predefinito",
+      "source_env": "Impostato nell'ambiente",
+      "source_admin": "Impostato in questo pannello",
+      "on": "Attivo",
+      "off": "Disattivo",
+      "unsaved_changes": "Modifiche non salvate",
+      "discard": "Annulla modifiche",
+      "save_changes": "Salva modifiche"
+    },
+    "org": {
+      "applies_to": "Si applica a",
+      "everyone": "Tutti",
+      "manage_scopes": "Gestisci domini e gruppi",
+      "scope_note": "Le modifiche qui valgono solo per {scope}. Le impostazioni che questo ambito non cambia vengono da Tutti.",
+      "matches_nobody": "non corrisponde ancora a nessuno",
+      "everyone_value": "Tutti:",
+      "inherited_value": "Da Tutti:",
+      "use_everyone": "Usa il valore di Tutti",
+      "lock": "Blocca",
+      "hide": "Nascondi",
+      "restriction_hidden": "nascosto",
+      "restriction_locked": "bloccato",
+      "restriction_limited": "limitato a {values}",
+      "restriction_free": "scelgono gli utenti",
+      "loading": "Caricamento",
+      "save": "Salva",
+      "save_note": "Gli utenti ricevono la modifica entro 15 minuti"
+    }
+  },
+  "shared_account_icon": {
+    "title": "Cambia icona o immagine",
+    "preview_sidebar": "Anteprima barra laterale",
+    "tab_icon": "Icona",
+    "tab_image": "Immagine",
+    "background_color": "Colore di sfondo",
+    "custom_color": "Colore personalizzato",
+    "choose_image": "Scegli un’immagine",
+    "replace_image": "Sostituisci immagine",
+    "image_hint": "PNG, JPEG, WebP, GIF o SVG (fino a 10 MB)",
+    "image_invalid": "Impossibile leggere questa immagine. Scegli un file PNG, JPEG, WebP, GIF o SVG.",
+    "image_too_large": "L’immagine è troppo grande. Scegli un file inferiore a 10 MB.",
+    "loading_books": "Caricamento rubriche…",
+    "no_email_address": "Nessun indirizzo email trovato per questo account condiviso, quindi non può essere salvato come contatto.",
+    "no_writable_book": "Nessuna rubrica scrivibile disponibile per salvare questo contatto.",
+    "personal_fallback_notice": "Nessuna rubrica condivisa scrivibile trovata. Questa icona verrà salvata nella tua rubrica personale e sarà visibile solo a te.",
+    "saved_in_book": "Salvato come contatto in {book}",
+    "save_in_label": "Salva nella rubrica",
+    "reset_to_initials": "Ripristina iniziali",
+    "cancel": "Annulla",
+    "save": "Salva",
+    "saving": "Salvataggio…",
+    "save_failed": "Impossibile salvare l’icona",
+    "remove_failed": "Impossibile ripristinare l’icona",
+    "toast_saved": "Icona dell’account condiviso salvata",
+    "toast_removed": "Icona dell’account condiviso ripristinata alle iniziali"
   }
 }

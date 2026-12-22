@@ -1,4 +1,141 @@
 {
+  "policy_impact": {
+    "title": "برآورد تعداد حساب‌های تحت تأثیر",
+    "description": "در هر سطر یک حساب و سپس نشانی گروه‌های آن را وارد کنید. نشانی‌ها را با فاصله یا ویرگول جدا کنید. حداکثر حجم متن 5,000 سطر و 512 کیبی‌بایت است. Loomix فقط همین نمونه را در مرورگر شما بررسی می‌کند. با بستن این بخش، نمونه پاک می‌شود.",
+    "sample": "نشانی حساب‌ها و گروه‌ها",
+    "estimate": "برآورد تأثیر",
+    "clear": "پاک کردن نمونه",
+    "cancel": "انصراف",
+    "failed": "محاسبهٔ تأثیر ممکن نشد. نمونه را بررسی و دوباره تلاش کنید.",
+    "limit": "حداکثر 5,000 سطر و 512 کیبی‌بایت متن وارد کنید.",
+    "duplicate": "حساب سطر {line} تکراری است. همهٔ گروه‌های آن را در یک سطر بنویسید.",
+    "invalid": "نشانی‌های سطر {line} را بررسی کنید. هر سطر باید نشانی یک حساب را داشته باشد و می‌تواند حداکثر 4,096 نویسه داشته باشد.",
+    "empty": "دست‌کم یک حساب وارد کنید.",
+    "result": "از میان {total} حساب این نمونه، تنظیمات اعمال‌شده برای {affected} حساب تغییر خواهد کرد."
+  },
+  "guest_schedule": {
+    "loading": "در حال بارگیری…",
+    "duration": "مدت: {minutes} دقیقه. زمان‌ها بر اساس منطقهٔ زمانی {zone} نمایش داده می‌شوند.",
+    "poll": "نظرسنجی برای تعیین زمان جلسه",
+    "closed": "رأی‌گیری پایان یافته است.",
+    "unavailable": "نظرسنجی در دسترس نیست. دعوت‌نامه را بررسی کنید یا بعداً دوباره تلاش کنید.",
+    "deadline": "مهلت رأی‌گیری: {date}",
+    "saved": "رأی شما ذخیره شد. تا پایان رأی‌گیری می‌توانید آن را تغییر دهید.",
+    "failed": "ذخیرهٔ رأی ممکن نشد. بررسی کنید که نظرسنجی هنوز باز باشد.",
+    "yes": "مناسب است",
+    "prefer": "ترجیح می‌دهم",
+    "no": "مناسب نیست",
+    "save": "ذخیرهٔ رأی",
+    "booking": "درخواست وقت ملاقات",
+    "inactive": "این درخواست دیگر فعال نیست. از پیوند اصلی استفاده کنید یا با برگزارکننده تماس بگیرید.",
+    "limit": "تعداد درخواست‌ها به حد مجاز رسیده است. بعداً دوباره تلاش کنید.",
+    "conflict": "زمان یا درخواست تغییر کرده است. برای دیدن تازه‌ترین گزینه‌ها صفحه را بازخوانی کنید.",
+    "invalid": "نشانی ایمیل و زمان را بررسی کنید.",
+    "paused": "صفحه یا درخواست در دسترس نیست. این پیوند را نگه دارید و از برگزارکننده بخواهید صفحه‌های رزرو خود را بازخوانی کند.",
+    "withdrawn": "درخواست پس گرفته شد.",
+    "offline": "بارگیری درخواست ممکن نشد. پیوند را بررسی و دوباره تلاش کنید.",
+    "approved": "برگزارکننده تأیید کرده است",
+    "pending": "در انتظار تأیید",
+    "receipt": "برای پیگیری درخواست خود، نشانی این صفحهٔ خصوصی را ذخیره کنید. هر کسی که پیوند را داشته باشد می‌تواند درخواست در انتظار تأیید را مدیریت کند.",
+    "wait": "منتظر دعوت‌نامهٔ تقویم بمانید. برای تغییر یا لغو قرار به دعوت‌نامه پاسخ دهید.",
+    "another": "انتخاب زمانی دیگر",
+    "choose": "زمان درخواستی را انتخاب کنید",
+    "email": "ایمیل برای دریافت دعوت‌نامه",
+    "approval": "برگزارکننده باید پیش از ارسال دعوت‌نامه درخواست شما را تأیید کند.",
+    "change": "تغییر درخواست",
+    "request": "درخواست وقت ملاقات",
+    "empty": "زمان دیگری در دسترس نیست.",
+    "confirm": "تأیید پس گرفتن درخواست",
+    "withdraw": "پس گرفتن درخواست",
+    "refresh": "بازخوانی"
+  },
+  "booking_pages": {
+    "title": "صفحه‌های رزرو",
+    "turn_on": "فعال‌سازی صفحه‌های رزرو",
+    "error_times": "زمان‌ها را بررسی کنید. هر زمان باید یکتا، پس از حداقل زمان اطلاع‌رسانی و در بازه یک سال باشد.",
+    "error_changed": "این درخواست یا صفحه تغییر کرده است. پیش از ادامه، تازه‌سازی کنید.",
+    "error_unavailable": "صفحه‌های رزرو در دسترس نیستند. حساب و اتصال خود را بررسی کنید.",
+    "error_failed": "ذخیره یا بارگیری صفحه‌های رزرو ممکن نشد. دوباره تلاش کنید.",
+    "busy": "تقویم شما در این زمان پر است. پیش از تأیید، تداخل را برطرف کنید.",
+    "no_conflict": "تداخلی گزارش نشد. تأیید، صفحه مهمان را به‌روز می‌کند. دعوت‌نامه را جداگانه بسازید.",
+    "availability_unknown": "دسترس‌پذیری در دسترس نیست. پیش از تأیید نهایی، تقویم خود را دستی بررسی کنید.",
+    "appointment_type": "نوع قرار",
+    "location": "مکان عمومی",
+    "time_zone": "منطقه زمانی",
+    "duration": "مدت به دقیقه",
+    "buffer": "فاصله به دقیقه در هر طرف (هر دو قرار فاصله خود را اضافه می‌کنند)",
+    "notice": "حداقل زمان اطلاع‌رسانی به دقیقه",
+    "advance": "چند روز جلوتر پیشنهاد شود",
+    "start": "شروع {number}",
+    "add_time": "افزودن زمان",
+    "remove_time": "حذف آخرین زمان",
+    "publish_note": "هر کسی که پیوند را دارد نوع قرار، مکان و زمان‌های پیشنهادی را می‌بیند و می‌تواند یک نشانی ایمیل تأییدنشده بفرستد. درخواست‌ها به تأیید شما نیاز دارند. انتشار چیزی را در تقویم شما بررسی یا رزرو نمی‌کند.",
+    "back": "بازگشت",
+    "publish": "انتشار صفحه",
+    "new": "صفحه رزرو جدید",
+    "refresh": "تازه‌سازی",
+    "refresh_note": "برای ادامه پذیرش درخواست‌ها، صفحه‌هایتان را دست‌کم هر ۳۰ روز تازه‌سازی کنید. تغییر قواعد دسترسی تقویم هم می‌تواند پیوندهای مهمان را تا تازه‌سازی متوقف کند.",
+    "empty": "هنوز صفحه‌ای نیست. زمان‌های مشخصی منتشر کنید تا مهمانان درخواست دهند.",
+    "limit": "برای ساخت صفحه دیگر، یک صفحه متوقف‌شده را حذف کنید. سقف شما ده صفحه است.",
+    "page_paused": "{title} (متوقف)",
+    "page_published": "{title} (منتشرشده)",
+    "page_details": "{minutes} دقیقه، {zone}. درخواست‌ها: {count}",
+    "public_link": "پیوند عمومی",
+    "resume": "ادامه",
+    "pause": "توقف درخواست‌ها",
+    "confirm_delete": "تأیید حذف",
+    "delete": "حذف صفحه",
+    "request_pending": "{email} (در انتظار تأیید)",
+    "request_approved": "{email} (تأییدشده)",
+    "past": "قرار گذشته",
+    "confirm_approval": "تأیید نهایی",
+    "approve": "بررسی و تأیید",
+    "create_invitation": "ساخت دعوت‌نامه",
+    "confirm_removal": "تأیید برداشتن",
+    "remove": "برداشتن درخواست",
+    "remove_note": "ممکن است این زمان دوباره آزاد شود. به مهمان خبر دهید و هر دعوت‌نامه تقویم را جداگانه لغو کنید.",
+    "loading": "در حال بارگیری…"
+  },
+  "meeting_polls": {
+    "title": "نظرسنجی‌های جلسه",
+    "turn_on": "فعال‌سازی نظرسنجی‌های جلسه",
+    "error_search": "پیش از جست‌وجو، مهمانان، مدت و یک مهلت رأی‌گیری آینده را وارد کنید.",
+    "rate_limited": "به سقف پرس‌وجوی دسترس‌پذیری رسیدید. بعداً دوباره تلاش کنید.",
+    "availability_unavailable": "دسترس‌پذیری در دسترس نیست.",
+    "no_times": "در ده روز کاری آینده زمانی پیدا نشد.",
+    "not_checked": "دسترس‌پذیری نامعلوم برای {emails}",
+    "check_again": "پیش از فرستادن دعوت‌نامه‌ها، دسترس‌پذیری را دوباره بررسی کنید.",
+    "check_failed": "بررسی دسترس‌پذیری ممکن نشد. زمان‌ها را دستی وارد کنید.",
+    "error_invalid": "زمان‌های آینده متفاوت در بازه یک سال، مهلتی پیش از نخستین گزینه و حداکثر ۵۰ نشانی متفاوت انتخاب کنید.",
+    "error_conflict": "وضعیت نظرسنجی و سقف ۲۵ نظرسنجی را بررسی کنید. برای دیدن تغییرات تازه‌سازی کنید.",
+    "error_unavailable": "نظرسنجی‌ها در دسترس نیستند. حساب و اتصال خود را بررسی کنید.",
+    "error_failed": "نظرسنجی‌ها در دسترس نیستند. دوباره تلاش کنید.",
+    "meeting_title": "عنوان جلسه",
+    "guests": "نشانی‌های ایمیل مهمانان، جداشده با ویرگول",
+    "deadline": "مهلت رأی‌گیری",
+    "suggest": "پیشنهاد زمان پس از مهلت",
+    "option": "گزینه {number}",
+    "create_note": "پس از ساخت، پیوند رأی‌گیری هر مهمان را به‌طور خصوصی با او به اشتراک بگذارید. هر کسی که آن پیوند را دارد می‌تواند رأی را تغییر دهد. هیچ زمانی در تقویم رزرو نمی‌شود.",
+    "create": "ساخت نظرسنجی",
+    "new": "نظرسنجی جدید",
+    "limit": "برای ساخت نظرسنجی دیگر، یک نظرسنجی بسته یا لغوشده را حذف کنید. سقف شما ۲۵ نظرسنجی است.",
+    "refresh_note": "برای باز ماندن رأی‌گیری، نظرسنجی‌هایتان را دست‌کم هر ۳۰ روز تازه‌سازی کنید. تغییر قواعد دسترسی تقویم هم می‌تواند پیوندهای مهمان را تا تازه‌سازی متوقف کند.",
+    "empty": "هنوز نظرسنجی‌ای نیست. از مهمانان بپرسید چه زمان‌هایی برایشان مناسب است.",
+    "poll_open": "{title} (باز)",
+    "poll_expired": "{title} (منقضی)",
+    "poll_closed": "{title} (بسته)",
+    "poll_cancelled": "{title} (لغوشده)",
+    "details": "{minutes} دقیقه، {zone}. مهلت {deadline}. رأی‌داده: {voted} از {total}",
+    "option_counts": "آزاد: {available}، ترجیح: {preferred}",
+    "create_event_for": "ساخت رویداد برای {time}",
+    "create_event": "ساخت رویداد",
+    "link_note": "هر پیوند را فقط برای مهمان خودش بفرستید. هر کسی که آن را دارد می‌تواند به جای او رأی دهد.",
+    "close": "بستن رأی‌گیری",
+    "cancel": "لغو نظرسنجی",
+    "delete": "حذف نظرسنجی",
+    "confirm_close": "تأیید بستن",
+    "confirm_cancel": "تأیید لغو"
+  },
   "meta_description": "وب‌میل خودمیزبان برای ایمیل، تقویم، مخاطبان و فایل‌ها، ساخته‌شده بر پایه JMAP",
   "login": {
     "title": "ایمیل تحت وب",
@@ -26,7 +163,8 @@
       "oauth_issuer_mismatch": "ورود از طریق این ارائه‌دهنده درست پیکربندی نشده است. مدیر باید نشانی صادرکننده (issuer) آن را تنظیم کند.",
       "token_exchange_failed": "رمز عبور و کد پذیرفته شد، اما سرور ایمیل از شروع نشست برای این برنامه خودداری کرد. از مدیر سیستم بخواهید تنظیمات کلاینت OAuth را بررسی کند.",
       "login_refused": "سرور ایمیل این ورود را پیش از بررسی کد شما رد کرد. از مدیر خود بخواهید تنظیمات کلاینت OAuth را بررسی کند.",
-      "primary_sign_in_required": "ابتدا به حساب اصلی خود وارد شوید. این سرور را فقط می‌توان به‌عنوان حساب اضافی افزود."
+      "primary_sign_in_required": "ابتدا به حساب اصلی خود وارد شوید. این سرور را فقط می‌توان به‌عنوان حساب اضافی افزود.",
+      "server_too_old": "Loomix به Stalwart 1.0.3 یا جدیدتر نیاز دارد. Stalwart را به‌روز کنید یا تا آن زمان از Loomix 1.22 استفاده کنید."
     },
     "show_password": "نمایش رمز عبور",
     "hide_password": "مخفی کردن رمز عبور",
@@ -50,19 +188,7 @@
     "or": "یا",
     "sign_in_sso": "ورود با SSO",
     "add_account_title": "افزودن حساب",
-    "add_account_subtitle": "ورود با حساب دیگر",
     "subtitle": "به حساب خود وارد شوید",
-    "version": {
-      "details": "جزئیات نسخه",
-      "version_line": "نسخه: {value}",
-      "build_line": "بیلد: {value}",
-      "latest_line": "جدیدترین: {value}",
-      "copy": "کپی اطلاعات نسخه",
-      "security_update": "به‌روزرسانی امنیتی موجود است",
-      "unsupported": "این نسخه دیگر پشتیبانی نمی‌شود",
-      "new_version": "نسخهٔ جدید موجود است",
-      "release_notes": "یادداشت‌های انتشار"
-    },
     "cancel": "انصراف",
     "website": "وبسایت",
     "imprint": "اطلاعات حقوقی",
@@ -118,13 +244,6 @@
     "reason_max": "از حساب خارج شدید، چون نشست شما به بیشترین مدت خود یعنی {hours, plural, one {# ساعت} other {# ساعت}} رسید.",
     "drafts_not_saved": "یک یا چند پیام باز به‌صورت پیش‌نویس ذخیره نشد.",
     "seconds_left": "{seconds, plural, one {# ثانیه} other {# ثانیه}} مانده"
-  },
-  "totp_reauth": {
-    "title": "نشست منقضی شد",
-    "description": "کد احراز هویت دومرحله‌ای شما تغییر کرده است. برای ادامه، کد جدیدی از برنامهٔ احراز هویت وارد کنید.",
-    "oauth_hint": "برای اینکه این درخواست دوباره نمایش داده نشود، از مدیر بخواهید ورود با OAuth را فعال کند (OAuth داخلی Stalwart یا یک ارائه‌دهندهٔ هویت خارجی).",
-    "code_label": "کد احراز هویت",
-    "verify": "تأیید"
   },
   "ux_p3_words": {
     "appearance_description": "ظاهر {appName} را تغییر دهید.",
@@ -241,6 +360,8 @@
     "mail": "ایمیل",
     "nav_label": "ناوبری",
     "add_app": "برنامه‌ها",
+    "more_apps": "بیشتر",
+    "more_apps_marked": "بیشتر، با موارد جدید",
     "scheduled": "زمان‌بندی شده",
     "unified_all_mail": "همه ایمیل‌ها",
     "unified_all_starred": "همه ستاره‌دارها",
@@ -355,8 +476,6 @@
     "show_popular": "محبوب",
     "show_all": "همه",
     "no_icons_found": "آیکونی یافت نشد",
-    "inline_badge": "داخلی",
-    "tab_badge": "تب",
     "show_on_mobile": "نمایش در موبایل"
   },
   "email_list": {
@@ -409,7 +528,6 @@
     "conversations_count_simple": "{count} مکالمه",
     "no_conversations": "مکالمه‌ای نیست",
     "loading_more": "در حال بارگذاری بیشتر...",
-    "no_more_emails": "ایمیل بیشتری برای بارگذاری نیست",
     "batch_actions": {
       "select": "انتخاب ایمیل‌ها",
       "select_row": "انتخاب {sender}: {subject}",
@@ -418,8 +536,6 @@
       "mark_read": "علامت‌گذاری به عنوان خوانده شده",
       "mark_unread": "علامت‌گذاری به عنوان خوانده نشده",
       "delete": "حذف",
-      "delete_confirm_title": "این ایمیل‌ها حذف شوند؟",
-      "delete_confirm_message": "آیا از حذف {count, plural, one {1 ایمیل} other {# ایمیل}} اطمینان دارید؟",
       "clear_selection": "پاک کردن انتخاب",
       "more": "اقدامات بیشتر برای موارد انتخاب‌شده"
     },
@@ -458,14 +574,6 @@
     "reschedule_send": "باززمان‌بندی",
     "cancel_and_edit": "لغو و ویرایش",
     "cancel_and_compose_again": "لغو و نوشتن مجدد",
-    "confirm_remove": {
-      "delete_title": "{count, plural, one {این ایمیل حذف شود؟} other {# ایمیل حذف شوند؟}}",
-      "delete_message": "{count, plural, one {به سطل زباله منتقل می‌شود.} other {به سطل زباله منتقل می‌شوند.}}",
-      "archive_title": "{count, plural, one {این ایمیل بایگانی شود؟} other {# ایمیل بایگانی شوند؟}}",
-      "archive_message": "{count, plural, one {به بایگانی شما منتقل می‌شود.} other {به بایگانی شما منتقل می‌شوند.}}",
-      "delete": "حذف",
-      "archive": "بایگانی"
-    },
     "status": {
       "folder_loaded": "{folder}: {count, plural, =0 {بدون پیام} other {# پیام}}",
       "search_results": "{count, plural, =0 {نتیجه‌ای نیست} other {# نتیجه}}"
@@ -479,6 +587,10 @@
       "next": "صفحه بعدی",
       "position": "{more, select, yes {صفحه {page} از {pages} یا بیشتر} other {صفحه {page} از {pages}}}"
     }
+  },
+  "category_tab_strip": {
+    "earlier": "دسته‌های قبلی",
+    "later": "دسته‌های بیشتر"
   },
   "mail_list_extra": {
     "selected_conversations": "{count, plural, one {# مکالمه انتخاب شد} other {# مکالمه انتخاب شد}}",
@@ -532,10 +644,13 @@
     "save_pending": "هنوز ذخیره نشده است. Loomix وقتی سرور پاسخ دهد دوباره تلاش می‌کند."
   },
   "email_viewer": {
+    "copy_link_address": "کپی نشانی پیوند",
     "read_receipt": {
       "prompt": "فرستنده درخواست تأیید خواندن کرده است:",
+      "label": "رسید خواندن",
       "send": "ارسال تأیید",
       "ignore": "نادیده گرفتن",
+      "requested_by": "درخواست‌کننده: {address}",
       "sent": "تأیید خواندن ارسال شد.",
       "send_failed": "تأیید خواندن ارسال نشد",
       "mdn_subject": "خوانده شد: {subject}",
@@ -568,6 +683,7 @@
     "read": "خوانده شده",
     "move": "انتقال",
     "print": "چاپ",
+    "print_all": "چاپ همه",
     "view_source": "مشاهده منبع",
     "fullscreen": "تمام‌صفحه",
     "exit_fullscreen": "خروج از تمام‌صفحه",
@@ -578,6 +694,28 @@
     "keyboard_shortcuts": "میانبرهای صفحه کلید",
     "email_source": "منبع ایمیل",
     "draft_banner": "این پیام یک پیش‌نویس است",
+    "own_response": {
+      "replied_on": "شما در {date} به این پیام پاسخ دادید.",
+      "replied": "شما به این پیام پاسخ دادید.",
+      "forwarded_on": "شما این پیام را در {date} هدایت کردید.",
+      "forwarded": "شما این پیام را هدایت کردید."
+    },
+    "license_activation": {
+      "label": "مجوز Loomix",
+      "prompt": "فایل مجوز Loomix پیوست شده است.",
+      "details": "{customer} · {plan}",
+      "replaces_current": "جایگزین مجوز نصب‌شده فعلی روی این سرور می‌شود.",
+      "activate": "فعال‌سازی مجوز",
+      "replace": "جایگزینی مجوز",
+      "activated": "مجوز Loomix روی این سرور فعال شد.",
+      "already_active": "این مجوز Loomix روی این سرور فعال است.",
+      "newer_active": "نسخه جدیدتری از این مجوز Loomix هم‌اکنون روی این سرور فعال است.",
+      "sign_in_prompt": "فایل مجوز Loomix پیوست شده است. برای فعال‌سازی آن روی این سرور وارد پنل مدیریت شوید.",
+      "open_admin": "باز کردن تنظیمات مجوز",
+      "sign_in_admin": "ورود به بخش مدیریت",
+      "read_failed": "خواندن فایل مجوز ممکن نشد.",
+      "activate_failed": "فعال‌سازی مجوز ممکن نشد."
+    },
     "edit_draft": "ویرایش",
     "copy_source": "کپی در کلیپ‌بورد",
     "source_loading": "در حال بارگذاری منبع",
@@ -593,6 +731,7 @@
     "download": "دانلود",
     "download_all": "دانلود همه",
     "download_all_partial": "{count, plural, one {# پیوست از فایل ZIP حذف شد.} other {# پیوست از فایل ZIP حذف شد.}}",
+    "downloading": "در حال بارگیری...",
     "from": "از",
     "to": "به",
     "cc": "رونوشت",
@@ -602,6 +741,7 @@
     "show_details": "نمایش جزئیات",
     "hide_details": "مخفی کردن جزئیات",
     "external_content_warning": "تصاویر و محتوای خارجی مسدود شده‌اند",
+    "external_content_label": "محتوای خارجی",
     "load_external_content": "بارگذاری تصاویر",
     "trust_sender": "همیشه به این فرستنده اعتماد کن",
     "sender_check": {
@@ -960,6 +1100,8 @@
     "plugin_panel_hide": "پنهان کردن پنل افزونه",
     "plugin_panel": "پنل افزونه",
     "copy": "کپی",
+    "quick_reply_saved_to_drafts": "ارسال نشد. در پیش‌نویس‌ها ذخیره شد.",
+    "quick_reply_copy_in_drafts": "یک نسخه در پیش‌نویس‌ها است.",
     "contact_added": "مخاطب افزوده شد",
     "save_to_files": {
       "title": "ذخیره در فایل‌ها",
@@ -1036,11 +1178,39 @@
     "show": "نمایش"
   },
   "mail_p3_actions": {
-    "move_to_inbox": "انتقال به صندوق ورودی",
+    "move_to_inbox": "انتقال به صندوق ورودی"
+  },
+  "remove_questions": {
+    "delete_title": "{count, plural, one {این ایمیل حذف شود؟} other {# ایمیل حذف شوند؟}}",
+    "delete_message": "{count, plural, one {به سطل زباله منتقل می‌شود.} other {به سطل زباله منتقل می‌شوند.}}",
+    "delete_conversation_title": "این گفتگو حذف شود؟",
+    "delete_conversation_message": "پیام‌های آن به سطل زباله منتقل می‌شوند.",
+    "includes_sent": "{count, plural, other {این شامل # پیامی است که فرستاده‌اید.}}",
+    "archive_title": "{count, plural, one {این ایمیل بایگانی شود؟} other {# ایمیل بایگانی شوند؟}}",
+    "archive_message": "{count, plural, one {به بایگانی شما منتقل می‌شود.} other {به بایگانی شما منتقل می‌شوند.}}",
+    "archive_conversation_title": "این گفتگو بایگانی شود؟",
+    "archive_conversation_message": "پیام‌های آن به بایگانی شما منتقل می‌شوند.",
+    "delete": "حذف",
+    "archive": "بایگانی",
+    "delete_confirm_title": "این ایمیل‌ها حذف شوند؟",
+    "delete_confirm_message": "آیا از حذف {count, plural, one {1 ایمیل} other {# ایمیل}} اطمینان دارید؟",
     "delete_forever_title": "این پیام برای همیشه حذف شود؟",
     "delete_forever_batch_title": "{count, plural, one {این پیام برای همیشه حذف شود؟} other {این # پیام برای همیشه حذف شوند؟}}",
     "delete_forever_message": "دیگر نمی‌توانید آن را برگردانید.",
-    "delete_forever_batch_message": "{count, plural, one {دیگر نمی‌توانید آن را برگردانید.} other {دیگر نمی‌توانید آن‌ها را برگردانید.}}"
+    "delete_forever_batch_message": "{count, plural, one {دیگر نمی‌توانید آن را برگردانید.} other {دیگر نمی‌توانید آن‌ها را برگردانید.}}",
+    "delete_conversation_forever_title": "این گفتگو برای همیشه حذف شود؟",
+    "delete_conversation_forever_message": "{count, plural, other {دیگر نمی‌توانید # پیام آن را برگردانید.}}",
+    "delete_mixed_message": "{forever, plural, other {# پیام برای همیشه حذف می‌شود}}، {trash, plural, other {# پیام به سطل زباله منتقل می‌شود}}.",
+    "leave_line": "{count, plural, other {# پیام از {folder} خارج می‌شوند و در پوشه‌های دیگرشان می‌مانند.}}",
+    "leave_title": "حذف از {folder}؟",
+    "remove": "حذف",
+    "delete_conversations_title": "{count, plural, one {این گفتگو حذف شود؟} other {# گفتگو حذف شوند؟}}",
+    "delete_conversations_message": "{count, plural, one {پیام‌های آن به زباله‌دان منتقل می‌شوند.} other {پیام‌های آن‌ها به زباله‌دان منتقل می‌شوند.}}",
+    "delete_conversations_confirm_message": "آیا مطمئن هستید که می‌خواهید {count, plural, one {۱ گفتگو} other {# گفتگو}} را حذف کنید؟",
+    "delete_conversations_forever_title": "{count, plural, one {این گفتگو برای همیشه حذف شود؟} other {این # گفتگو برای همیشه حذف شوند؟}}",
+    "delete_mixed_forever_leave": "{forever, plural, one {# پیام برای همیشه حذف می‌شود} other {# پیام برای همیشه حذف می‌شوند}}، {leave, plural, one {# پیام از {folder} خارج شده و در پوشه دیگر می‌ماند} other {# پیام از {folder} خارج شده و در پوشه‌های دیگر می‌مانند}}.",
+    "delete_mixed_trash_leave": "{trash, plural, one {# پیام به زباله‌دان منتقل می‌شود} other {# پیام به زباله‌دان منتقل می‌شوند}}، {leave, plural, one {# پیام از {folder} خارج شده و در پوشه دیگر می‌ماند} other {# پیام از {folder} خارج شده و در پوشه‌های دیگر می‌مانند}}.",
+    "delete_mixed_all": "{forever, plural, one {# پیام برای همیشه حذف می‌شود} other {# پیام برای همیشه حذف می‌شوند}}، {trash, plural, other {# به زباله‌دان}}، {leave, plural, one {# پیام از {folder} خارج شده و در پوشه دیگر می‌ماند} other {# پیام از {folder} خارج شده و در پوشه‌های دیگر می‌مانند}}."
   },
   "external_mail": {
     "sender_label": "خارجی",
@@ -1079,6 +1249,7 @@
     "pick_required": "انتخاب طبقه‌بندی",
     "required_hint": "سازمان شما طبقه‌بندی را الزامی کرده است.",
     "required_toast": "پیش از ارسال یک طبقه‌بندی انتخاب کنید.",
+    "encryption_required": "این برچسب نیاز به رمزگذاری دارد. هنگام نوشتن پیام، رمزگذاری S/MIME یا OpenPGP را فعال کنید.",
     "quick_reply_needs_label": "این پاسخ به طبقه‌بندی نیاز دارد. همین‌جا یکی انتخاب کنید و سپس ارسال کنید.",
     "forward_needs_label": "طبقه‌بندی الزامی است. پیام را از ویرایشگر ارسال مجدد کنید.",
     "received_hint": "برنامه ایمیل فرستنده آن را تعیین کرده است. هر کسی می‌تواند طبقه‌بندی تعیین کند، پس چیزی را ثابت نمی‌کند."
@@ -1128,6 +1299,7 @@
     "to_placeholder": "آدرس ایمیل گیرندگان",
     "cc_placeholder": "گیرندگان رونوشت",
     "bcc_placeholder": "گیرندگان رونوشت مخفی",
+    "domain_typo_hint": "منظورتان {address} بود؟",
     "subject_placeholder": "موضوع",
     "cc_label": "رونوشت:",
     "bcc_label": "رونوشت مخفی:",
@@ -1163,6 +1335,8 @@
     "attach_from_device": "بارگذاری از این دستگاه",
     "templates_menu": "قالب‌ها",
     "insert_template": "درج قالب…",
+    "signature": "امضا",
+    "insert_signature": "درج امضا",
     "options": "گزینه‌ها",
     "tags": "برچسب‌ها",
     "option_plain_text": "متن ساده",
@@ -1198,6 +1372,7 @@
     "drop_files": "فایل‌ها را اینجا رها کنید",
     "show_less": "نمایش کمتر",
     "send_failed": "ارسال ایمیل ناموفق بود",
+    "send_changed_while_sending": "پیام در حین ارسال تغییر کرد. آن را بررسی کنید و دوباره بفرستید.",
     "send_timeout": "سرور دیگر پاسخ نمی‌دهد. پیش از ارسال دوباره، پوشهٔ ارسال‌شده‌ها را بررسی کنید — ممکن است پیام ارسال شده باشد.",
     "submission_quota": "سرور برای این حساب سوابق بیش از حدی از پیام‌های ارسال‌شده دارد. Loomix هر کدام را که می‌توانست حذف کرد؛ اگر این وضعیت ادامه یافت، از مدیر سیستم بخواهید سقف ارسال ایمیل را افزایش دهد.",
     "submission_limit": "سرور از ارسال پیام خودداری کرد، زیرا به یک محدودیت رسیده است: {reason}",
@@ -1245,7 +1420,11 @@
     },
     "placeholder_words": {
       "before": [],
-      "after": ["شما", "وارد کنید", "اضافه کنید"],
+      "after": [
+        "شما",
+        "وارد کنید",
+        "اضافه کنید"
+      ],
       "unfinished": []
     },
     "schedule_send": "زمان‌بندی ارسال",
@@ -1302,6 +1481,7 @@
       "link_address": "نشانی پیوند",
       "link_text": "متن",
       "link_invalid": "نشانی نباید فاصله داشته باشد",
+      "link_unsupported": "این نشانی نمی‌تواند پیوند باشد. برای یک فایل یا پوشهٔ شبکه، مسیر را به‌صورت متن بنویسید.",
       "table": "جدول",
       "format_painter": "کپی قالب",
       "clear_formatting": "پاک کردن قالب‌بندی",
@@ -1404,7 +1584,6 @@
   "compose_dock": {
     "open_draft": "باز کردن",
     "reply_type": "نوع پاسخ: {kind}",
-    "resize_reply": "تغییر اندازهٔ پاسخ",
     "fields_menu": "فیلدهای بیشتر"
   },
   "confirm_dialog": {
@@ -1458,6 +1637,16 @@
     "source_copied": "منبع در کلیپ‌بورد کپی شد",
     "error_sending": "ارسال ایمیل ناموفق بود",
     "error_deleting": "حذف ایمیل ناموفق بود",
+    "some_not_deleted": "{count, plural, one {# پیام حذف نشد} other {# پیام حذف نشد}}",
+    "deleted_mixed": "{forever, plural, other {# پیام برای همیشه حذف شد}}، {trash, plural, other {# پیام به سطل زباله منتقل شد}}",
+    "server_said": "پاسخ سرور: {reason}",
+    "delete_refused": "سرور بدون ذکر دلیل از حذف آن‌ها خودداری کرد.",
+    "delete_trash_missing": "یکی از حساب‌ها پوشه سطل زباله ندارد.",
+    "spam_own_copies": "{count, plural, other {به‌عنوان هرزنامه گزارش نشد: این پیام‌ها را خودتان فرستاده‌اید.}}",
+    "row_only_drafts": "{count, plural, other {تغییری نکرد: این‌ها پیش‌نویس هستند. برای تغییرشان پیش‌نویس‌ها را باز کنید.}}",
+    "archive_own_copies": "{count, plural, other {بایگانی نشد: این پیام‌ها را خودتان فرستاده‌اید و در ارسال‌شده می‌مانند.}}",
+    "left_folder": "{count, plural, other {# پیام از {folder} برداشته شد. در پوشه‌های دیگرشان می‌مانند.}}",
+    "plugin_stopped_action": "یک افزونه این عمل را متوقف کرد.",
     "error_loading": "بارگذاری ایمیل‌ها ناموفق بود",
     "new_email": "ایمیل جدید",
     "new_email_from": "از {sender}",
@@ -1479,15 +1668,6 @@
     "email_tagged": "ایمیل برچسب‌گذاری شد",
     "emails_tagged": "{count} ایمیل برچسب‌گذاری شد",
     "tag_failed": "برچسب‌گذاری ناموفق بود",
-    "identity_created": "هویت ایجاد شد",
-    "identity_updated": "هویت به‌روزرسانی شد",
-    "identity_deleted": "هویت حذف شد",
-    "identity_set_primary": "هویت اصلی به‌روزرسانی شد",
-    "identity_create_failed": "ایجاد هویت ناموفق بود: {error}",
-    "identity_update_failed": "به‌روزرسانی هویت ناموفق بود: {error}",
-    "identity_delete_failed": "حذف هویت ناموفق بود: {error}",
-    "identity_unauthorized": "شما مجاز به ارسال از این آدرس ایمیل نیستید",
-    "identity_not_found": "هویت یافت نشد",
     "vacation_saved": "تنظیمات غیبت ذخیره شد",
     "vacation_save_failed": "ذخیره تنظیمات غیبت ناموفق بود",
     "filters_saved": "فیلترها ذخیره شدند",
@@ -1518,7 +1698,10 @@
     "emails_marked_unread": "{count, plural, other {# ایمیل خوانده نشده علامت‌گذاری شد}}",
     "tag_removed": "برچسب برداشته شد",
     "tag_removed_count": "{count, plural, other {برچسب از # ایمیل برداشته شد}}",
-    "new_mail_count": "{count, plural, other {# پیام جدید}}"
+    "new_mail_count": "{count, plural, other {# پیام جدید}}",
+    "deleted_mixed_forever_leave": "{forever, plural, one {# پیام برای همیشه حذف شد} other {# پیام برای همیشه حذف شدند}}، {leave, plural, other {# از {folder} حذف شد}}",
+    "deleted_mixed_trash_leave": "{trash, plural, one {# پیام به زباله‌دان منتقل شد} other {# پیام به زباله‌دان منتقل شدند}}، {leave, plural, other {# از {folder} حذف شد}}",
+    "deleted_mixed_all": "{forever, plural, one {# پیام برای همیشه حذف شد} other {# پیام برای همیشه حذف شدند}}، {trash, plural, other {# به زباله‌دان}}، {leave, plural, other {# از {folder} حذف شد}}"
   },
   "org_notice": {
     "label": "اطلاعیه",
@@ -1564,8 +1747,7 @@
     "edit_as_html": "ویرایش به‌صورت HTML",
     "edit_formatted": "بازگشت به ویرایشگر قالب‌بندی",
     "html_source_label": "امضا به‌صورت HTML",
-    "signature_size": "{bytes} از {max} بایت استفاده شده",
-    "signature_too_long": "برای سرور بیش از حد طولانی است ({bytes} از {max} بایت). کوتاه‌ترش کنید."
+    "signature_refused": "سرور امضایی به این طول را نپذیرفت ({bytes} بایت). کوتاه‌ترش کنید."
   },
   "retention_notice": {
     "line": "پیام‌های اینجا {count, plural, one {# روز} other {# روز}} پس از انتقال به اینجا حذف می‌شوند."
@@ -1813,15 +1995,7 @@
         "description": "انتخاب‌گر حساب در بالای نوار کناری پوشه‌ها را مخفی کنید"
       },
       "sidebar_account_switcher": {
-        "label": "تعویض حساب در بالای نوار کناری",
-        "description": "تعویض حساب را بالای پوشه‌ها و دکمه گرد «ایمیل جدید» را روی فهرست پیام‌ها نشان می‌دهد. با خاموش کردن آن، «ایمیل جدید» به‌جای آن بالای پوشه‌ها قرار می‌گیرد."
-      },
-      "compose_placement": {
-        "label": "دکمه ایمیل جدید",
-        "description": "جای دکمه ایمیل جدید روی رایانه. در تلفن همیشه روی فهرست پیام‌ها است.",
-        "floating": "روی فهرست پیام‌ها",
-        "sidebar": "بالای نوار پوشه‌ها",
-        "rail": "بالای نوار ناوبری"
+        "label": "تعویض حساب در بالای نوار کناری"
       },
       "show_rail_account_list": {
         "label": "نمایش آواتار حساب‌ها در نوار ناوبری",
@@ -2018,20 +2192,21 @@
         "error_not_granted": "اعلان‌ها مجاز نشدند، پس اعلان فوری خاموش می‌ماند.",
         "error_verification_timeout": "سرور ایمیل این دستگاه را به‌موقع تأیید نکرد، پس اعلان فوری خاموش می‌ماند. یک دقیقه دیگر دوباره امتحان کنید.",
         "error_relay": "در حال حاضر دسترسی به رله اعلان ممکن نیست، پس اعلان فوری خاموش می‌ماند. بعداً دوباره امتحان کنید.",
+        "error_push_service": "این مرورگر نتوانست به سرویس پوش خود دسترسی پیدا کند، بنابراین پوش خاموش می‌ماند. در Brave، گزینه \"Use Google services for push messaging\" را در بخش حریم خصوصی و امنیت روشن کنید و مرورگر را دوباره راه‌اندازی کنید. در غیر این صورت، بررسی کنید که VPN، دیوار آتش یا مسدودکننده محتوا آن را مسدود نکرده باشد، یا از مرورگر دیگری استفاده کنید.",
         "error_teardown": "اعلان فوری در این مرورگر خاموش شد، اما دسترسی به سرور ایمیل یا رله ممکن نبود. ممکن است تا چند روز اعلان‌ها برسند. برای قطع زودتر آن‌ها، وقتی دوباره آنلاین شدید تنظیمات پیشرفته را روشن کنید و این دستگاه را در بخش دستگاه‌های ثبت‌شده لغو کنید."
       },
       "push_all": {
-          "title": "All accounts",
-          "description": "Turn push on or off for several accounts at once. One browser subscription serves them all.",
-          "select_all": "Select every connected account",
-          "state_on": "notifications on",
-          "state_off": "notifications off",
-          "enable_selected": "Enable for selected",
-          "disable_selected": "Disable for selected",
-          "result_enabled": "Notifications enabled for {count} accounts.",
-          "result_partial": "Enabled for {enabled} accounts; {failed} could not be enabled.",
-          "result_disabled": "Notifications disabled for {count} accounts."
-        },
+        "title": "All accounts",
+        "description": "Turn push on or off for several accounts at once. One browser subscription serves them all.",
+        "select_all": "Select every connected account",
+        "state_on": "notifications on",
+        "state_off": "notifications off",
+        "enable_selected": "Enable for selected",
+        "disable_selected": "Disable for selected",
+        "result_enabled": "Notifications enabled for {count} accounts.",
+        "result_partial": "Enabled for {enabled} accounts; {failed} could not be enabled.",
+        "result_disabled": "Notifications disabled for {count} accounts."
+      },
       "sound_selection": {
         "title": "صدا",
         "description": "صدای پخش شده برای اعلان‌ها",
@@ -2111,14 +2286,14 @@
         "unread_first": "اول خوانده‌نشده‌ها"
       },
       "unread_section_size": {
-        "label": "پیام‌های خوانده‌نشده نمایش‌داده‌شده",
-        "description": "چند پیام از جدیدترین پیام‌های خوانده‌نشده در بخش «اول خوانده‌نشده‌ها» نشان داده شود",
         "5": "۵ پیام",
         "10": "۱۰ پیام",
         "15": "۱۵ پیام",
         "20": "۲۰ پیام",
         "25": "۲۵ پیام",
-        "50": "۵۰ پیام"
+        "50": "۵۰ پیام",
+        "label": "پیام‌های خوانده‌نشده نمایش‌داده‌شده",
+        "description": "چند پیام از جدیدترین پیام‌های خوانده‌نشده در بخش «اول خوانده‌نشده‌ها» نشان داده شود"
       },
       "clear_search_on_folder_change": {
         "label": "پاک کردن جستجو هنگام تغییر پوشه",
@@ -2231,7 +2406,7 @@
       },
       "reply_under_message": {
         "label": "پاسخ‌ها زیر پیام",
-        "description": "پاسخ یا ارسال مجدد زیر پیام خودش باز می‌شود و آن پیام بالای آن خوانا می‌ماند. در حالت خاموش، مانند یک پیام جدید کل پنل مطالعه را می‌گیرد."
+        "description": "پاسخ یا ارسال مجدد زیر پیام خودش باز می‌شود و آن پیام بالای آن به یک خط جمع می‌شود. در حالت خاموش، مانند یک پیام جدید کل پنل مطالعه را می‌گیرد."
       },
       "quick_reply": {
         "label": "پاسخ سریع",
@@ -2271,6 +2446,7 @@
         "label": "جداکننده امضا",
         "description": "پیشوند \"-- \""
       },
+      "allow_sub_addressing": "به کاربران اجازه دهید هنگام نوشتن ایمیل برچسبی مانند ‎+tag به نشانی فرستنده اضافه کنند.",
       "sub_address_delimiter": {
         "label": "جداکننده زیرآدرس",
         "description": "کاراکتری که نام کاربری را از برچسب زیرآدرس جدا می‌کند. با جداکننده‌ای که سرور ایمیل شما استفاده می‌کند مطابقت دهید (مثلاً user{delimiter}tag@domain.com).",
@@ -2295,6 +2471,14 @@
       "always_light_mode": {
         "label": "حالت روشن برای ایمیل‌ها",
         "description": "نمایش ایمیل‌ها و متنی که می‌نویسید روی پس‌زمینه روشن، حتی وقتی برنامه در حالت تاریک است"
+      },
+      "always_collapse_quotes": {
+        "label": "همیشه متن نقل‌قول‌شده جمع شود",
+        "description": "متن نقل‌قول‌شده را پشت ••• پنهان می‌کند، حتی وقتی پاسخ یا امضایی پس از آن آمده باشد. اگر خاموش باشد، فقط نقل‌قول انتهای پیام جمع می‌شود."
+      },
+      "show_conversation": {
+        "label": "نمایش کل گفتگو",
+        "description": "پیام را همراه با دیگر پیام‌های گفتگویش باز می‌کند. اگر خاموش باشد، فقط پیامی که باز می‌کنید نشان داده می‌شود."
       },
       "external_content": {
         "label": "محتوای خارجی",
@@ -2390,9 +2574,21 @@
         "label": "پیشنهاد گیرندگان از صندوق‌های پستی اشتراکی",
         "description": "وقتی از نشانی یک صندوق پستی اشتراکی ارسال می‌کنید، افرادی که این صندوق به آن‌ها نامه نوشته هم پیشنهاد می‌شوند. هنگام ورود، پیام‌های اخیر پوشه ارسال شده هر صندوق پستی اشتراکی خوانده می‌شود."
       },
+      "collect_recipient_addresses": {
+        "label": "جمع‌آوری نشانی‌هایی که به آن‌ها می‌نویسید",
+        "description": "کسانی که به آن‌ها نامه می‌فرستید و در هیچ‌یک از دفترچه‌های نشانی شما نیستند، در دفترچهٔ نشانی «Collected Addresses» روی سرور نگه داشته می‌شوند و هنگام نوشتن پیشنهاد می‌شوند. با خاموش کردن این گزینه چیز تازه‌ای جمع نمی‌شود؛ موارد موجود را می‌توانید در مخاطبین حذف کنید."
+      },
       "hide_inline_image_attachments": {
         "label": "مخفی کردن تصاویر داخلی",
         "description": "عدم نمایش به عنوان پیوست"
+      },
+      "attachment_actions": {
+        "label": "دکمه‌های پیوست",
+        "description": "انتخاب کنید پیوست بالای پیام کدام دکمه‌ها را نشان دهد. کلیک روی پیوست همچنان آن را باز می‌کند",
+        "download": "دانلود",
+        "save_to_files": "ذخیره در فایل‌ها",
+        "rename": "تغییر نام",
+        "copy_as_file": "کپی به‌صورت فایل"
       },
       "attachment_image_previews": {
         "label": "پیش‌نمایش تصویر پیوست",
@@ -2537,9 +2733,6 @@
         "title": "اشتراکی با من",
         "description": "حساب‌های گروهی",
         "shared_label": "حساب اشتراکی"
-      },
-      "sections": {
-        "addresses": "نشانی‌های ایمیل"
       }
     },
     "scoped": {
@@ -2694,7 +2887,6 @@
         "enabled": "فعال شد",
         "disabled_success": "غیرفعال شد",
         "error": "خطا",
-        "algorithm_label": "الگوریتم رمزنگاری",
         "encrypt_on_append": "رمزنگاری ایمیل‌های جدید هنگام بارگذاری",
         "allow_spam_training": "اجازه به آموزش هرزنامه پیش از رمزنگاری ایمیل‌ها",
         "enable_encryption": "فعال‌سازی رمزنگاری",
@@ -2772,19 +2964,9 @@
       }
     },
     "identities": {
-      "description": "مدیریت آدرس‌های ایمیلی که می‌توانید از آنها ارسال کنید",
-      "identities_count": {
-        "label": "هویت‌های شما",
-        "description": "آدرس‌های ایمیل پیکربندی شده برای ارسال",
-        "count_zero": "بدون هویت",
-        "count_one": "۱ هویت",
-        "count_other": "{count} هویت"
-      },
-      "manage": "مدیریت هویت‌ها",
       "sub_addressing": {
         "label": "زیرآدرس‌دهی",
-        "description": "استفاده از برچسب‌هایی مثل user+tag@domain.com برای سازمان‌دهی ایمیل‌های ورودی",
-        "learn_more": "بیشتر بدانید"
+        "description": "استفاده از برچسب‌هایی مثل user+tag@domain.com برای سازمان‌دهی ایمیل‌های ورودی"
       }
     },
     "vacation": {
@@ -2797,6 +2979,8 @@
         "label": "ارسال پاسخ خودکار",
         "description": "ارسال پاسخ خودکار به افرادی که به شما ایمیل می‌زنند",
         "active": "فعال",
+        "scheduled": "زمان‌بندی‌شده",
+        "expired": "منقضی‌شده",
         "inactive": "غیرفعال"
       },
       "date_range": {
@@ -3191,7 +3375,6 @@
         "stop": "قوانین بعدی اعمال نشوند"
       },
       "move_to_folder": "انتخاب پوشه",
-      "copy_to_folder": "انتخاب پوشه",
       "forward_to": "ارسال به آدرس ایمیل",
       "forward_placeholder": "email@example.com",
       "forward_keep_copy": "نگه‌داشتن یک نسخه",
@@ -3199,23 +3382,15 @@
       "forward_unavailable": "این سرور اجازهٔ بازارسال نمی‌دهد. اقدام‌های بازارسال در قانون‌های فیلتر اثری ندارند.",
       "reject_message": "پیام رد",
       "reject_placeholder": "ایمیل شما رد شد",
-      "label_name": "نام برچسب",
       "label_placeholder": "انتخاب برچسب",
       "header_name": "نام هدر",
       "condition_value": "مقدار شرط",
       "header_placeholder": "مثال: X-Mailing-List",
       "size_bytes": "حجم به بایت",
-      "system_managed": "قانون مدیریت شده توسط سیستم",
       "opaque_warning": "این اسکریپت خارج از ویرایشگر بصری ویرایش شده. فقط ویرایش خام Sieve در دسترس است.",
       "open_sieve_editor": "باز کردن ویرایشگر خام Sieve",
       "fetch_error": "بارگذاری فیلترها ناموفق بود",
-      "expanded_view": "نمای گسترده",
-      "show_rule_details": "نمایش شرط‌ها و کارهای هر قانون",
-      "expanded_view_description": "نمایش قوانین فیلتر با بلوک‌های شرط و عملیات جزئی",
-      "if": "اگر",
       "then": "آنگاه",
-      "match_all_conditions": "همه مطابقت دارند",
-      "match_any_condition": "هر کدام مطابقت دارد",
       "and": "و",
       "or": "یا",
       "cancel": "انصراف",
@@ -3235,11 +3410,6 @@
       "validation_action_reject": "پیام رد را وارد کنید",
       "validation_header_name": "نام هدر فقط می‌تواند شامل حروف A-Z، ارقام، خط تیره و زیرخط باشد",
       "validation_regex": "این عبارت باقاعده معتبر نیست",
-      "templates_section": "شروع از قالب",
-      "template_newsletters": "انتقال خبرنامه‌ها به پوشه",
-      "template_receipts": "بایگانی خودکار رسیدها",
-      "template_important": "علامت‌گذاری ایمیل‌های مهم",
-      "template_notifications": "فیلتر اعلان‌ها",
       "sieve_editor": {
         "title": "ویرایشگر اسکریپت Sieve",
         "warning": "ویرایش اسکریپت خام Sieve ممکن است ویرایش بصری را مختل کند. تغییرات اینجا ویرایشگر بصری را بازنویسی می‌کند.",
@@ -3254,11 +3424,11 @@
         "overwrite_message": "این اسکریپت دیگر قوانینی را که در ویرایشگر بصری ساخته‌اید ندارد. ذخیرهٔ آن جایگزین آن‌ها می‌شود و قابل بازگشت نیست.",
         "validation_failed": "درخواست اعتبارسنجی ناموفق بود"
       },
-      "rule_summary": {
-        "conditions_count": "{count, plural, one {# شرط} other {# شرط}}",
-        "actions_count": "{count, plural, one {# عملیات} other {# عملیات}}"
-      },
-      "origin_external": "خارجی",
+      "and_more": "و {count} مورد دیگر",
+      "script_rule": "به‌صورت اسکریپت نوشته شده",
+      "made_elsewhere": "در برنامه‌ای دیگر ساخته شده",
+      "show_script": "نمایش اسکریپت",
+      "script_mode_title": "فیلترهای شما یک اسکریپت است",
       "managed_by_tooltip": "مدیریت شده توسط {source}. در آن برنامه ویرایش کنید یا از ویرایشگر خام Sieve استفاده کنید.",
       "server_rules": "قوانین سرور",
       "server_rules_description": "ارائه‌دهندهٔ ایمیل شما این‌ها را افزوده است. پیش از فیلترهای شما اجرا می‌شوند و اینجا قابل تغییر نیستند.",
@@ -3279,7 +3449,6 @@
       "suggest_cc": "رونوشت {address}",
       "suggest_list": "List-Id",
       "suggest_domain": "@{domain}",
-      "period_title": "بازه زمانی",
       "period_start": "تاریخ شروع",
       "period_end": "تاریخ پایان",
       "validation_period_order": "تاریخ پایان باید بعد از تاریخ شروع باشد",
@@ -3325,7 +3494,28 @@
         "trash_confirm": "{count, plural, one {با این کار # پیام موجود به زباله‌دان منتقل می‌شود.} other {با این کار # پیام موجود به زباله‌دان منتقل می‌شوند.}}",
         "trash_confirm_partial": "{count, plural, =0 {با این کار هر پیام موجودی که با قاعده مطابقت دارد به زباله‌دان منتقل می‌شود.} other {با این کار دست‌کم # پیام موجود به زباله‌دان منتقل می‌شوند.}}",
         "trash_button": "ذخیره و انتقال به زباله‌دان",
-        "delivered_to_new_only": "این قاعده فقط روی نامه‌های جدید کار می‌کند. نامهٔ تحویل‌شده نشانی‌ای را که به آن تحویل شده نگه نمی‌دارد."
+        "delivered_to_new_only": "این قاعده فقط روی نامه‌های جدید کار می‌کند. نامهٔ تحویل‌شده نشانی‌ای را که به آن تحویل شده نگه نمی‌دارد.",
+        "pick_question": "با بخشی از ایمیل‌های تازه‌تان چه شود؟",
+        "intent_move": "انتقال ایمیل به یک پوشه",
+        "intent_move_hint": "مثل خبرنامه‌ها به پوشه خبرنامه",
+        "intent_tag": "برچسب‌زدن به ایمیل‌های یک موضوع",
+        "intent_tag_hint": "بر اساس واژه‌های موضوع",
+        "intent_star": "ستاره‌دارکردن ایمیل‌های فردی مهم",
+        "intent_star_hint": "تا در فهرست به چشم بیاید",
+        "intent_read": "علامت‌گذاری ایمیل به‌عنوان خوانده‌شده",
+        "intent_read_hint": "می‌رسد بی‌آنکه تازه حساب شود",
+        "intent_forward": "بازارسال ایمیل به نشانی دیگر",
+        "intent_forward_hint": "با نگه‌داشتن رونوشت یا بدون آن",
+        "intent_delete": "حذف ایمیل‌های یک فرستنده",
+        "intent_delete_hint": "به زباله‌دان می‌رود، نه صندوق ورودی",
+        "intent_other": "چیز دیگر",
+        "intent_other_hint": "شرط‌ها و کارهای خودتان را ترکیب کنید",
+        "what_happens": "چه می‌شود",
+        "which_mail": "کدام ایمیل‌ها",
+        "add_action": "افزودن کار",
+        "remove_action": "حذف {action}",
+        "more_options": "گزینه‌های بیشتر",
+        "back": "بازگشت"
       }
     },
     "templates": {
@@ -3344,6 +3534,10 @@
       "recipients_placeholder": "email@example.com",
       "identity": "ارسال به عنوان",
       "default_identity": "هویت پیش‌فرض",
+      "sender_member": "هویت خود هر عضو",
+      "sender_mailbox": "این صندوق پستی ({email})",
+      "sender_static": "یک نشانی ثابت",
+      "sender_address": "نشانی فرستنده",
       "favorite": "مورد علاقه",
       "cancel": "انصراف",
       "create": "ایجاد",
@@ -3358,7 +3552,8 @@
       "import": "وارد کردن",
       "validation": {
         "empty": "نام قالب الزامی است",
-        "too_long": "نام قالب باید ۲۰۰ کاراکتر یا کمتر باشد"
+        "too_long": "نام قالب باید ۲۰۰ کاراکتر یا کمتر باشد",
+        "invalid_sender": "یک نشانی ایمیل معتبر وارد کنید"
       }
     },
     "files": {
@@ -3882,7 +4077,6 @@
   },
   "setup": {
     "title": "راه‌اندازی Loomix Mail",
-    "subtitle": "نمونهٔ وب‌میل خود را از مرورگر پیکربندی کنید.",
     "loading": "در حال بارگذاری…",
     "back": "بازگشت",
     "next": "بعدی",
@@ -3890,18 +4084,24 @@
     "show": "نمایش",
     "hide": "پنهان کردن",
     "remove": "حذف",
-    "on": "روشن",
-    "off": "خاموش",
     "dismiss": "بستن",
     "unknown_error": "خطای ناشناخته",
     "steps": {
-      "welcome": "خوش آمدید",
-      "server": "سرور",
+      "server": "سرور ایمیل",
       "auth": "ورود",
-      "security": "امنیت",
-      "logging": "گزارش‌ها",
-      "branding": "هویت بصری",
-      "review": "بازبینی"
+      "password": "گذرواژه مدیر"
+    },
+    "more": {
+      "title": "تنظیمات بیشتر",
+      "secret_own": "رمز نشست شخصی",
+      "logs": "گزارش‌ها با قالب {format} از سطح {level}",
+      "branding_default": "برند Loomix",
+      "branding_custom": "برند خودتان",
+      "sync_off": "همگام‌سازی تنظیمات خاموش",
+      "telemetry_on": "آمار استفاده روشن",
+      "locked": "پیکربندی قفل شده",
+      "save_failed": "ذخیره {section} ممکن نشد: {reason}",
+      "secret_too_short": "رمز نشست باید دست‌کم {count} نویسه باشد. آن را دوباره بسازید یا رمز بلندتری بچسبانید."
     },
     "read_only": {
       "title": "پیکربندی فقط‌خواندنی است",
@@ -3911,8 +4111,8 @@
       "title": "همه‌چیز آماده است",
       "body": "{appName} پیکربندی شده و آمادهٔ استفاده است.",
       "admin_sign_in": "ورود به داشبورد مدیریت",
-      "webmail_login": "باز کردن صفحهٔ ورود وب‌میل",
-      "redirecting": "در حال انتقال به داشبورد مدیریت…"
+      "open_admin": "باز کردن داشبورد مدیریت",
+      "webmail_login": "باز کردن صفحهٔ ورود وب‌میل"
     },
     "already": {
       "title": "راه‌اندازی قبلاً کامل شده است",
@@ -3925,7 +4125,7 @@
       "continue_http": "ادامه با HTTP"
     },
     "errors": {
-      "token_expired": "این توکن راه‌اندازی دیگر معتبر نیست. کانتینر را دوباره راه‌اندازی کنید تا توکن تازه‌ای در گزارش‌ها بگیرید.",
+      "token_expired": "این توکن مطابقت ندارد. آن را دوباره از لاگ‌های کانتینر، از خطی که با \"Token:\" شروع می‌شود، کپی کنید. هر توکن یک ساعت اعتبار دارد؛ پس از آن کانتینر را دوباره راه‌اندازی کنید تا توکن جدید بگیرید.",
       "session_expired": "نشست راه‌اندازی منقضی شده است. برای ادامه، توکن راه‌اندازی را دوباره بچسبانید.",
       "token_required": "برای ادامه، توکن راه‌اندازی نمایش‌داده‌شده در گزارش‌های کانتینر را بچسبانید.",
       "already_finished": "راه‌اندازی قبلاً تمام شده است. برای ورود، صفحه را دوباره بارگذاری کنید.",
@@ -3943,7 +4143,6 @@
       "continue": "ادامه"
     },
     "server": {
-      "title": "سرور",
       "subtitle": "جایی که نامه‌های شما هستند.",
       "app_name": "نام برنامه",
       "url_label": "نشانی URL سرور JMAP",
@@ -3954,6 +4153,13 @@
       "probe_not_jmap": "به سرور رسیدیم، اما به نظر نمی‌رسد نقطهٔ پایانی JMAP باشد.",
       "probe_invalid": "این نشانی معتبر نیست. باید با http:// یا https:// شروع شود.",
       "probe_unreachable": "اتصال به این نشانی ممکن نشد. نشانی و روشن بودن سرور را بررسی کنید.",
+      "unreachable_dns": "{host} پیدا نشد. املا و وجود رکورد DNS را بررسی کنید.",
+      "unreachable_refused": "{host} اتصال را رد کرد. پورت و روشن بودن سرور ایمیل را بررسی کنید.",
+      "unreachable_refused_local": "هیچ چیزی در {host} پاسخ نمی‌دهد. در Docker، localhost خود کانتینر Loomix است: از نام میزبان یا نام سرویس سرور ایمیل استفاده کنید.",
+      "unreachable_timeout": "{host} در ۵ ثانیه پاسخ نداد. نشانی را بررسی کنید و مطمئن شوید هیچ دیواره‌آتشی این سرور را مسدود نکرده است.",
+      "unreachable_tls": "گواهی TLS ‏{host} قابل اعتماد نیست. از گواهی یک CA عمومی استفاده کنید یا CA خود را با NODE_EXTRA_CA_CERTS اضافه کنید.",
+      "unreachable_port": "{host} پورت یک پروتکل دیگر مثل IMAP یا SMTP است. JMAP روی HTTPS کار می‌کند، معمولاً روی پورت 443.",
+      "unreachable_redirect": "{host} به میزبان دیگری هدایت می‌کند. نشانی مقصد هدایت را وارد کنید.",
       "not_jmap_hint": "این وقتی پیش می‌آید که یک پراکسی معکوس JMAP را روی همان دامنه جداگانه مسیریابی کند. وگرنه معمولاً نشانی اشتباه است.",
       "not_jmap_confirm": "مطمئنم این نشانی درست است، در هر حال ادامه بده.",
       "http_title": "این نشانی از HTTP رمزنگاری‌نشده استفاده می‌کند.",
@@ -3984,7 +4190,6 @@
       "stalwart_hint": "صفحهٔ امنیت (گذرواژه، احراز هویت دومرحله‌ای و گذرواژه‌های برنامه) و بازیابی موارد حذف‌شده را اضافه می‌کند. روی سرورهای دیگر هم بی‌خطر است."
     },
     "auth": {
-      "title": "احراز هویت",
       "subtitle": "ورود با گذرواژه همیشه در دسترس است. OAuth/OIDC اختیاری است.",
       "oauth": "فعال کردن OAuth2 / OpenID Connect",
       "oauth_only": "فقط OAuth (پنهان کردن فرم گذرواژه)",
@@ -3993,7 +4198,14 @@
       "client_secret_hint": "برای کلاینت‌های عمومی که فقط از PKCE استفاده می‌کنند خالی بگذارید.",
       "client_secret_placeholder": "رمز را بچسبانید",
       "issuer": "نشانی صادرکنندهٔ OAuth",
-      "issuer_hint": "برای ارائه‌دهندگان هویت بیرونی (Keycloak، Authentik، Entra ID و غیره)."
+      "issuer_hint": "برای ارائه‌دهندگان هویت بیرونی (Keycloak، Authentik، Entra ID و غیره).",
+      "redirect_uris": "نشانی‌های URI بازگشت",
+      "redirect_uris_hint": "این‌ها را نزد ارائه‌دهنده هویت ثبت کنید. ورود از نشانی مربوط به زبان کاربر استفاده می‌کند.",
+      "redirect_uris_show_all": "نمایش همه ({count})",
+      "copy": "کپی",
+      "copy_uri": "کپی {uri}",
+      "copied": "کپی شد",
+      "copy_failed": "مرورگر اینجا اجازه کپی نمی‌دهد. نشانی انتخاب شده است: Ctrl+C را بزنید."
     },
     "security": {
       "title": "امنیت و نشست‌ها",
@@ -4044,39 +4256,6 @@
       "url_placeholder": "https://… یا /branding/file.svg"
     },
     "review": {
-      "title": "تقریباً تمام شد",
-      "subtitle": "تنظیمات را بازبینی کنید، گذرواژهٔ مدیر را انتخاب کنید و اعمال کنید.",
-      "server": "سرور",
-      "app_name": "نام برنامه",
-      "jmap_server": "سرور JMAP",
-      "additional": "سرورهای بیشتر",
-      "additional_count": "{count} پیکربندی شده",
-      "additional_auto_pick": "{count} پیکربندی شده · انتخاب بر اساس دامنه",
-      "stalwart": "قابلیت‌های Stalwart",
-      "auth": "احراز هویت",
-      "method": "روش",
-      "oauth_only": "فقط OAuth",
-      "password_oauth": "گذرواژه + OAuth",
-      "password_only": "فقط گذرواژه",
-      "client_id": "شناسهٔ کلاینت OAuth",
-      "security": "امنیت",
-      "secret": "رمز نشست",
-      "configured": "پیکربندی شده",
-      "not_set": "تنظیم نشده",
-      "remember_me": "مرا به خاطر بسپار",
-      "available": "در دسترس",
-      "disabled": "غیرفعال",
-      "sync": "همگام‌سازی تنظیمات",
-      "needs_secret": "به رمز نشست نیاز دارد",
-      "telemetry": "تله‌متری ناشناس",
-      "logging": "گزارش‌ها",
-      "format": "قالب",
-      "level": "سطح",
-      "branding": "هویت بصری",
-      "customizations": "سفارشی‌سازی‌ها",
-      "custom_assets": "پرونده‌های سفارشی پیکربندی شده",
-      "defaults": "مقادیر پیش‌فرض",
-      "company": "نام شرکت",
       "password_title": "گذرواژهٔ مدیر را انتخاب کنید",
       "password_hint": "با آن در <code>{path}</code> وارد می‌شوید. دست‌کم ۸ نویسه.",
       "new_password": "گذرواژهٔ جدید",
@@ -4132,6 +4311,7 @@
     "delete": "حذف",
     "delete_conversation": "حذف گفتگو",
     "delete_conversation_forever": "حذف گفتگو برای همیشه",
+    "move_conversation": "انتقال گفتگو به…",
     "mark_as_spam": "گزارش هرزنامه",
     "not_spam": "هرزنامه نیست",
     "tag": "برچسب",
@@ -4159,7 +4339,7 @@
       "manage": "مدیریت قانون‌ها",
       "senders_count": "{count, plural, one {# فرستنده} other {# فرستنده}}",
       "cross_account": "پیام‌هایی از یک حساب انتخاب کنید",
-      "opaque_hint": "فیلترهای شما دستی ویرایش شده‌اند. تنظیمات فیلترها را باز کنید",
+      "opaque_hint": "فیلترهای شما دستی ویرایش شده‌اند. تنظیمات فیلترها را باز کنید",
       "loading": "در حال بارگذاری قوانین…",
       "load_failed": "بارگذاری قوانین ممکن نشد",
       "none": "هنوز قانونی وجود ندارد",
@@ -4225,6 +4405,9 @@
     "move_shared_account_down": "انتقال به پایین",
     "add_to_favorites": "افزودن به موارد دلخواه",
     "remove_from_favorites": "حذف از موارد دلخواه",
+    "rename_favorite": "تغییر نام علاقه‌مندی…",
+    "prompt_rename_favorite": "نامی که در علاقه‌مندی‌ها نمایش داده می‌شود. پوشه نام خود را حفظ می‌کند.",
+    "reset_favorite_name": "بازگرداندن نام پوشه",
     "mute_notifications": "بی‌صدا کردن اعلان‌ها",
     "unmute_notifications": "فعال کردن اعلان‌ها",
     "mute_account_notifications": "بی‌صدا کردن اعلان‌های این حساب",
@@ -4265,7 +4448,8 @@
     "delete_with_contents_title": "پوشه خالی نیست",
     "delete_with_contents_message": "پوشه «{name}» هنوز شامل {count, plural, one {۱ پیام} other {# پیام}} است. پوشه و همه پیام‌های آن حذف شود؟ این عمل قابل بازگشت نیست.",
     "delete_with_contents_confirm": "حذف پوشه و پیام‌ها",
-    "hide_folder": "پنهان کردن از نوار کناری"
+    "hide_folder": "پنهان کردن از نوار کناری",
+    "change_shared_account_icon": "تغییر نماد یا تصویر…"
   },
   "mail_p2_folders": {
     "all_folders": "همه پوشه‌ها",
@@ -4333,7 +4517,8 @@
       "global_search": "جستجو در همه جا",
       "extend_selection": "گسترش انتخاب به پایین / بالا",
       "accessibility_panel": "باز کردن گزینه‌های دسترس‌پذیری",
-      "focus_notification": "رفتن به آخرین اعلان"
+      "focus_notification": "رفتن به آخرین اعلان",
+      "switch_account": "رفتن به حساب ۱ تا ۹ در فهرست حساب‌ها"
     },
     "threads": {
       "expand_collapse": "باز/بسته کردن رشته",
@@ -4375,45 +4560,13 @@
     "back_to_reply": "بازگشت به پاسخ شما"
   },
   "identities": {
-    "modal_title": "مدیریت هویت‌های ارسال",
-    "create_new": "ایجاد هویت جدید",
-    "edit_identity": "ویرایش هویت",
-    "delete_confirm": "حذف این هویت؟ قابل بازگشت نیست.",
-    "cannot_delete": "این هویت قابل حذف نیست",
-    "primary_identity": "اصلی",
-    "set_as_primary": "تنظیم به عنوان اصلی",
-    "no_identities": "هویتی یافت نشد",
-    "display": {
-      "reply_to": "پاسخ به:",
-      "bcc": "رونوشت مخفی:",
-      "signature": "امضا:",
-      "preview": "پیش‌نمایش:"
-    },
     "validation_errors": {
-      "invalid_emails": "ایمیل‌های نامعتبر: {emails}",
-      "unknown_error": "خطای ناشناس"
+      "invalid_emails": "ایمیل‌های نامعتبر: {emails}"
     },
     "form": {
-      "name_label": "نام نمایشی",
-      "name_placeholder": "مثال: ایمیل کاری، شخصی",
-      "name_required": "نام الزامی است",
       "email_label": "آدرس ایمیل",
       "email_placeholder": "your.email@example.com",
-      "email_required": "ایمیل الزامی است",
-      "email_invalid": "ایمیل معتبر وارد کنید",
-      "email_immutable": "پس از ایجاد قابل تغییر نیست",
-      "reply_to_label": "پاسخ به (اختیاری)",
-      "reply_to_placeholder": "different@example.com",
-      "bcc_label": "رونوشت مخفی خودکار (اختیاری)",
-      "bcc_placeholder": "archive@example.com",
-      "text_signature_label": "امضای متنی",
-      "html_signature_label": "امضای HTML",
-      "signature_byte_counter": "{bytes} / {max} بایت",
-      "signature_byte_limit_reached": "حد سرور",
-      "save": "ذخیره هویت",
-      "cancel": "انصراف",
-      "creating": "در حال ایجاد...",
-      "updating": "در حال به‌روزرسانی..."
+      "cancel": "انصراف"
     },
     "sub_address": {
       "button_tooltip": "استفاده از زیرآدرس",
@@ -4438,9 +4591,7 @@
       "identity_name": "ارسال با هویت: {name}",
       "identity_short": "از طریق {name}",
       "subaddress_tag": "+{tag}"
-    },
-    "delete_button": "حذف",
-    "delete_confirm_title": "حذف هویت"
+    }
   },
   "org_signature": {
     "disclaimer_added_on_send": "هنگام ارسال افزوده می‌شود",
@@ -4452,6 +4603,8 @@
       "description": "امضای سازمان شما این اطلاعات را نشان می‌دهد. یک بار آن‌ها را پر کنید؛ همهٔ نشانی‌هایی که از آن‌ها ارسال می‌کنید از آن‌ها استفاده می‌کنند.",
       "preview": "امضای شما",
       "fields": {
+        "name_prefix": "عنوان پیش از نام",
+        "name_suffix": "عنوان پس از نام",
         "title": "عنوان شغلی",
         "department": "واحد",
         "phone": "تلفن",
@@ -4768,13 +4921,10 @@
     "form": {
       "create_title": "مخاطب جدید",
       "edit_title": "ویرایش مخاطب",
-      "section_address_book": "دفترچه آدرس",
       "select_address_book": "دفترچه آدرس",
-      "section_identity": "نام و هویت",
       "contact_type": "نوع مخاطب",
       "type_person": "شخص",
       "type_organization": "سازمان",
-      "section_work": "کار و سازمان",
       "prefix": "پیشوند",
       "prefix_placeholder": "دکتر، مهندس",
       "given_name": "نام",
@@ -4806,8 +4956,9 @@
       "job_title_placeholder": "مثال: مهندس نرم‌افزار",
       "role": "نقش",
       "role_placeholder": "مثال: سرپرست تیم",
-      "addresses": "آدرس‌ها",
       "add_address": "افزودن آدرس",
+      "address": "نشانی",
+      "save_to": "ذخیره در",
       "street": "خیابان",
       "city": "شهر",
       "region": "استان / منطقه",
@@ -4840,7 +4991,6 @@
       "category_add": "افزودن",
       "note": "یادداشت‌ها",
       "note_placeholder": "افزودن یادداشت...",
-      "gender": "جنسیت",
       "gender_sex": "جنسیت",
       "gender_male": "مرد",
       "gender_female": "زن",
@@ -4849,7 +4999,6 @@
       "gender_unknown": "ناشناس",
       "gender_identity": "هویت جنسیتی",
       "gender_identity_placeholder": "هویت جنسیتی...",
-      "calendar": "تقویم",
       "calendar_uri": "آدرس تقویم",
       "scheduling_uri": "آدرس زمان‌بندی",
       "freebusy_uri": "آدرس Free/Busy",
@@ -4875,7 +5024,6 @@
       "delete": "حذف",
       "upload_photo": "بارگذاری عکس",
       "remove_photo": "حذف عکس",
-      "photo_hint": "JPG یا PNG، حداکثر ۱۰ مگابایت. تغییر اندازه داده می‌شود.",
       "photo_too_large": "تصویر بیش از حد بزرگ است (حداکثر ۱۰ مگابایت)",
       "photo_invalid": "فایل تصویر نامعتبر است",
       "change_photo": "تغییر",
@@ -4897,6 +5045,8 @@
       "name_placeholder": "مثال: تیم، خانواده",
       "name_required": "نام گروه الزامی است",
       "save_failed": "ذخیره گروه ناموفق بود",
+      "created": "گروه ایجاد شد",
+      "updated": "گروه به‌روزرسانی شد",
       "members_label": "اعضا",
       "search_members": "جستجوی مخاطبین برای افزودن...",
       "no_members": "عضوی در این گروه نیست",
@@ -4933,7 +5083,6 @@
     "bulk": {
       "selected": "{count, plural, one {۱ انتخاب شده} other {# انتخاب شده}}",
       "select_all": "انتخاب همه",
-      "delete": "حذف",
       "delete_confirm": "حذف {count, plural, one {۱ مخاطب} other {# مخاطب}}؟",
       "deleted": "{count, plural, one {۱ مخاطب حذف شد} other {# مخاطب حذف شد}}",
       "add_to_group": "افزودن به گروه",
@@ -4942,7 +5091,6 @@
       "adding_contacts": "افزودن {count, plural, one {۱ مخاطب} other {# مخاطب}}",
       "moving_contacts": "انتقال {count, plural, one {۱ مخاطب} other {# مخاطب}}",
       "added_to_group": "مخاطبین به گروه اضافه شدند",
-      "export": "خروجی",
       "clear": "پاک کردن انتخاب"
     },
     "toast": {
@@ -5063,6 +5211,8 @@
       "week_hint": "هفته (w)",
       "day_hint": "روز (d)",
       "agenda_hint": "برنامه (a)",
+      "team_week": "هفته تیم",
+      "team_month": "ماه تیم",
       "tasks": "وظایف",
       "tasks_hint": "وظایف (k)"
     },
@@ -5113,11 +5263,12 @@
       "description": "توضیحات",
       "location": "مکان",
       "meeting_link": "لینک جلسه",
+      "title_example": "ناهار تیمی",
+      "location_example": "دفتر مرکزی، اتاق ۲",
       "start_date": "تاریخ شروع",
       "end_date": "تاریخ پایان",
       "start_time": "زمان شروع",
       "end_time": "زمان پایان",
-      "all_day_event": "رویداد تمام روز",
       "calendar_select": "تقویم",
       "show_as": "نمایش به‌عنوان",
       "show_as_busy": "مشغول",
@@ -5143,11 +5294,12 @@
       "cancel": "انصراف",
       "color": "رنگ",
       "expand": "بزرگ‌کردن",
-      "restore_size": "بازگرداندن اندازه"
+      "restore_size": "بازگرداندن اندازه",
+      "find_a_time": "یافتن زمان",
+      "description_example": "دستور جلسه، پیوندها، یادداشت‌ها"
     },
     "participants": {
       "availability": {
-        "title": "در دسترس بودن",
         "free": "در دسترس",
         "busy": "مشغول",
         "tentative": "احتمالی",
@@ -5155,7 +5307,9 @@
         "unknown": "کاربر این سرور نیست",
         "error": "بررسی ممکن نشد",
         "checking": "در حال بررسی…",
-        "unavailable_on_server": "اطلاعات آزاد/مشغول در این سرور در دسترس نیست"
+        "unavailable_on_server": "اطلاعات آزاد/مشغول در این سرور در دسترس نیست",
+        "busy_at": "مشغول {time}",
+        "tentative_at": "احتمالی {time}"
       },
       "title": "شرکت‌کنندگان",
       "add": "افزودن شرکت‌کننده",
@@ -5171,11 +5325,11 @@
       "needs_action": "نیاز به اقدام",
       "remove": "حذف",
       "edit": "ویرایش",
-      "email_placeholder": "آدرس ایمیل را وارد کنید یا مخاطبین را جستجو کنید",
+      "email_placeholder": "نام یا نشانی ایمیل",
+      "past_event": "این رویداد گذشته است. به شرکت‌کنندگان اطلاع داده نمی‌شود.",
       "send_invitations": "ارسال دعوت‌نامه به شرکت‌کنندگان",
       "status_summary": "{accepted} پذیرفته، {pending} در انتظار",
       "invited_by": "دعوت از طرف {name}",
-      "respond_below": "با دکمه‌های زیر پاسخ دهید",
       "rsvp_label": "پاسخ شما",
       "cancel_notification": "شرکت‌کنندگان از لغو مطلع خواهند شد",
       "you_organizer": "شما برگزارکننده هستید",
@@ -5240,6 +5394,12 @@
       "this_event": "فقط این رویداد",
       "this_and_future": "این رویداد و رویدادهای بعدی",
       "all_events": "همه رویدادها",
+      "edit_task_title": "ویرایش وظیفه تکرارشونده",
+      "delete_task_question": "حذف وظیفه تکرارشونده؟",
+      "task_description": "این یک وظیفه تکرارشونده است. کدام وظایف را می‌خواهید تغییر دهید؟",
+      "this_task": "فقط این وظیفه",
+      "this_and_future_tasks": "این وظیفه و وظایف بعدی",
+      "all_tasks": "همه وظایف",
       "cancel": "انصراف",
       "save": "ذخیره",
       "delete": "حذف",
@@ -5351,6 +5511,8 @@
       "hover_preview_delay_1s": "تأخیر ۱ ثانیه",
       "hover_preview_delay_2s": "تأخیر ۲ ثانیه",
       "hover_preview_off": "غیرفعال",
+      "maps_provider": "سرویس نقشه برای نشانی‌ها",
+      "maps_provider_desc": "نشانی رویداد را باز می‌کند. سرویسی که انتخاب می‌کنید نشانی را دریافت می‌کند.",
       "organizer_identity": "سازمان‌دهی دعوت‌ها به‌عنوان",
       "organizer_identity_desc": "آدرس تقویمی که هنگام دعوت افراد به رویدادها به‌عنوان برگزارکننده استفاده می‌شود.",
       "organizer_identity_failed": "تغییر آدرس برگزارکننده ناموفق بود",
@@ -5446,6 +5608,11 @@
       "aria_label": "ایجاد سریع رویداد",
       "add_title": "افزودن عنوان",
       "more_options": "گزینه‌های بیشتر"
+    },
+    "resources": {
+      "title": "اتاق‌ها و منابع",
+      "capacity": "ظرفیت",
+      "note": "دعوت‌نامه را ارسال کنید. رزرو پس از پذیرش دعوت تأیید می‌شود."
     },
     "nav_prev": "قبلی",
     "nav_next": "بعدی",
@@ -5691,7 +5858,7 @@
     "caldav_title": "نشانی برای برنامه‌های دیگر (CalDAV)",
     "caldav_hint": "این نشانی را در Thunderbird، تقویم Apple یا DAVx⁵ وارد کنید تا تقویم‌هایتان همگام شوند.",
     "caldav_shared_by": "به اشتراک گذاشته‌شده توسط {name}:",
-    "freebusy_description": "کسی که با او به اشتراک می‌گذارید می‌بیند چه زمانی مشغول هستید، نه اینکه رویدادهایتان چیست. «پیشنهاد زمان» از آن استفاده می‌کند."
+    "freebusy_description": "کسی که با او به اشتراک می‌گذارید می‌بیند چه زمانی مشغول هستید، نه اینکه رویدادهایتان چیست. «یافتن زمان» از آن استفاده می‌کند."
   },
   "ux_p2_pim_cal": {
     "task_list_label": "فهرست",
@@ -5769,7 +5936,6 @@
   "calendar_delegate": {
     "answer_for": "پاسخ به‌جای {name}",
     "no_write": "دعوت‌های {name} را می‌بینید اما نمی‌توانید به‌جای او پاسخ دهید. دسترسی ویرایش بخواهید.",
-    "also_invited": "شما هم دعوت شده‌اید و این سرور پاسخ شما را از پاسخ {name} تشخیص نمی‌دهد. {name} باید خودش پاسخ دهد.",
     "answered_by": "پاسخ‌دهنده: {who}",
     "organizer_owner": "{name} (ارسال‌شده توسط شما)",
     "organizer_me": "شما"
@@ -5805,7 +5971,7 @@
     "error": "هم‌رسانی آزاد/مشغول شما انجام نشد. دوباره تلاش کنید.",
     "group_label": "گروه",
     "title": "آزاد/مشغول",
-    "description": "همکاران گروه می‌بینند چه زمانی مشغول هستید، نه اینکه رویدادهایتان چیست. «پیشنهاد زمان» از آن استفاده می‌کند."
+    "description": "همکاران گروه می‌بینند چه زمانی مشغول هستید، نه اینکه رویدادهایتان چیست. «یافتن زمان» از آن استفاده می‌کند."
   },
   "ux_pim_cimport": {
     "file_hint": "برای انتخاب فایل vCard یا CSV کلیک کنید",
@@ -5890,42 +6056,48 @@
     "undo_failed": "ادغام به‌طور کامل واگرد نشد."
   },
   "find_time": {
-    "suggest": "پیشنهاد زمان",
     "searching": "در حال جست‌وجوی زمان‌های آزاد",
-    "slots_title": "آزاد برای همهٔ کسانی که Loomix توانست بررسی کند",
     "slot": "{day}، از {start} تا {end}",
     "none": "در ۱۰ روز کاری آینده زمان آزادی نیست.",
-    "picked": "رویداد به {slot} منتقل شد",
     "rate_limited": "در دقیقهٔ گذشته درخواست‌های زیادی ارسال شد. یک دقیقهٔ دیگر دوباره تلاش کنید.",
     "unavailable": "اطلاعات آزاد/مشغول در این سرور در دسترس نیست، بنابراین Loomix نمی‌تواند زمان پیشنهاد دهد.",
-    "not_checked": "بررسی‌نشده:",
-    "not_checked_item": "{who}: {reason}",
     "reason_external": "خارج از سازمان شما",
     "reason_unknown": "زمان‌های مشغول نامعلوم",
     "reason_not_found": "در این سرور پیدا نشد",
     "reason_error": "بررسی نشد",
     "unknown_note": "Loomix فقط زمان‌های مشغول را در تقویم‌هایی می‌بیند که با شما هم‌رسانی شده‌اند. برای این افراد نمی‌تواند آزاد را از هم‌رسانی‌نشده تشخیص دهد.",
     "directory_off": "Loomix نمی‌تواند در این سرور افراد را جست‌وجو کند. مدیر شما می‌تواند پرس‌وجوی فهرست را در Stalwart روشن کند.",
-    "not_looked_up": "این نشانی پیدا نشد",
-    "found": "زمان‌های آزاد پیدا شده: {count}",
-    "optional_ignored": "زمان‌های مشغول شرکت‌کنندگان اختیاری حساب نمی‌شوند."
+    "not_looked_up": "این نشانی پیدا نشد"
+  },
+  "team_availability": {
+    "people": "{count, plural, one {# نفر} other {# نفر}}",
+    "add_people": "افزودن افراد یا یک گروه مخاطب",
+    "empty_title": "تیم خود را اضافه کنید",
+    "empty": "با یک نگاه ببینید چه کسی در کدام روز غایب است و چه زمانی چند نفر هم‌زمان غایب‌اند.",
+    "person": "شخص",
+    "free": "در دسترس",
+    "partly": "تا حدی مشغول",
+    "partly_tentative": "تا حدی احتمالی",
+    "away": "غایب",
+    "away_tentative": "شاید غایب",
+    "tentative": "احتمالی",
+    "away_count": "غایبان",
+    "away_rule": "غایب یعنی مشغول از {start} تا {end}، ساعت‌های روز تقویم شما."
   },
   "scheduling_assistant": {
-    "open": "در دسترس بودن…",
     "title": "در دسترس بودن",
-    "description": "برای جابه‌جا کردن رویداد، روی جدول کلیک کنید یا آن را بکشید. برای تغییر مدت، انتهای آن را بکشید.",
-    "previous_day": "روز قبل",
-    "next_day": "روز بعد",
     "you": "شما",
-    "everyone": "همه شرکت‌کنندگان",
-    "optional": "اختیاری",
     "event": "رویداد: {time}",
     "keyboard_hint": "کلیدهای جهت‌نما رویداد را ۱۵ دقیقه جابه‌جا می‌کنند. با Shift مدت آن را تغییر می‌دهند.",
-    "use_time": "استفاده از این زمان",
     "loading": "در حال بارگیری زمان‌های مشغول…",
-    "outside_hours": "خارج از ساعت کاری",
-    "everyone_free": "همه آزادند",
-    "not_checked": "نامعلوم"
+    "you_busy": "شما {time} مشغول هستید.",
+    "you_maybe": "شاید {time} مشغول باشید.",
+    "person_busy": "{name} {time} مشغول است.",
+    "person_maybe": "{name} شاید {time} مشغول باشد.",
+    "all_free": "همه در این زمان آزاد هستند.",
+    "free_at": "همه در <times></times> آزاد هستند.",
+    "none_free": "در این روز زمانی که همه آزاد باشند وجود ندارد.",
+    "find_next": "یافتن نزدیک‌ترین زمان آزاد"
   },
   "share_notifications": {
     "someone": "کسی",
@@ -6306,6 +6478,7 @@
     "migration_title": "در حال به‌روزرسانی فایل‌های شما…",
     "migration_description": "سازمان‌دهی پوشه‌ها و فایل‌ها در ساختار مناسب. فقط یک بار انجام می‌شود.",
     "new": "جدید",
+    "upload": "بارگذاری",
     "my_files": "فایل‌های من",
     "folders": "پوشه‌ها",
     "files_heading": "فایل‌ها",
@@ -6317,7 +6490,6 @@
     "sidebar_hint": "پوشه‌های مورد علاقه و فایل‌هایی که باز کرده‌اید اینجا نمایش داده می‌شوند.",
     "breadcrumbs": "مسیر پوشه",
     "show_path": "نمایش پوشه‌های پنهان در مسیر",
-    "selection_actions": "عملیات برای موارد انتخاب‌شده",
     "selected_count": "{count, plural, one {۱ مورد انتخاب شد} other {# مورد انتخاب شد}}",
     "clear_selection": "لغو انتخاب",
     "select_all": "انتخاب همه",
@@ -6998,7 +7170,7 @@
   "connector_link": {
     "opening": "در حال باز کردن…",
     "unknown_title": "این پیوند از این {name} جدیدتر است",
-    "unknown_body": "چیزی را باز می‌کند که نسخهٔ {version} آن را نمی‌شناسد. به‌روزرسانی {name} باید مشکل را حل کند.",
+    "unknown_body": "چیزی را باز می‌کند که این نسخه آن را نمی‌شناسد. به‌روزرسانی {name} باید مشکل را حل کند.",
     "malformed_title": "این پیوند کاملاً درست نیست",
     "malformed_body": "{label} را می‌خواهد، اما پارامتر {param} آن وجود ندارد یا نادرست است. چیزی باز نشد.",
     "open_app": "باز کردن {name}"
@@ -7037,6 +7209,8 @@
       "toast_removed": "{name} حذف شد",
       "toast_forced": "مدیر سیستم {name} را روشن نگه می‌دارد",
       "toast_approval_requested": "{name} در انتظار تأیید مدیر سیستم است",
+      "toast_approved": "مدیر شما {name} را تأیید کرد. برای استفاده روشنش کنید.",
+      "toast_approved_turn_on": "روشن کردن",
       "empty_title": "هنوز افزونه‌ای وجود ندارد",
       "empty_admin": "مدیر سیستم هیچ افزونه‌ای اضافه نکرده است.",
       "empty_uploads": "برای شروع، یک افزونه را از فایل ZIP نصب کنید.",
@@ -7065,6 +7239,10 @@
       "error_approval_denied": "مدیر سیستم این افزونه را تأیید نکرد.",
       "error_approval_pending": "در انتظار تأیید این افزونه توسط مدیر سیستم.",
       "error_auto_disabled": "به‌دلیل خطاهای پی‌درپی خاموش شد. برای تلاش دوباره آن را روشن کنید.",
+      "error_server_refused": "سرور این افزونه را رد می‌کند، به همین دلیل اجرا نمی‌شود. تنظیمات و داده‌های آن حفظ می‌شوند. مدیر شما می‌تواند دلیلش را ببیند.",
+      "error_signature_unchecked": "امضای این افزونه بررسی نشد. دفعهٔ بعد که برنامه را باز کنید، به‌محض اینکه بررسی کار کند، دوباره کار می‌کند.",
+      "error_signing_key_gone": "سرور دیگر کلیدی را که این افزونه با آن امضا شده فهرست نمی‌کند، به همین دلیل اجرا نمی‌شود. مدیر شما می‌تواند آن را حذف و دوباره نصب کند.",
+      "error_signing_key_changed": "کلید امضای سرور تغییر کرده است. این افزونه به‌محض اینکه مدیر شما آن را امضا کند، دوباره اجرا می‌شود.",
       "accounts_heading": "حساب‌های متصل",
       "account_on": "{label} روی {host}",
       "account_waiting": "{label} روی {host} (ورود کامل نشده)",
@@ -7073,7 +7251,11 @@
       "forward_remove": "حذف",
       "forward_remove_label": "توقف هدایت به {address}",
       "disconnect": "قطع اتصال",
-      "disconnect_failed": "قطع اتصال {label} ممکن نشد"
+      "disconnect_failed": "قطع اتصال {label} ممکن نشد",
+      "install_needs_version": "این افزونه به Loomix {required} یا جدیدتر نیاز دارد. این Loomix {current} است: از مدیر بخواهید آن را به‌روز کند، یا نسخه قدیمی‌تری از افزونه را نصب کنید.",
+      "install_storage": "این مرورگر نتوانست افزونه را ذخیره کند ({details}). کمی فضا آزاد کنید یا به این سایت اجازه ذخیره داده بدهید و دوباره امتحان کنید.",
+      "toast_updated": "{name} به {version} به‌روز شد",
+      "toast_updated_off": "{name} {version} نصب شد و خاموش می‌ماند. آن را روشن کنید تا آنچه می‌خواهد را اجازه دهید."
     },
     "consent": {
       "title": "به {name} اجازه این کار داده شود؟",
@@ -7081,7 +7263,9 @@
       "high_risk_note": "موارد علامت‌دار به افزونه اجازه دسترسی به محتوای ایمیل‌های شما یا ارسال داده به جای دیگر را می‌دهند. فقط برای افزونه‌هایی که به آن‌ها اعتماد دارید اجازه دهید.",
       "revoke_hint": "هر زمان می‌توانید افزونه را در تنظیمات خاموش یا حذف کنید.",
       "deny": "اجازه نده",
-      "allow": "اجازه بده"
+      "allow": "اجازه بده",
+      "update_title": "{name} {version} دسترسی بیشتری می‌خواهد",
+      "update_intro": "نسخه جدید به مجوزهای زیر هم نیاز دارد. بدون آن‌ها تا وقتی روشنش نکنید خاموش می‌ماند."
     },
     "permissions": {
       "none": "به هیچ مجوز خاصی نیاز ندارد.",
@@ -7233,6 +7417,10 @@
       "http_post": {
         "title": "استفاده از سرور ایمیل تحت وب از طرف شما",
         "body": "فراخوانی این نقاط پایانی سرور با اطلاعات ورود شما:"
+      },
+      "translate": {
+        "title": "ترجمه متن از طریق این سرور",
+        "body": "متن پیام‌هایی را که ترجمه می‌کنید به سرویس ترجمه‌ای که مدیر برای این سرور راه‌اندازی کرده است بفرستد."
       },
       "http_fetch": {
         "title": "اتصال به وب‌سایت‌های دیگر",
@@ -7390,6 +7578,8 @@
     },
     "dialog": {
       "from_plugin": "از افزونه {name}",
+      "together_title": "این پیام فرستاده شود؟",
+      "together_send": "ارسال",
       "ok": "تأیید",
       "submit": "ارسال",
       "confirm": "تأیید",
@@ -7398,6 +7588,7 @@
       "turn_off": "خاموش کردن {name}",
       "plugin_menu": "گزینه‌های {name}",
       "password_note": "این فرم از افزونه {name} است، نه از وب‌میل. فقط اگر به این افزونه اعتماد دارید گذرواژه وارد کنید.",
+      "validate_failed": "افزونه نتوانست این را بررسی کند. دوباره امتحان کنید.",
       "toast_auto_disabled": "{name} به‌دلیل خطاهای پی‌درپی خاموش شد."
     },
     "connect": {
@@ -7430,6 +7621,10 @@
       "error_server": "آدرس سرور را وارد کنید، برای نمونه https://cloud.example.com",
       "error_save": "ذخیره نشد: {error}"
     }
+  },
+  "plugin_actions": {
+    "section": "اقدامات افزونه‌ها",
+    "not_ready": "{name} هنوز آماده نیست. چند لحظه دیگر دوباره امتحان کنید."
   },
   "send_guards": {
     "not_running": "ارسال نشد. بررسی‌ای که سازمان شما الزامی کرده در حال اجرا نیست. چند لحظه دیگر دوباره تلاش کنید.",
@@ -7523,6 +7718,35 @@
     "not_available_description": "افزونه‌ای که آن را اضافه کرده خاموش است یا دیگر نصب نیست.",
     "back_to_mail": "بازگشت به ایمیل"
   },
+  "plugin_frames": {
+    "could_not_show": "نمایش {name} ممکن نشد",
+    "retry": "تلاش دوباره",
+    "frame_name": "{name}: {what}",
+    "banner": "نوار اعلان",
+    "message_banner": "نوار پیام",
+    "message_footer": "زیر پیام",
+    "list_banner": "بالای فهرست پیام‌ها",
+    "empty_list": "فهرست پیام خالی",
+    "panel": "پنل کناری",
+    "page": "صفحه",
+    "dialog": "پنجره گفتگو",
+    "notice": "اعلان",
+    "sidebar": "نوار کناری",
+    "toolbar": "نوار ابزار",
+    "composer": "نوشتن پیام",
+    "message_details": "جزئیات پیام",
+    "menu": "منو",
+    "event": "رویداد",
+    "contact": "مخاطب",
+    "tasks": "کارها",
+    "file_preview": "پیش‌نمایش فایل",
+    "settings": "تنظیمات",
+    "admin": "مدیریت"
+  },
+  "plugin_views": {
+    "back": "بازگشت",
+    "selection_actions": "عملیات انتخاب"
+  },
   "plugin_surfaces": {
     "dropdown_list": "فهرست از افزونه {name}",
     "dropdown_list_labelled": "{label}، فهرست از افزونه {name}",
@@ -7531,10 +7755,18 @@
     "banners_fewer": "بنرهای کمتر",
     "opened_by_plugin": "باز شده توسط افزونه {name}"
   },
+  "plugin_data_surfaces": {
+    "dismiss": "بستن",
+    "copied": "کپی شد",
+    "copy_failed": "کپی در کلیپ‌بورد ممکن نشد. دوباره امتحان کنید."
+  },
   "command_palette": {
     "title": "پالت فرمان",
     "open": "باز کردن پالت فرمان",
     "placeholder": "یک فرمان بنویسید",
+    "placeholder_folders": "یک فرمان یا پوشه بنویسید",
+    "group_general": "عمومی",
+    "in_place": "در {name}",
     "no_results": "فرمان منطبقی پیدا نشد",
     "go_to": "رفتن به {name}",
     "go_to_settings_page": "رفتن به تنظیمات {name}",
@@ -8060,6 +8292,11 @@
     "failed": "Windows Hello قفل برنامه را باز نکرد. پین خود را وارد کنید.",
     "gone": "Windows Hello دیگر قفل برنامه را روی این رایانه باز نمی‌کند. پین خود را وارد کنید."
   },
+  "appLockSealing": {
+    "classical_notice": "برخی موارد با رمزگذاری قدیمی‌تر قفل شدند، چون بخشی از برنامه بارگیری نشد. اکنون دوباره باز هستند.",
+    "pin_change_code_missing": "پین تغییر نکرد، چون بخشی از برنامه بارگیری نشد. اتصال را بررسی کنید و دوباره امتحان کنید.",
+    "vault_busy": "پنجرهٔ دیگری در حال استفاده از قفل برنامه است. کمی بعد دوباره امتحان کنید."
+  },
   "uxs_general": {
     "time_zone_common": "منطقه‌های زمانی رایج",
     "time_zone_all": "همه منطقه‌های زمانی",
@@ -8084,25 +8321,35 @@
     },
     "addresses": {
       "description": "نشانی‌هایی که می‌توانید از آن‌ها نامه بفرستید، هر کدام با نام و امضای خودش.",
-      "label": "نشانی‌های شما",
-      "count": "{count, plural, =0 {هنوز نشانی‌ای نیست} one {# نشانی} other {# نشانی}}",
-      "manage": "ویرایش نشانی‌ها…",
-      "modal_title": "نشانی‌های ایمیل شما",
+      "title": "نشانی‌ها و امضاها",
+      "offer_label": "استفاده برای ایمیل جدید",
+      "offer_hint": "خاموش: فقط برای پاسخ به ایمیل‌هایی که به این نشانی فرستاده شده‌اند.",
+      "reply_to": "نشانی پاسخ",
+      "reply_to_placeholder": "همان فرستنده",
+      "bcc": "همیشه رونوشت پنهان به",
+      "bcc_placeholder": "هیچ‌کس",
+      "default_label": "نشانی پیش‌فرض",
+      "default_is": "این نشانی پیش‌فرض شماست",
+      "default_set": "پیش‌فرض شود",
+      "delete": "حذف نشانی",
+      "delete_message": "دیگر نمی‌توانید از {address} ایمیل بفرستید.",
+      "cannot_delete": "این نشانی را سرور نگه می‌دارد و حذف‌شدنی نیست.",
+      "delete_failed": "نشانی حذف نشد. دوباره امتحان کنید.",
+      "add_failed": "نشانی افزوده نشد. {reason}",
+      "save_failed": "تغییر ذخیره نشد. دوباره امتحان کنید.",
+      "filter": "فیلتر نشانی‌ها",
+      "none": "هنوز نشانی‌ای برای فرستادن ندارید.",
       "add": "افزودن نشانی",
-      "edit": "ویرایش نشانی",
       "added": "نشانی افزوده شد.",
       "saved": "نشانی ذخیره شد.",
       "deleted": "نشانی حذف شد.",
-      "delete_title": "این نشانی حذف شود؟",
-      "offer_new_mail": "برای ایمیل جدید پیشنهاد شود. خاموش: فقط برای پاسخ به ایمیل‌هایی که به این نشانی فرستاده شده‌اند.",
-      "offer_new_mail_named": "پیشنهاد {address} برای ایمیل جدید"
+      "delete_title": "این نشانی حذف شود؟"
     },
     "signatures": {
       "title": "امضاها",
-      "description": "به انتهای پیام‌هایی که می‌نویسید افزوده می‌شود. هر نشانی امضای خودش را دارد یا از امضای نشانی دیگری استفاده می‌کند.",
+      "link_description": "هر نشانی امضای خودش را دارد، در صفحه حساب.",
       "saved": "امضا ذخیره شد.",
       "error": "امضا ذخیره نشد. دوباره امتحان کنید.",
-      "no_addresses": "هنوز نشانی‌ای برای فرستادن ندارید.",
       "use_label": "امضا",
       "own": "امضای خودش",
       "same_as": "مانند {address}",
@@ -8204,10 +8451,12 @@
     "status_available_per_machine": "نسخه {version} در دسترس است. Loomix برای همه کاربران این رایانه نصب شده است، پس مدیر به‌روزرسانی‌ها را نصب می‌کند.",
     "status_older": "نسخه بتا دارید. نسخه پایدار {version} قدیمی‌تر است، پس Loomix تا رسیدن نسخه پایدار روی همین نسخه می‌ماند.",
     "status_error": "بررسی به‌روزرسانی‌ها انجام نشد. Loomix بعداً دوباره تلاش می‌کند.",
+    "status_refused": "یک به‌روزرسانی نصب نشد، چون امضای آن تأیید نشد. این نسخه به کار خود ادامه می‌دهد و Loomix در بررسی بعدی دوباره تلاش می‌کند. اگر این تکرار شد، جدیدترین نسخه را از صفحهٔ انتشارها نصب کنید.",
     "status_off": "سازمان شما به‌روزرسانی‌ها را در برنامه خاموش کرده است.",
     "check": "الان بررسی کن",
     "restart": "راه‌اندازی مجدد برای به‌روزرسانی",
     "download": "دانلود",
+    "open_releases": "باز کردن صفحهٔ انتشارها",
     "install_older": "نصب نسخه قدیمی‌تر…",
     "channel_label": "کانال به‌روزرسانی",
     "channel_description": "نسخه‌های بتا زودتر می‌آیند و ممکن است مشکلات بیشتری داشته باشند.",
@@ -8755,6 +9004,52 @@
     "starred": "ستاره‌دار شد",
     "unstarred": "ستاره برداشته شد"
   },
+  "plugin_fields": {
+    "error_required": "این فیلد را پر کنید. این تنظیم نمی‌تواند خالی باشد.",
+    "error_required_list": "دست‌کم یک مورد اضافه کنید.",
+    "error_number_range": "عددی از {min} تا {max} وارد کنید.",
+    "error_number_min": "عددی برابر {min} یا بیشتر وارد کنید.",
+    "error_number_max": "عددی تا {max} وارد کنید.",
+    "error_number": "یک عدد وارد کنید.",
+    "error_step": "عددی با گام‌های {step} وارد کنید.",
+    "error_email": "«{entry}» نشانی ایمیل نیست. آن را مانند name@example.org بنویسید.",
+    "error_domain": "«{entry}» دامنه نیست. آن را مانند example.org و بدون https:// یا مسیر بنویسید.",
+    "error_entry_custom": "«{entry}»: {message}",
+    "error_entry_pattern_example": "«{entry}» شکل مورد انتظار را ندارد. آن را مانند {example} بنویسید.",
+    "error_entry_pattern": "«{entry}» شکل مورد انتظار را ندارد. توضیح می‌گوید چه لازم است.",
+    "error_pattern_example": "این مقدار شکل مورد انتظار را ندارد. آن را مانند {example} بنویسید.",
+    "error_pattern": "این مقدار شکل مورد انتظار را ندارد. توضیح می‌گوید چه لازم است.",
+    "learn_more": "بیشتر بدانید",
+    "help_label": "دربارهٔ «{label}»",
+    "saved": "ذخیره شد",
+    "choose": "انتخاب کنید",
+    "remove_entry": "حذف {entry}",
+    "secret_stored": "ذخیره شد. برای جایگزینی، مقدار تازه بنویسید.",
+    "show_secret": "نمایش",
+    "hide_secret": "پنهان کردن"
+  },
+  "plugin_page": {
+    "open": "باز کردن {name}",
+    "details": "جزئیات",
+    "version": "نسخه",
+    "made_by": "از {author}",
+    "source": "منبع",
+    "reset": "بازنشانی تنظیمات",
+    "reset_description": "همهٔ تنظیمات این صفحه را به حالتی که افزونه آمده بود برمی‌گرداند.",
+    "reset_button": "بازنشانی",
+    "reset_title": "تنظیمات {name} بازنشانی شود؟",
+    "reset_message": "هر تنظیم این افزونه به پیش‌فرض برمی‌گردد. آنچه افزونه ذخیره کرده می‌ماند.",
+    "reset_done": "تنظیمات {name} بازنشانی شد",
+    "remove": "حذف افزونه"
+  },
+  "plugin_safety": {
+    "section_title": "قانون‌ها از {id}",
+    "section_description": "افزونه‌ای که اینجا نصب نیست آن‌ها را افزوده است. همچنان روی نامه‌های شما اجرا می‌شوند.",
+    "section_remove": "حذف",
+    "section_removed": "قانون‌های {id} حذف شد",
+    "notice_label": "{title}، از {plugin}",
+    "uninstall_starts_once": "{name} خاموش است. یک بار دیگر با مجوزهایی که به آن داده‌اید اجرا می‌شود تا آنچه را در حساب شما راه‌اندازی کرده حذف کند."
+  },
   "impersonation": {
     "return_notice": "شما {mailbox} را از طریق جعل هویت باز کرده‌اید.",
     "return_button": "بازگشت به حساب من"
@@ -8762,5 +9057,277 @@
   "admin_access": {
     "label": "کاربران ارشد این سرور می‌توانند داشبورد مدیریت را باز کنند",
     "help": "کاربران ارشد این سرور بدون رمز عبور مدیر وارد داشبورد مدیریت می‌شوند، مانند کاربران ارشد سرور اصلی JMAP. این گزینه را فقط برای سروری روشن کنید که خودتان آن را اداره می‌کنید."
+  },
+  "admin": {
+    "sessions": {
+      "delegated": "دسترسی تفویض‌شده",
+      "title": "نشست‌های مدیران",
+      "scope": "فقط نشست‌های انتخاب‌شده در پنل Loomix پایان می‌یابند. نشست‌های ایمیل و ارائه‌دهنده هویت باز می‌مانند.",
+      "retry": "برای بررسی نشست‌های باز فهرست را تازه کنید.",
+      "ended": "خارج شده",
+      "current": "این نشست",
+      "active": "آخرین فعالیت"
+    },
+    "nav": {
+      "groups": {
+        "organisation": "کاربران",
+        "extensions": "افزونه‌ها و پوسته‌ها",
+        "system": "سیستم"
+      },
+      "labels": {
+        "settings": "سرور",
+        "auth": "احراز هویت",
+        "branding": "هویت بصری",
+        "policy": "قابلیت‌ها و تنظیمات",
+        "organisation": "دامنه‌ها و گروه‌ها",
+        "org-signatures": "امضاها",
+        "org-templates": "قالب‌ها",
+        "org-security": "امنیت",
+        "org-sharing": "اشتراک‌گذاری",
+        "org-labels": "طبقه‌بندی",
+        "org-proofreading": "ویرایش متن",
+        "org-team-mailboxes": "صندوق‌های پستی تیمی",
+        "org-calendars": "تقویم‌ها",
+        "org-notices": "اطلاعیه‌ها",
+        "org-devices": "دستگاه‌ها",
+        "plugins": "افزونه‌ها",
+        "themes": "پوسته‌ها",
+        "marketplace": "فروشگاه",
+        "version": "به‌روزرسانی‌ها",
+        "license": "مجوز",
+        "telemetry": "آمار استفاده",
+        "monitoring": "پایش",
+        "logs": "گزارش ممیزی"
+      },
+      "descriptions": {
+        "settings": "این Loomix چگونه متصل می‌شود و صفحهٔ ورود چه چیزی ارائه می‌کند",
+        "auth": "OAuth، ورود یکپارچه، دسترسی مدیر و امنیت نشست",
+        "branding": "لوگوها، رنگ‌ها و اطلاعات شرکت، در صورت نیاز برای هر دامنه",
+        "policy": "کاربران چه قابلیت‌هایی می‌گیرند، کدام تنظیمات را می‌توانند تغییر دهند و با چه چیزی شروع می‌کنند، برای همه یا برای یک دامنه یا گروه",
+        "organisation": "به برخی دامنه‌ها یا گروه‌ها تنظیمات خودشان را بدهید، ببینید چه چیزی برای یک کاربر اعمال می‌شود و سیاست را در یک فایل نگه دارید",
+        "org-signatures": "امضا و سلب مسئولیت حقوقی که هر پیام با خود دارد",
+        "org-templates": "قالب‌هایی که هر کاربر می‌تواند انتخاب کند و آنچه کاربران می‌توانند از قالب‌های خودشان نگه دارند",
+        "org-security": "هشدار برای ایمیل از بیرون سازمان و به بیرون آن، گزارش‌های فیشینگ، زمان‌های خروج و اتصال‌های بیرونی",
+        "org-sharing": "برچسب‌ها در صندوق‌های پستی مشترک، نمایندگان و بازیابی موارد حذف‌شده",
+        "org-labels": "برچسب‌هایی مانند داخلی یا محرمانه که کاربران هنگام نوشتن انتخاب می‌کنند و همراه پیام می‌رسند",
+        "org-proofreading": "بررسی املا و دستور زبان هنگام نوشتن: الزامی، خاموش یا به انتخاب کاربران",
+        "org-team-mailboxes": "یادداشت‌ها و واگذاری در صندوق‌های پستی که یک گروه به اشتراک می‌گذارد",
+        "org-calendars": "تقویم‌های شرکت که همهٔ کاربران می‌بینند، اشتراک‌گذاری آزاد/مشغول و غیبت در تقویم",
+        "org-notices": "یک اطلاعیه در همهٔ برنامه‌ها و مدت نگهداری ایمیل در زباله‌دان و هرزنامه",
+        "org-devices": "آنچه کاربران می‌توانند روی دستگاه‌هایشان ذخیره، چاپ یا نگه دارند",
+        "plugins": "افزونه‌های نصب‌شده برای همهٔ کاربران و آنچه کاربران می‌توانند خودشان نصب کنند",
+        "themes": "پوسته‌های نصب‌شده برای همهٔ کاربران، پیش‌فرض‌ها و آنچه کاربران می‌توانند انتخاب کنند",
+        "marketplace": "افزونه‌ها و پوسته‌ها از فهرست افزونه‌ها",
+        "version": "نسخهٔ در حال اجرا و بررسی ساعتی به‌روزرسانی",
+        "license": "اشتراک پشتیبانی برای این Loomix، اگر دارید",
+        "telemetry": "سیگنال روزانهٔ ناشناس، خاموش مگر اینکه آن را روشن کنید",
+        "monitoring": "گزارش خطا، معیارها، بررسی سلامت و ردیابی برای ابزارهای خودتان",
+        "logs": "چه کسی، چه زمانی، چه چیزی را در این پنل تغییر داده است"
+      },
+      "sections": {
+        "settings": {
+          "general": "عمومی",
+          "login": "صفحهٔ ورود",
+          "servers": "سرورهای JMAP",
+          "wopi": "ویرایش اسناد",
+          "bimi": "لوگوهای برند",
+          "scheduling": "زمان‌بندی",
+          "sender-check": "بررسی فرستنده",
+          "logging": "ثبت رویدادها",
+          "sync": "همگام‌سازی تنظیمات"
+        },
+        "auth": {
+          "oauth": "OAuth / OpenID Connect",
+          "sso": "ورود یکپارچه",
+          "admin-access": "دسترسی مدیر",
+          "session": "نشست و امنیت"
+        },
+        "branding": {
+          "scope": "حوزه",
+          "images": "تصاویر و لوگوها",
+          "fonts": "فونت‌ها",
+          "pwa": "Progressive Web App",
+          "company": "اطلاعات شرکت"
+        },
+        "policy": {
+          "features": "قابلیت‌ها",
+          "push-relays": "رله‌های push",
+          "recipient-directory": "فهرست گیرندگان",
+          "sidebar-apps": "برنامه‌های پیش‌فرض نوار کناری",
+          "restrictions": "تنظیمات قفل‌شده",
+          "simulation": "شبیه‌سازی سیاست"
+        },
+        "organisation": {
+          "scopes": "دامنه‌ها و گروه‌ها",
+          "effective": "سیاست مؤثر",
+          "policy-file": "فایل سیاست"
+        },
+        "org-signatures": {
+          "signature": "امضا",
+          "details": "اطلاعات کاربر",
+          "disclaimer": "سلب مسئولیت"
+        },
+        "org-templates": {
+          "library": "کتابخانهٔ سازمان",
+          "user-templates": "قالب‌های شخصی و تیمی",
+          "vacation-templates": "پاسخ‌های غیبت"
+        },
+        "org-security": {
+          "external": "ایمیل خارجی",
+          "phishing": "گزارش‌های فیشینگ",
+          "sessions": "نشست‌ها",
+          "third-party": "ترافیک شخص ثالث"
+        },
+        "org-sharing": {
+          "shared-tags": "برچسب‌های مشترک",
+          "delegates": "نمایندگان",
+          "recovery": "بازیابی موارد حذف‌شده"
+        },
+        "org-labels": {
+          "labels": "برچسب‌های طبقه‌بندی"
+        },
+        "org-proofreading": {
+          "proofreading": "ویرایش متن"
+        },
+        "org-team-mailboxes": {
+          "team-mailboxes": "صندوق‌های پستی تیمی"
+        },
+        "org-calendars": {
+          "company-calendars": "تقویم‌های شرکت",
+          "resources": "اتاق‌ها و منابع",
+          "free-busy": "اشتراک‌گذاری آزاد/مشغول",
+          "out-of-office": "غیبت"
+        },
+        "org-notices": {
+          "announcement": "اطلاعیه",
+          "retention": "زباله‌دان و هرزنامه"
+        },
+        "org-devices": {
+          "devices": "دانلود، چاپ و اعلان‌ها",
+          "offline": "حالت آفلاین",
+          "registered": "دستگاه‌های ثبت‌شده"
+        },
+        "plugins": {
+          "policy": "افزونه‌ها برای کاربران",
+          "approvals": "درخواست‌های تأیید",
+          "installed": "افزونه‌های نصب‌شده"
+        },
+        "themes": {
+          "installed": "پوسته‌های نصب‌شده",
+          "policy": "سیاست پوسته‌ها",
+          "offered": "ارائه‌شده به کاربران"
+        },
+        "version": {
+          "status": "وضعیت",
+          "schedule": "زمان‌بندی",
+          "source": "منبع"
+        },
+        "license": {
+          "licence": "مجوز",
+          "users": "کاربران",
+          "sync": "همگام‌سازی روزانه",
+          "notices": "اطلاعیه‌ها",
+          "support": "پشتیبانی"
+        },
+        "telemetry": {
+          "status": "وضعیت",
+          "accounts": "فعالیت حساب‌ها",
+          "endpoint": "نقطهٔ پایانی",
+          "payload": "پیش‌نمایش داده‌ها"
+        },
+        "monitoring": {
+          "errors": "گزارش خطا",
+          "errors-today": "خطاهای امروز",
+          "metrics": "معیارها",
+          "health": "بررسی سلامت",
+          "tracing": "ردیابی"
+        }
+      }
+    },
+    "shell": {
+      "change_password": "تغییر رمز عبور",
+      "sign_out": "خروج از مدیریت",
+      "no_results": "موردی پیدا نشد",
+      "read_only_title": "پیکربندی فقط‌خواندنی است",
+      "read_only_body": "ADMIN_CONFIG_READONLY تنظیم شده است، بنابراین می‌توانید تنظیمات را اینجا ببینید اما نمی‌توانید تغییرات را ذخیره کنید. به‌جای آن، آن‌ها را در فایل‌های پیکربندی متصل‌شده یا در محیط تغییر دهید.",
+      "pending_approvals": "{count, plural, one {# افزونه در انتظار تأیید} other {# افزونه در انتظار تأیید}}",
+      "loading_panel": "در حال بارگذاری پنل مدیریت…",
+      "auth_failed": "احراز هویت مدیر ناموفق بود",
+      "state_not_set": "تنظیم نشده",
+      "state_password": "گذرواژه",
+      "state_none": "هیچ",
+      "state_servers": "{count, plural, one {# سرور} other {# سرور}}",
+      "state_waiting": "{count} در انتظار",
+      "state_expired": "منقضی شده",
+      "state_days_left": "{count, plural, one {# روز مانده} other {# روز مانده}}",
+      "state_invalid": "نامعتبر",
+      "attention_jmap_title": "هنوز هیچ‌کس نمی‌تواند وارد شود",
+      "attention_jmap_body": "نشانی URL سرور JMAP را در زیر وارد کنید. این نشانی سرور Stalwart یا سرور JMAP دیگر شماست.",
+      "state_up_to_date": "به‌روز",
+      "state_update": "v{version} موجود است",
+      "attention_session_secret": "SESSION_SECRET تنظیم نشده یا از مقدار پیش‌فرض استفاده می‌کند. نشست‌ها امن نیستند.",
+      "attention_admin_password": "ADMIN_PASSWORD هنوز در متغیرهای محیطی تنظیم شده است. اکنون که hash به‌صورت امن ذخیره شده، آن را حذف کنید.",
+      "licence_attention": "مجوز: {parts}. هیچ چیزی خاموش نمی‌شود.",
+      "licence_expired": "منقضی شده",
+      "licence_ends_in": "{count, plural, one {# روز دیگر تمام می‌شود} other {# روز دیگر تمام می‌شود}}",
+      "licence_over": "{count, plural, one {# کاربر بیش از تعداد مجاز} other {# کاربر بیش از تعداد مجاز}}",
+      "licence_sync_failed": "آخرین همگام‌سازی ناموفق بود"
+    },
+    "common": {
+      "revert": "بازگردانی پیش‌فرض",
+      "source_env": "تنظیم‌شده در محیط",
+      "source_admin": "تنظیم‌شده در این پنل",
+      "on": "روشن",
+      "off": "خاموش",
+      "unsaved_changes": "تغییرات ذخیره‌نشده",
+      "discard": "دور انداختن",
+      "save_changes": "ذخیرهٔ تغییرات"
+    },
+    "org": {
+      "applies_to": "اعمال برای",
+      "everyone": "همه",
+      "manage_scopes": "مدیریت دامنه‌ها و گروه‌ها",
+      "scope_note": "تغییرات اینجا فقط برای {scope} اعمال می‌شوند. تنظیماتی که این حوزه تغییر نمی‌دهد از همه می‌آیند.",
+      "matches_nobody": "هنوز شامل کسی نمی‌شود",
+      "everyone_value": "همه:",
+      "inherited_value": "از همه:",
+      "use_everyone": "استفاده از مقدار همه",
+      "lock": "قفل کردن",
+      "hide": "پنهان کردن",
+      "restriction_hidden": "پنهان",
+      "restriction_locked": "قفل‌شده",
+      "restriction_limited": "محدود به {values}",
+      "restriction_free": "انتخاب با کاربران",
+      "loading": "در حال بارگذاری",
+      "save": "ذخیره",
+      "save_note": "کاربران ظرف ۱۵ دقیقه تغییر را دریافت می‌کنند"
+    }
+  },
+  "shared_account_icon": {
+    "title": "تغییر نماد یا تصویر",
+    "preview_sidebar": "پیش‌نمایش نوار کناری",
+    "tab_icon": "نماد",
+    "tab_image": "تصویر",
+    "background_color": "رنگ پس‌زمینه",
+    "custom_color": "رنگ دلخواه",
+    "choose_image": "انتخاب تصویر",
+    "replace_image": "جایگزینی تصویر",
+    "image_hint": "PNG، JPEG، WebP، GIF یا SVG (تا ۱۰ مگابایت)",
+    "image_invalid": "امکان خواندن این تصویر وجود نداشت. یک فایل PNG، JPEG، WebP، GIF یا SVG انتخاب کنید.",
+    "image_too_large": "حجم تصویر بسیار زیاد است. فایلی کمتر از ۱۰ مگابایت انتخاب کنید.",
+    "loading_books": "در حال بارگذاری دفترچه‌های نشانی…",
+    "no_email_address": "نشانی ایمیلی برای این حساب اشتراکی پیدا نشد، بنابراین نمی‌توان آن را به‌عنوان مخاطب ذخیره کرد.",
+    "no_writable_book": "هیچ دفترچه نشانی قابل نوشتنی برای ذخیره این مخاطب در دسترس نیست.",
+    "personal_fallback_notice": "هیچ دفترچه نشانی اشتراکی قابل نوشتنی پیدا نشد. این نماد در دفترچه نشانی شخصی شما ذخیره می‌شود و فقط خودتان آن را می‌بینید.",
+    "saved_in_book": "به‌عنوان مخاطب در {book} ذخیره شد",
+    "save_in_label": "ذخیره در دفترچه نشانی",
+    "reset_to_initials": "بازنشانی به حروف اول",
+    "cancel": "انصراف",
+    "save": "ذخیره",
+    "saving": "در حال ذخیره…",
+    "save_failed": "ذخیره نماد ناموفق بود",
+    "remove_failed": "بازنشانی نماد ناموفق بود",
+    "toast_saved": "نماد حساب اشتراکی ذخیره شد",
+    "toast_removed": "نماد حساب اشتراکی به حروف اول بازنشانی شد"
   }
 }

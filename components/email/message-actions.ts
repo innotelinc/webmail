@@ -1,10 +1,11 @@
 "use client";
 
-import type { ComponentType } from "react";
+import { useMemo, type ComponentType } from "react";
 import { useTranslations } from "next-intl";
 import { spamApplicableIn } from "@/lib/spam-applicable";
 import { useSettingsStore } from "@/stores/settings-store";
-import { emailLinkSource, bulkDeleteIsPermanent } from "@/stores/email-store";
+import { emailLinkSource } from "@/stores/email/routing";
+import { useDeleteDestroys } from "@/hooks/use-delete-destroys";
 import { useArchiveActionEnabled } from "@/lib/archive-gate";
 import { buildMailPath } from "@/lib/deep-links";
 import { useCopyLink } from "@/hooks/use-copy-link";
@@ -31,23 +32,18 @@ import {
   ExternalLink,
   CalendarClock,
   CalendarX,
-  Paperclip,
   Link as LinkIcon,
   MessagesSquare,
   Copy,
   Search,
   Pencil,
-  FilePen,
-  Filter,
   Download,
   Save,
   Printer,
   Code,
-  Fish,
   Undo,
   Inbox,
-  CalendarPlus,
-  BookmarkPlus,
+  CalendarPlus, MailForward, FilterCog, FishHook,
 } from "@/components/icons";
 import { useCreateEventFromMail } from "./use-create-event-from-mail";
 import { useSaveAsTemplate } from "./use-save-as-template";
@@ -74,6 +70,7 @@ export type MessageActionKey =
   | "archive"
   | "delete"
   | "delete_conversation"
+  | "move_conversation"
   | "read"
   | "remove_from_folder"
   | "star"
@@ -120,6 +117,11 @@ export interface MessageActionOptions {
    * a conversation row is unread while any of its messages is.
    */
   unread?: boolean;
+  /**
+   * Whether the row counts as starred, when that isn't the message's own state:
+   * a conversation row is starred while any of its messages is.
+   */
+  starred?: boolean;
   currentMailboxRole?: string;
   /** Folders to move to exist and the host can move. */
   canMove?: boolean;
@@ -142,6 +144,8 @@ export interface MessageActionOptions {
   onDelete?: () => void;
   /** The reader: every message of the open conversation the list holds, as its row would (#1885). */
   onDeleteConversation?: () => void;
+  /** The reader: Move for every message of the open conversation the list holds, as its row would. */
+  onMoveConversation?: () => void;
   onMarkAsRead?: (read: boolean) => void;
   onToggleStar?: () => void;
   onTogglePinned?: () => void;
@@ -213,7 +217,7 @@ export function useMessageActionList(o: MessageActionOptions): MessageActionEntr
   const saveAsTemplate = useSaveAsTemplate(o.email);
 
   const isUnread = o.unread ?? !email.keywords?.$seen;
-  const isStarred = !!email.keywords?.$flagged;
+  const isStarred = o.starred ?? !!email.keywords?.$flagged;
   const isPinned = email.keywords?.["$pinned"] === true;
   const isDraft = email.keywords?.["$draft"] === true;
   const isScheduled = email.isScheduled === true;
@@ -221,8 +225,11 @@ export function useMessageActionList(o: MessageActionOptions): MessageActionEntr
   // Marking your own outgoing mail as spam makes no sense, nor reporting
   // what already sits in the bin.
   const spamApplicable = spamApplicableIn(o.currentMailboxRole);
-  // Deleting from Trash (or with deletes set to be permanent) can't be undone.
-  const deleteForever = bulkDeleteIsPermanent({ role: o.currentMailboxRole });
+  // Deleting what is in Trash (or with deletes set to be permanent) can't be
+  // undone. Decided by where the message is, as the delete itself is: a
+  // search in Trash lists other folders' mail.
+  const deleteSubject = useMemo(() => [o.email], [o.email]);
+  const deleteForever = useDeleteDestroys(deleteSubject, o.currentMailboxRole);
 
   const item = (
     key: MessageActionKey,
@@ -267,12 +274,12 @@ export function useMessageActionList(o: MessageActionOptions): MessageActionEntr
       item("reply", Reply, t("reply"), o.onReply),
       item("reply_all", ReplyAll, t("reply_all"), o.onReplyAll),
       item("forward", Forward, t("forward"), o.onForward),
-      item("forward_as_attachment", Paperclip, tViewer("forward_as_attachment"), o.onForwardAsAttachment, {
+      item("forward_as_attachment", MailForward, tViewer("forward_as_attachment"), o.onForwardAsAttachment, {
         disabled: !o.onForwardAsAttachment || !email.blobId,
       }),
       // Sent mail: send it again, changed (#1781).
       ...(o.onEditAsNew && o.currentMailboxRole === "sent" && !isDraft
-        ? [item("edit_as_new", FilePen, t("edit_as_new"), o.onEditAsNew, { testId: "ctx-edit-as-new" })]
+        ? [item("edit_as_new", Pencil, t("edit_as_new"), o.onEditAsNew, { testId: "ctx-edit-as-new" })]
         : []),
       SEPARATOR,
     ];
@@ -294,7 +301,7 @@ export function useMessageActionList(o: MessageActionOptions): MessageActionEntr
       : [];
     // Its subject and body as one of the user's templates, as from the composer.
     const template = saveAsTemplate
-      ? [item("save_as_template", BookmarkPlus, tComposer("save_as_template"), () => saveAsTemplate(email), { testId: "ctx-save-as-template" })]
+      ? [item("save_as_template", Save, tComposer("save_as_template"), () => saveAsTemplate(email), { testId: "ctx-save-as-template" })]
       : [];
     // In Trash the first thing after answering: getting it back.
     const restore = o.onRestore && o.currentMailboxRole === "trash"
@@ -322,6 +329,10 @@ export function useMessageActionList(o: MessageActionOptions): MessageActionEntr
         : o.moveUnavailableHint
           ? [{ kind: "submenu", key: "move", icon: FolderInput, label: t("move_to"), testId: "ctx-move-to", disabled: true, hint: o.moveUnavailableHint } as const]
           : []),
+      // Right under Move: the whole conversation, where the host offers it.
+      ...(o.onMoveConversation
+        ? [item("move_conversation", FolderInput, t("move_conversation"), o.onMoveConversation, { testId: "ctx-move-conversation" })]
+        : []),
       ...(o.canRemoveFromFolder && o.onRemoveFromFolder
         ? [item("remove_from_folder", FolderX, t("remove_from_folder"), o.onRemoveFromFolder, { testId: "ctx-remove-from-folder" })]
         : []),
@@ -330,7 +341,7 @@ export function useMessageActionList(o: MessageActionOptions): MessageActionEntr
       ? [{ kind: "submenu", key: "copy_to_account", icon: Copy, label: t("copy_to"), testId: "ctx-copy-to" }]
       : [];
     const rules: MessageActionEntry[] = o.rules !== false
-      ? [{ kind: "submenu", key: "rules", icon: Filter, label: t("rules.title"), testId: "ctx-rules" }]
+      ? [{ kind: "submenu", key: "rules", icon: FilterCog, label: t("rules.title"), testId: "ctx-rules" }]
       : [];
     const star = item("star", Star, isStarred ? t("unstar") : t("star"), o.onToggleStar, { testId: isStarred ? "ctx-unstar" : "ctx-star" });
     const pin = o.onTogglePinned ? [item("pin", isPinned ? PinOff : Pin, isPinned ? t("unpin") : t("pin"), o.onTogglePinned)] : [];
@@ -343,7 +354,7 @@ export function useMessageActionList(o: MessageActionOptions): MessageActionEntr
         })]
       : [];
     const reportPhishing = phishing.available
-      ? [item("report_phishing", Fish, tPhishing("action"), phishing.report, { testId: "ctx-report-phishing" })]
+      ? [item("report_phishing", FishHook, tPhishing("action"), phishing.report, { testId: "ctx-report-phishing" })]
       : [];
     const sender = email.from?.[0];
     const find = o.onFindFromSender && sender?.email
@@ -486,7 +497,7 @@ export function useSelectionActionList(o: SelectionActionOptions): { top: Messag
   const phishing = usePhishingReport(o.emails, o.currentMailboxRole);
   const role = o.currentMailboxRole;
   const inJunk = role === "junk";
-  const deleteForever = bulkDeleteIsPermanent({ role });
+  const deleteForever = useDeleteDestroys(o.emails, role);
   const someUnread = o.emails.some((e) => !e.keywords?.$seen);
   const someRead = o.emails.some((e) => !!e.keywords?.$seen);
   const allStarred = o.emails.length > 0 && o.emails.every((e) => !!e.keywords?.$flagged);
@@ -541,15 +552,15 @@ export function useSelectionActionList(o: SelectionActionOptions): { top: Messag
     ? [{ kind: "submenu", key: "copy_to_account", icon: Copy, label: t("copy_to"), testId: "ctx-copy-to" }]
     : [];
   const more = tidySeparators([
-    item("forward_as_attachment", Paperclip, t("forward_as_attachments"), o.onForwardAsAttachment, { testId: "ctx-batch-forward-as-attachment" }),
+    item("forward_as_attachment", MailForward, t("forward_as_attachments"), o.onForwardAsAttachment, { testId: "ctx-batch-forward-as-attachment" }),
     SEPARATOR,
     ...copy,
-    { kind: "submenu", key: "rules", icon: Filter, label: t("rules.title"), testId: "ctx-rules" },
+    { kind: "submenu", key: "rules", icon: FilterCog, label: t("rules.title"), testId: "ctx-rules" },
     ...(o.canRemoveFromFolder && o.onRemoveFromFolder
       ? [item("remove_from_folder", FolderX, t("remove_from_folder"), o.onRemoveFromFolder, { testId: "ctx-remove-from-folder" })]
       : []),
     ...(phishing.available
-      ? [SEPARATOR, item("report_phishing", Fish, tPhishing("action"), phishing.report, { testId: "ctx-batch-report-phishing" })]
+      ? [SEPARATOR, item("report_phishing", FishHook, tPhishing("action"), phishing.report, { testId: "ctx-batch-report-phishing" })]
       : []),
   ]);
   return { top, more };

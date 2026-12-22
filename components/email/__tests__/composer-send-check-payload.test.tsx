@@ -133,7 +133,7 @@ vi.mock('@/stores/settings-store', () => {
     attachmentReminderEnabled: false,
     attachmentReminderKeywords: [],
     emptySubjectWarningEnabled: false,
-    signatureDetails: { title: '', department: '', phone: '', mobile: '' },
+    signatureDetails: { name_prefix: '', name_suffix: '', title: '', department: '', phone: '', mobile: '' },
     sendDelaySeconds: 0,
     // The default position: replies/forwards get the signature appended at
     // send time rather than embedded above the quote.
@@ -206,6 +206,7 @@ vi.mock('@/lib/plugin-hooks', () => ({
       get size() { return sendChecks.size; },
       intercept: async () => true,
       interceptOutcome: async (email: unknown) => { sendChecks.seen.push(email); return sendChecks.answers.shift() ?? 'allowed'; },
+      interceptOutcomeTogether: async (email: unknown) => { sendChecks.seen.push(email); return sendChecks.answers.shift() ?? 'allowed'; },
     },
     onBeforeAttachmentUpload: {
       size: 1,
@@ -238,8 +239,10 @@ vi.mock('@/lib/email-sanitization', () => ({
   sanitizeSignatureHtmlForDisplay: (v: string) => v,
   sanitizeEmailHtml: (v: string) => v,
   sanitizePluginBodyHtml: (v: string) => v,
+}));
+vi.mock('@/lib/html-escape', async (importOriginal) => ({
+  ...(await importOriginal<typeof import('@/lib/html-escape')>()),
   escapeHtml: (v: string) => v,
-  parseHtmlSafely: (html: string) => new DOMParser().parseFromString(html, 'text/html'),
 }));
 
 vi.mock('@/lib/email-threading', () => ({

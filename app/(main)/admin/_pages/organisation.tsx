@@ -1,7 +1,7 @@
 'use client';
 
 import { useMemo, useState } from 'react';
-import { ArrowDown, ArrowUp, Plus, Trash2 } from '@/components/icons';
+import { ArrowDown, ArrowUp, Plus, X } from '@/components/icons';
 import { SettingsSection } from '@/components/settings/settings-section';
 import { Button } from '@/components/ui/button';
 import { Badge } from '@/components/admin/badge';
@@ -10,7 +10,8 @@ import { OrgPage, scopeMatchSummary } from '@/components/admin/org/org-page';
 import { PolicyFileSection } from '@/components/admin/org/policy-file-section';
 import { EVERYONE, useOrgPolicyDraft, type OrgPolicyDraft } from '@/components/admin/org/use-org-policy-draft';
 import { resolvePolicy, type PolicyScope } from '@/lib/admin/policy-scopes';
-import { cn } from '@/lib/utils';
+import { cn } from '@/lib/cn';
+import { useAdminNavText } from '@/components/admin/admin-nav-text';
 
 const fieldLabelClass = 'mb-1 block text-[0.6875rem] font-medium text-muted-foreground';
 const DOMAIN_RE = /^(\*\.)?[a-z0-9]([a-z0-9-]*[a-z0-9])?(\.[a-z0-9]([a-z0-9-]*[a-z0-9])?)+$/;
@@ -97,7 +98,7 @@ function ScopeCard({ draft, scope, index, count }: { draft: OrgPolicyDraft; scop
           <button type="button" aria-label="Remove" title="Remove"
             onClick={() => draft.update((p) => { p.scopes = (p.scopes ?? []).filter((s) => s.id !== scope.id); })}
             className="rounded-md p-1.5 text-muted-foreground hover:bg-accent hover:text-destructive">
-            <Trash2 className="h-3.5 w-3.5" />
+            <X className="h-3.5 w-3.5" />
           </button>
         </div>
       </div>
@@ -213,6 +214,7 @@ function EffectivePolicy({ draft }: { draft: OrgPolicyDraft }) {
 }
 
 export function OrganisationPage() {
+  const nav = useAdminNavText();
   const draft = useOrgPolicyDraft('organisation');
   const addScope = (kind: 'domain' | 'group') => draft.update((p) => {
     const id = newScopeId(p.scopes ?? []);
@@ -227,7 +229,7 @@ export function OrganisationPage() {
     <OrgPage pageId="organisation" draft={draft} scoped={false}>
       <SettingsSection
         id="scopes"
-        title="Domains and groups"
+        title={nav.section('organisation', 'scopes')}
         description="Each entry gives the users of some domains or the members of some groups their own settings. Pick one at the top of the other Organisation pages to change its settings; everything it doesn't change comes from Everyone. When several apply, domains come first, then groups, each in the order of this list, and the later one wins."
       >
         <div className="flex flex-wrap gap-2">
@@ -256,7 +258,7 @@ export function OrganisationPage() {
 
       <SettingsSection
         id="effective"
-        title="Effective policy"
+        title={nav.section('organisation', 'effective')}
         description="What a given user gets, and which entry set each value. Uses the settings on this page, saved or not."
       >
         <EffectivePolicy draft={draft} />

@@ -1,7 +1,7 @@
 'use client';
 
 import { useEffect, useState } from 'react';
-import { Download, Info } from '@/components/icons';
+import { Info, Upload } from '@/components/icons';
 import { Button } from '@/components/ui/button';
 import { SettingItem, SettingsSection, ToggleSwitch } from '@/components/settings/settings-section';
 import { AdminLink } from '@/components/admin/admin-link';
@@ -11,6 +11,7 @@ import { apiFetch } from '@/lib/browser-navigation';
 import { EXTERNAL_MAIL_WARNING_PLUGIN_ID } from '@/lib/plugin-sandbox/host-features';
 import { InheritNote } from '../org-page';
 import type { OrgPolicyDraft } from '../use-org-policy-draft';
+import { useAdminNavText } from '@/components/admin/admin-nav-text';
 
 /** The first release of the plugin core took over from that steps back on its own. */
 export const PLUGIN_STEPS_BACK_FROM = '1.6.0';
@@ -52,6 +53,7 @@ const onOff = (v: boolean) => (v ? 'on' : 'off');
  * hand-over from the External Mail Warning plugin.
  */
 export function ExternalMailSection({ draft }: { draft: OrgPolicyDraft }) {
+  const nav = useAdminNavText();
   const senderLabel = draft.orgValue('externalMail', 'senderLabel');
   const recipientWarning = draft.orgValue('externalMail', 'recipientWarning');
   const domains = draft.orgValue('externalMail', 'domains');
@@ -66,7 +68,14 @@ export function ExternalMailSection({ draft }: { draft: OrgPolicyDraft }) {
   const joined = domains.value.map(toUnicodeDomain).join('\n');
   const [text, setText] = useState(joined);
   const [rejected, setRejected] = useState<string[]>([]);
-  useEffect(() => { setText(joined); }, [joined]);
+  // A list changed elsewhere (import, Discard, another scope) replaces the
+  // text. Adjusted while rendering: an effect does it a commit late, and
+  // then writes the old list over what was typed in between.
+  const [textOf, setTextOf] = useState(joined);
+  if (textOf !== joined) {
+    setTextOf(joined);
+    setText(joined);
+  }
   const commitDomains = (raw: string) => {
     const parsed = parseDomainList(raw) ?? { domains: [], rejected: [] };
     setRejected(parsed.rejected);
@@ -104,7 +113,7 @@ export function ExternalMailSection({ draft }: { draft: OrgPolicyDraft }) {
   return (
     <SettingsSection
       id="external"
-      title="External mail"
+      title={nav.section('org-security', 'external')}
       description="Label mail from senders outside the organisation and confirm before sending outside it. Both are off until you turn them on."
     >
       <SettingItem label="Label external senders" description="Shows an “External” chip next to the sender of mail from outside the organisation.">
@@ -157,7 +166,7 @@ export function ExternalMailSection({ draft }: { draft: OrgPolicyDraft }) {
         />
         {plugin && (
           <Button type="button" variant="outline" size="sm" onClick={() => void importFromPlugin()} disabled={importing} className="gap-1.5" data-testid="org-external-import-plugin">
-            <Download className="h-4 w-4" /> Import from the plugin
+            <Upload className="h-4 w-4" /> Import from the plugin
           </Button>
         )}
       </div>

@@ -1,15 +1,17 @@
 'use client';
 
-import { useEffect, useRef, useState } from 'react';
-import { Plus, Trash2, ArrowUp, ArrowDown } from '@/components/icons';
-import { iconForName } from '@/components/icons';
+import { useTranslations } from 'next-intl';
+import { useEffect, useState } from 'react';
+import { Plus, ArrowUp, ArrowDown, X } from '@/components/icons';
+import { usePolicyDraft } from './use-policy-draft';
+import { iconForName } from '@/components/icons/named';
 import type { SettingsPolicy, FeatureGates, PushRelayOption, AdminSidebarApp } from '@/lib/admin/types';
-import { DEFAULT_FEATURE_GATES, DEFAULT_POLICY } from '@/lib/admin/types';
-import { apiFetch } from '@/lib/browser-navigation';
-import { adminPageDef } from '@/lib/admin/admin-nav';
+import { DEFAULT_FEATURE_GATES } from '@/lib/admin/types';
+
 import { useAdminUnsavedChanges } from '@/stores/admin-unsaved-store';
 import { DEFAULT_SIDEBAR_APP_ID_PREFIX, MAX_DEFAULT_SIDEBAR_APPS } from '@/lib/sidebar-apps';
-import { generateUUID, cn } from '@/lib/utils';
+import { generateUUID } from '@/lib/uuid';
+import { cn } from '@/lib/cn';
 import {
   DEFAULT_RELAY_BASE_URL,
   isValidRelayUrl,
@@ -26,8 +28,11 @@ import { Badge } from '@/components/admin/badge';
 import { useAdminFeedback } from '@/components/admin/feedback';
 import { inputClass } from '@/components/admin/config-items';
 import { InheritLine, LockedSettingsSection, PolicyDefaultsSection, ScopePicker, useScopeId } from '@/components/admin/policy/user-settings-policy';
+import { PolicySimulator } from '@/components/admin/policy/policy-simulator';
+import { PolicyHistory } from '@/components/admin/policy/policy-history';
 import { EVERYONE_SCOPE, featureAt, sidebarAppsAt, withFeatureAt, withSidebarAppsAt } from '@/lib/admin/policy-settings';
 import { GLOBAL_ONLY_FEATURES } from '@/lib/admin/policy-scopes';
+import { useAdminNavText } from '@/components/admin/admin-nav-text';
 
 // `allMailViewEnabled` is deprecated (folded into `crossAllViewEnabled`, normalized
 // forward on policy load), so it is hidden from the admin UI.
@@ -61,7 +66,9 @@ const FEATURE_GATE_LABELS: Partial<Record<keyof FeatureGates, { label: string; d
   structuredMailEnabled: { label: 'Booking and parcel cards', description: 'Show a card above booking, shipping and order mails that carry schema.org markup (flights, trains, buses, hotels, rental cars, events, restaurants, parcels, orders), with copy buttons, links and "Add to calendar". Cards appear only for mail whose sender passed SPF or DKIM for the From domain, and nothing is added to a calendar without a click. Everything is read in the browser; no request goes to airlines or carriers. Turn this off if mail content should not be turned into calendar entries, or if you don\'t trust the Authentication-Results your mail server writes.' },
 };
 
-const PAGE = adminPageDef('policy');
+const FEATURE_NAMES: Record<string, string> = Object.fromEntries(
+  Object.entries(FEATURE_GATE_LABELS).map(([key, meta]) => [key, meta!.label]),
+);
 
 const fieldLabelClass = 'mb-1 block text-[0.6875rem] font-medium text-muted-foreground';
 const cardClass = 'rounded-md border border-border bg-muted/30 p-3';
@@ -81,32 +88,22 @@ function isValidDefaultAppUrl(raw: string): boolean {
 }
 
 export function PolicyPage() {
-  const [policy, setPolicy] = useState<SettingsPolicy>({ ...DEFAULT_POLICY });
-  const [savedPolicy, setSavedPolicy] = useState<SettingsPolicy>({ ...DEFAULT_POLICY });
+  const nav = useAdminNavText();
+  const t = useTranslations('settings');
+  const subAddressing = {
+    label: t('identities.sub_addressing.label'),
+    description: t('email_behavior.allow_sub_addressing'),
+    term: 'sub_addressing' as const,
+  };
+  const { policy, setPolicy, savedPolicy, loadPolicy, savePolicy } = usePolicyDraft();
   const [loading, setLoading] = useState(true);
   const [saving, setSaving] = useState(false);
   const setMessage = useAdminFeedback();
   const [dirty, setDirty] = useState(false);
-  // The version of the policy this page loaded: a save based on an older
-  // one is refused instead of undoing someone else's change.
-  const policyETag = useRef<string | null>(null);
 
-  useEffect(() => { fetchPolicy(); }, []);
-
-  async function fetchPolicy() {
-    setLoading(true);
-    try {
-      const res = await apiFetch('/api/admin/policy');
-      if (res.ok) {
-        const data = await res.json();
-        policyETag.current = res.headers.get('ETag');
-        setPolicy(data);
-        setSavedPolicy(data);
-      }
-    } finally {
-      setLoading(false);
-    }
-  }
+  useEffect(() => {
+    void loadPolicy().finally(() => setLoading(false));
+  }, [loadPolicy]);
 
   const [scopeId, setScopeId] = useScopeId(policy);
   const scoped = scopeId !== EVERYONE_SCOPE;
@@ -228,34 +225,14 @@ export function PolicyPage() {
     setSaving(true);
     setMessage(null);
 
-    try {
-      const res = await apiFetch('/api/admin/policy', {
-        method: 'PUT',
-        headers: { 'Content-Type': 'application/json', ...(policyETag.current ? { 'If-Match': policyETag.current } : {}) },
-        body: JSON.stringify(policy),
-      });
-
-      if (res.ok) {
-        policyETag.current = res.headers.get('ETag');
-        // The server sanitises; continue from what it stored.
-        const stored = ((await res.json().catch(() => null)) as { policy?: SettingsPolicy } | null)?.policy;
-        if (stored) {
-          setPolicy(stored);
-          setSavedPolicy(stored);
-        } else {
-          setSavedPolicy(policy);
-        }
-        setMessage({ type: 'success', text: 'Saved. Users get the change within 15 minutes.' });
-        setDirty(false);
-      } else {
-        const data = await res.json().catch(() => ({}));
-        setMessage({ type: 'error', text: data.error || 'Could not save the policy' });
-      }
-    } catch {
-      setMessage({ type: 'error', text: 'Could not save the policy' });
-    } finally {
-      setSaving(false);
+    const error = await savePolicy('Could not save the policy');
+    if (error) {
+      setMessage({ type: 'error', text: error });
+    } else {
+      setMessage({ type: 'success', text: 'Saved. Users get the change within 15 minutes.' });
+      setDirty(false);
     }
+    setSaving(false);
   }
 
   useAdminUnsavedChanges('policy', dirty);
@@ -267,7 +244,7 @@ export function PolicyPage() {
 
   return (
     <div>
-      <AdminPageHeader title={PAGE.label} description={PAGE.description} />
+      <AdminPageHeader title={nav.page('policy')} description={nav.description('policy')} />
 
 
       {loading ? (
@@ -278,14 +255,14 @@ export function PolicyPage() {
 
           <SettingsSection
             id="features"
-            title="Features"
+            title={nav.section('policy', 'features')}
             description="Turn whole features on or off for users. Plugins and themes have their own pages."
           >
             <ScopePicker policy={policy} scopeId={scopeId} onPick={setScopeId} />
             {(Object.keys(DEFAULT_FEATURE_GATES) as (keyof FeatureGates)[])
               .filter(key => !EXCLUDED_FEATURE_GATES.includes(key))
               .map(key => {
-                const meta = FEATURE_GATE_LABELS[key];
+                const meta = key === 'subAddressingEnabled' ? subAddressing : FEATURE_GATE_LABELS[key];
                 if (!meta) return null;
                 const { label, description, term } = meta;
                 // The server checks these itself and can't tell users apart there.
@@ -315,7 +292,7 @@ export function PolicyPage() {
 
           <SettingsSection
             id="push-relays"
-            title="Push relays"
+            title={nav.section('policy', 'push-relays')}
             description="Relays users can pick from in notification settings. The built-in Loomix relay is always offered; add your own here. Users choose from this list - they cannot enter a URL. Applies to everyone."
           >
             <div className="flex items-start justify-between gap-2">
@@ -390,7 +367,7 @@ export function PolicyPage() {
                         title="Remove relay"
                         aria-label="Remove relay"
                       >
-                        <Trash2 className="h-3.5 w-3.5" />
+                        <X className="h-3.5 w-3.5" />
                       </button>
                     </div>
                   </div>
@@ -416,7 +393,7 @@ export function PolicyPage() {
 
           <SettingsSection
             id="recipient-directory"
-            title="Recipient directory"
+            title={nav.section('policy', 'recipient-directory')}
             description="Which server accounts people see in Loomix: the contacts directory, recipient suggestions, sharing, delegation and free/busy. Stalwart itself still lists every account to a client that asks for them."
           >
             <SettingItem label="Own domains only" description="Show only accounts in the domains of the signed-in account's addresses, aliases included. Accounts whose name isn't an address (name@domain) are left out.">
@@ -438,7 +415,7 @@ export function PolicyPage() {
 
           <SettingsSection
             id="sidebar-apps"
-            title="Default sidebar apps"
+            title={nav.section('policy', 'sidebar-apps')}
             description="Apps every user gets in the navigation rail without configuring anything. They appear above the user's own apps and cannot be edited or removed by users. Independent of the Sidebar apps feature above, which only covers apps users add themselves."
           >
             <ScopePicker policy={policy} scopeId={scopeId} onPick={setScopeId} />
@@ -620,7 +597,7 @@ export function PolicyPage() {
                         title="Remove app"
                         aria-label="Remove app"
                       >
-                        <Trash2 className="h-3.5 w-3.5" />
+                        <X className="h-3.5 w-3.5" />
                       </button>
                     </div>
                   </div>
@@ -633,6 +610,15 @@ export function PolicyPage() {
           <LockedSettingsSection policy={policy} onChange={changePolicy} />
 
           <PolicyDefaultsSection policy={policy} onChange={changePolicy} />
+
+          <SettingsSection
+            id="simulation"
+            title={nav.section('policy', 'simulation')}
+            description="What a user, the users of a domain or the members of groups get, which entry sets each value, and what your unsaved changes would change for them. Nothing is saved here."
+          >
+            <PolicyHistory current={savedPolicy} dirty={dirty} onRestore={snapshot => changePolicy(() => snapshot)} />
+            <PolicySimulator current={savedPolicy} proposed={policy} featureLabels={{ ...FEATURE_NAMES, subAddressingEnabled: subAddressing.label }} />
+          </SettingsSection>
         </div>
       )}
 

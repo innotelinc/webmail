@@ -12,8 +12,11 @@ import {
 } from '@/lib/admin/organisation-policy';
 import { announcementParts } from '@/lib/org-announcement';
 import { routing } from '@/i18n/routing';
-import { cn, generateUUID } from '@/lib/utils';
+import { cn } from '@/lib/cn';
+import { generateUUID } from '@/lib/uuid';
 import type { OrgPolicyDraft } from '../use-org-policy-draft';
+import { useAdminNavText } from '@/components/admin/admin-nav-text';
+import { docsLinkClass } from '@/components/admin/docs-link';
 
 type Announcement = OrganisationPolicy['announcement'];
 const KEYS = ['id', 'severity', 'text', 'fallbackLocale', 'startsAt', 'endsAt', 'dismissible'] as const;
@@ -25,7 +28,7 @@ const LANGUAGE_NAMES: Record<string, string> = {
   ar: 'Arabic', ca: 'Catalan', cs: 'Czech', da: 'Danish', de: 'German', el: 'Greek', en: 'English', es: 'Spanish',
   et: 'Estonian', fa: 'Persian', fr: 'French', he: 'Hebrew', hu: 'Hungarian', it: 'Italian', ja: 'Japanese',
   ko: 'Korean', lv: 'Latvian', mn: 'Mongolian', nb: 'Norwegian', nn: 'Norwegian Nynorsk', nl: 'Dutch', pl: 'Polish', pt: 'Portuguese',
-  ro: 'Romanian', ru: 'Russian', sk: 'Slovak', sv: 'Swedish', th: 'Thai', tr: 'Turkish', uk: 'Ukrainian', vi: 'Vietnamese',
+  ro: 'Romanian', ru: 'Russian', sk: 'Slovak', sl: 'Slovenian', sv: 'Swedish', th: 'Thai', tr: 'Turkish', uk: 'Ukrainian', vi: 'Vietnamese',
   zh: 'Chinese (Simplified)', 'zh-TW': 'Chinese (Traditional)',
 };
 const languageName = (code: string) => LANGUAGE_NAMES[code] ?? code;
@@ -66,7 +69,7 @@ function Preview({ announcement, locale }: { announcement: Announcement; locale:
       <Icon className="mt-3 h-4 w-4 shrink-0" aria-hidden="true" />
       <p className="min-w-0 flex-1 whitespace-pre-line break-words py-2.5 [overflow-wrap:anywhere]">
         {announcementParts(text).map((part, i) => part.kind === 'link'
-          ? <span key={i} className="font-medium underline underline-offset-2">{part.href}</span>
+          ? <span key={i} className={docsLinkClass}>{part.href}</span>
           : <span key={i}>{part.text}</span>)}
       </p>
     </div>
@@ -81,6 +84,7 @@ function Preview({ announcement, locale }: { announcement: Announcement; locale:
  * written in a scope (mergeOrganisation's whole-section rule).
  */
 export function AnnouncementSection({ draft }: { draft: OrgPolicyDraft }) {
+  const nav = useAdminNavText();
   const id = useId();
   const inScope = !!draft.scope;
   const scopeOwn = inScope && KEYS.some((key) => draft.orgValue('announcement', key).own);
@@ -136,7 +140,7 @@ export function AnnouncementSection({ draft }: { draft: OrgPolicyDraft }) {
   return (
     <SettingsSection
       id="announcement"
-      title="Announcement"
+      title={nav.section('org-notices', 'announcement')}
       description="A message across the top of mail, calendar, contacts, files and settings for everyone in scope: maintenance, outages, new rules. Plain text; web addresses become links."
     >
       <div className="space-y-4">
@@ -298,10 +302,8 @@ export function AnnouncementSection({ draft }: { draft: OrgPolicyDraft }) {
         )}
 
         <p className="text-xs text-muted-foreground">
-          Open tabs pick up a change within 15 minutes, or when the user comes back to the tab. In Loomix Lite the
-          announcement is in policy.json, which anyone can read without signing in, and a Lite installed inside
-          Stalwart needs a new bundle upload to change it.{' '}
-          <a href={DOCS_URL} target="_blank" rel="noopener noreferrer" className="font-medium text-primary underline-offset-2 hover:underline">
+          Open tabs show a change within 15 minutes. In Loomix Lite anyone can read it without signing in.{' '}
+          <a href={DOCS_URL} target="_blank" rel="noopener noreferrer" className={docsLinkClass}>
             How announcements work
           </a>
         </p>

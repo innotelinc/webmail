@@ -3,6 +3,7 @@
 import { SettingItem, SettingsSection } from '@/components/settings/settings-section';
 import { InheritNote } from '../org-page';
 import type { OrgPolicyDraft } from '../use-org-policy-draft';
+import { useAdminNavText } from '@/components/admin/admin-nav-text';
 
 interface SessionField {
   key: 'idleMinutes' | 'maxHours' | 'warnSeconds';
@@ -47,8 +48,9 @@ function describe(value: number, field: SessionField): string {
 
 /** Organisation > Security > Sessions: the idle timeout and the maximum session length. */
 export function SessionsSection({ draft }: { draft: OrgPolicyDraft }) {
+  const nav = useAdminNavText();
   return (
-    <SettingsSection id="sessions" title="Sessions" description="Sign users out after a time without activity, or a fixed time after they signed in. Both are off until you set them.">
+    <SettingsSection id="sessions" title={nav.section('org-security', 'sessions')} description="Sign users out after a time without activity, or a fixed time after they signed in. Both are off until you set them.">
       {FIELDS.map((field) => {
         const { value, own, everyone } = draft.orgValue('session', field.key);
         const inputId = `org-session-${field.key}`;
@@ -72,9 +74,9 @@ export function SessionsSection({ draft }: { draft: OrgPolicyDraft }) {
                     if (!Number.isFinite(parsed)) return;
                     draft.setOrgValue('session', field.key, Math.min(field.max, Math.max(0, parsed)));
                   }}
-                  className="h-9 w-28 rounded-md border border-input bg-background px-3 text-sm text-foreground placeholder:text-muted-foreground focus:outline-hidden"
+                  className="h-9 w-28 rounded-md border border-input bg-background px-3 text-sm text-foreground placeholder:text-muted-foreground hover:border-muted-foreground focus-visible:outline-hidden focus-visible:border-ring"
                 />
-                <span className="text-sm text-muted-foreground">{field.unit}</span>
+                <span className="w-16 text-sm text-muted-foreground">{field.unit}</span>
               </div>
               <InheritNote
                 draft={draft}
